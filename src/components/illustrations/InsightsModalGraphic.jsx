@@ -1,0 +1,9 @@
+import { motion } from "framer-motion";
+export const InsightsModalGraphic = () => {
+  return <div className="w-full h-full min-h-[400px] flex items-center justify-center p-8 bg-[#f5f6f4] rounded-3xl relative overflow-hidden"><motion.div
+    initial={{ scale: 0.95, opacity: 0 }}
+    whileInView={{ scale: 1, opacity: 1 }}
+    viewport={{ once: true }}
+    className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-8 w-full max-w-[420px] z-10"
+  ><div className="mb-6"><h4 className="font-bold text-neutral-900 text-lg">Screening Cost</h4><p className="text-sm text-neutral-500">Per candidate, per pipeline</p></div><div className="space-y-2 mb-6"><div className="flex justify-between items-center py-3 px-1 border-b border-neutral-100"><span className="text-sm text-neutral-400 line-through">Manual Resume Review</span><span className="text-sm font-semibold text-neutral-400 line-through">\</span></div><div className="flex justify-between items-center py-3 px-1 border-b border-neutral-100"><span className="text-sm text-neutral-400 line-through">Outsourced Screening</span><span className="text-sm font-semibold text-neutral-400 line-through">\</span></div><div className="flex justify-between items-center py-3 px-1 border-b border-neutral-100"><span className="text-sm text-neutral-400 line-through">Initial Tech Calls</span><span className="text-sm font-semibold text-neutral-400 line-through">\</span></div></div><div className="bg-[#1a1728] rounded-2xl p-6 text-white flex flex-col justify-center"><div className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-1">G A Hiresync • AI MATCHING</div><div className="flex items-baseline gap-2"><span className="text-xl font-bold text-neutral-400 line-through">\</span><span className="text-3xl font-bold text-white">\</span></div></div></motion.div></div>;
+};

@@ -1,0 +1,695 @@
+import AiJobDescriptionSvg from "../assets/Features/AI recuriter tool/Ai JOb descrptiodescription Generator.svg";
+import JdParsingSvg from "../assets/Features/AI recuriter tool/jd parshing.svg";
+import ContainerSvg from "../assets/Features/AI recuriter tool/Container.svg";
+import ResumeParsingSvg from "../assets/Features/AI recuriter tool/Resume parshing.svg";
+import SummaryPopupSvg from "../assets/Features/AI recuriter tool/Summery popup.svg";
+import CandidateProfileSvg from "../assets/Features/Candidate intelligence/Candidate Profile.svg";
+import ResumeBankBuilderSvg from "../assets/Features/Candidate intelligence/Resume Bank builder.svg";
+import ResumeBnkSvg from "../assets/Features/Candidate intelligence/Resume Bnk.svg";
+import ResumeComparisonSvg from "../assets/Features/Candidate intelligence/Resume Comparison.svg";
+import JobPostNegotiationsSvg from "../assets/Features/negotiations/Job post negotiaons.svg";
+import TcNegotiationsSvg from "../assets/Features/negotiations/T&c negtiations.svg";
+import FunnelAnalysisSvg from "../assets/Features/Recuritement insights/Funnel Analysis.svg";
+import HiringAnalyticsSvg from "../assets/Features/Recuritement insights/hiring analytics.svg";
+import RecruiterPerformanceSvg from "../assets/Features/Recuritement insights/Recuriter performace.svg";
+import HirexaModalPng from "../assets/Features/AI recuriter tool/hirexa-modal.webp";
+export const ASSETS = {
+  Container: ContainerSvg,
+  SummeryPopup: SummaryPopupSvg,
+  ResumeParsing: ResumeParsingSvg,
+  ResumeBank: ResumeBnkSvg,
+  CandProfile: CandidateProfileSvg,
+  ResumeComparison: ResumeComparisonSvg,
+  AiJobDescription: AiJobDescriptionSvg,
+  HirexaModal: HirexaModalPng,
+  JdParsing: JdParsingSvg,
+  ResumeBankBuilder: ResumeBankBuilderSvg,
+  JobPostNegotiations: JobPostNegotiationsSvg,
+  TcNegotiations: TcNegotiationsSvg,
+  FunnelAnalysis: FunnelAnalysisSvg,
+  HiringAnalytics: HiringAnalyticsSvg,
+  RecruiterPerformance: RecruiterPerformanceSvg
+};
+export const menuData = {
+  platform: {
+    title: "Features",
+    items: [
+      {
+        slug: "jobs",
+        title: "Jobs & AI Copilot",
+        description: "Gemini-powered Generative JD & skill creation, PDF/Word JD parsing, AI matching threshold & recruiter assignment suggestions, and the Global AI Assistant.",
+        icon: "solar:document-text-bold-duotone",
+        capabilities: [
+          {
+            title: "Generative JD (Sarathi)",
+            description: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, with built-in JD parsing to extract details from your JD document.",
+            icon: "solar:document-text-bold-duotone"
+          },
+          {
+            title: "Collaborative JD Edit Requests",
+            description: "Help agencies and organizations align on the proper JD with up to 3 structured edit requests after job submission.",
+            icon: "solar:pen-new-square-bold-duotone"
+          },
+          {
+            title: "Recruiter Allocation Agent (Yogya)",
+            description: "Assistant that suggests the best-fit recruiter for the JD according to past work and current workload.",
+            icon: "solar:user-plus-bold-duotone"
+          },
+          {
+            title: "Market Analysis Agent (Nipuna)",
+            description: "Instant executive pulse on job health, acceptance signals, profiles sent, and pending actions.",
+            icon: "solar:chart-square-bold-duotone"
+          },
+          {
+            title: "Job Summary AI (Vivarna)",
+            description: "Gives managers an instant overall glance of job progress, profiles sent, pending actions, and closures.",
+            icon: "solar:clipboard-list-bold-duotone"
+          },
+          {
+            title: "Global AI Assistant (Mithwa AI)",
+            description: "Always-available conversational copilot inside G A Hiresync. Ask natural-language questions about active jobs, live pipeline counts, and role requirements.",
+            icon: "solar:chat-round-line-bold-duotone"
+          }
+        ],
+        featureCards: [
+          {
+            headerTitle: "GENERATIVE JD & SKILLS",
+            heading: "Generative JD Creator",
+            bodyText: "Cut job-creation time from 45+ minutes to under 2 minutes. Generate structured job descriptions with auto-generated skill matrices and missing-skill detection.",
+            image: ASSETS.AiJobDescription
+          },
+          {
+            headerTitle: "GLOBAL AI ASSISTANT",
+            heading: "Hirexa AI Recruiting Assistant",
+            bodyText: "Query active jobs and live pipeline metrics in natural language. Check profiles sent, pending actions, selections, and rejections without navigating multiple dashboards.",
+            image: ASSETS.HirexaModal
+          },
+          {
+            headerTitle: "JD PARSING & EDIT REQUESTS",
+            heading: "Interactive AI Job Description & Edit Workspace",
+            bodyText: "Convert unstructured PDF or Word job specs into live G A Hiresync requisitions automatically, and refine salary, skills, or rounds through audited Client\u2013Agency Edit Requests.",
+            image: ASSETS.JdParsing
+          },
+          {
+            headerTitle: "THRESHOLD & ACCEPTANCE AI",
+            heading: "AI Market Feasibility & Relevance Engine",
+            bodyText: "Receive AI Job Post Summaries, Job Acceptance Analysis, and recommended matching score thresholds (e.g., 60% vs 80%) tailored to role complexity.",
+            image: ASSETS.SummeryPopup
+          }
+        ],
+        faqs: [
+          {
+            question: "How does Generative JD (Sarathi) create and parse job descriptions?",
+            answer: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, and includes built-in JD parsing to extract structured requirements directly from uploaded PDF or Word documents."
+          },
+          {
+            question: "How many Collaborative JD Edit Requests are allowed?",
+            answer: "Agencies and client organizations can submit up to 3 structured edit requests after job submission, with every change tracked and timestamped."
+          },
+          {
+            question: "How does Recruiter Allocation Agent (Yogya) assign jobs?",
+            answer: "Yogya evaluates job requirements against each recruiter's past performance and current workload to recommend the best-fit recruiter."
+          },
+          {
+            question: "What do Nipuna, Vivarna, and Mithwa AI do?",
+            answer: "Nipuna provides market standard analysis, Vivarna gives managers an instant overall glance of job progress, and Mithwa AI is your always-available workspace assistant."
+          }
+        ]},
+      {
+        slug: "sourcing",
+        title: "Talent Intelligence & Sourcing",
+        description: "Centralized resume bank with bulk upload, automatic deduplication, plain-English Smart Search, and an AI Online / LinkedIn Sourcing Agent.",
+        icon: "solar:database-bold-duotone",
+        capabilities: [
+          {
+            title: "LinkedIn & AI Sourcing (Anvesha)",
+            description: "An AI agent that generates X-Ray and Boolean search strings to extract and pull matching candidate profiles from LinkedIn bios directly into G A Hiresync.",
+            icon: "solar:magic-stick-3-bold-duotone"
+          },
+          {
+            title: "Smart Search (Drishti)",
+            description: "Generates suitable skills to filter profiles from G A Hiresync's associated agency resume bank, lets users add custom skills, and provides an adjustable AI matching threshold.",
+            icon: "solar:magnifer-bold-duotone"
+          },
+          { title: "Public Job Board", description: "Publish open roles publicly for inbound applications—candidate profiles are automatically allocated to the dedicated recruiter board for filtering.", icon: "solar:globe-bold-duotone" },
+          { title: "Direct LinkedIn Job Posting", description: "Publish open roles directly to LinkedIn from G A Hiresync and sync inbound applicants into your recruiter workspace.", icon: "solar:share-circle-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "ONLINE SOURCING AGENT",
+            heading: "Autonomous Sourcing Crawler",
+            bodyText: "When an open role needs fresh external profiles fast, discover verified LinkedIn talent and track sourced-profile status directly inside G A Hiresync without external spreadsheets.",
+            image: ASSETS.Container
+          },
+          {
+            headerTitle: "RESUME BANK & DEDUPLICATION",
+            heading: "G A Hiresync Database",
+            bodyText: "Every resume ever sourced becomes a permanent, searchable asset. Built-in deduplication detects existing candidate records and merges or flags duplicates before client submission.",
+            image: ASSETS.ResumeBank
+          },
+          {
+            headerTitle: "PLAIN-ENGLISH SMART SEARCH",
+            heading: "Smart Database Search & Talent Bank",
+            bodyText: "Find matching candidates in natural language with semantic relevance ranking\u2014surfacing qualified talent even when resume wording differs from exact keywords.",
+            image: ASSETS.ResumeParsing
+          }
+        ],
+        faqs: [
+          {
+            question: "How does LinkedIn & AI Sourcing (Anvesha) find candidates?",
+            answer: "Anvesha automatically generates X-Ray and Boolean search strings to extract and pull matching candidate profiles from LinkedIn bios directly into G A Hiresync."
+          },
+          {
+            question: "How does Smart Search (Drishti) filter profiles?",
+            answer: "Drishti generates suitable skills to filter profiles from G A Hiresync's associated agency resume bank, lets users add custom skills, and provides an adjustable AI matching threshold."
+          },
+          {
+            question: "Where do Public Job Board applications go?",
+            answer: "Inbound candidate profiles from the Public Job Board are automatically allocated to the dedicated recruiter board for filtering."
+          }
+        ]},
+      {
+        slug: "screening",
+        title: "Candidate Screening & Evaluations",
+        description: "Multi-dimensional resume scoring, structured 1\u201310 evaluation scorecards, dedicated Interviewer Conduct Portal, Joining Probability Agent, and side-by-side comparison.",
+        icon: "solar:user-check-bold-duotone",
+        capabilities: [
+          { title: "AI Screening & Resume Score (Pratibha)", description: "Step 1: AI parses and scores each resume against the JD, telling you whether the profile is properly aligned with the given JD or not.", icon: "solar:cpu-bolt-bold-duotone" },
+          { title: "Manual Skill Scoring & AI Questions (Prashna)", description: "Step 2: Recruiters score candidate skills manually, assisted by AI-generated interview questions tailored to the JD.", icon: "solar:clipboard-check-bold-duotone" },
+          { title: "Resume Comparison (Samiksha)", description: "Objective side-by-side comparison of 3 candidates on skills, experience, compensation, and evaluation scores.", icon: "solar:users-group-two-rounded-bold-duotone" },
+          { title: "Dedicated Interviewer Portal", description: "Distraction-free workspace for panelists to view assigned interviews, review candidate resumes, and score candidate skills.", icon: "solar:user-check-bold-duotone" },
+          { title: "Gatherly (Live Conduct Workspace)", description: "Gatherly integration within G A Hiresync helps users schedule and conduct interviews in-app, delivering full transcriptions and an AI summary of the entire interview.", icon: "solar:videocamera-record-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "AI SCREENING & FITMENT",
+            heading: "AI Screening & Resume Fitment Score",
+            bodyText: "Auto-screen incoming resumes against job requirements, run AI Rejection Analysis to calibrate client expectations, and assess offer-dropout risk with the Joining Probability Agent.",
+            image: ASSETS.ResumeParsing
+          },
+          {
+            headerTitle: "INTERVIEWER CONDUCT PORTAL",
+            heading: "Human Evaluation & Skill Rating Scorecard",
+            bodyText: "Engineering leads and hiring managers get a distraction-free Interviewer Portal to review candidate resumes, conduct rounds, and submit structured 1\u201310 competency scorecards\u2014with sensitive billing data hidden.",
+            image: ASSETS.CandProfile
+          },
+          {
+            headerTitle: "SIDE-BY-SIDE COMPARISON",
+            heading: "3-Candidate Decision Grid",
+            bodyText: "Shortlist finalists objectively by comparing skill fit, experience, CTC, and panelist ratings side by side with data-backed justification for clients.",
+            image: ASSETS.ResumeComparison
+          }
+        ],
+        faqs: [
+          {
+            question: "How does the Joining Probability Agent reduce offer dropouts?",
+            answer: "For candidates serving long notice periods (e.g., 60 days), the Joining Probability Agent analyzes engagement patterns and candidate signals to estimate joining likelihood\u2014enabling proactive retention check-ins and backup pipelining."
+          },
+          {
+            question: "What does the Dedicated Interviewer Portal include?",
+            answer: "Technical and hiring interviewers get a focused workspace (Overview, Assigned Interviews, Conduct, and Calendar) to review candidate resumes and submit structured evaluation scorecards without seeing agency commercial or billing data."
+          },
+          {
+            question: "How does AI Rejection Analysis help recruiters?",
+            answer: "When multiple candidates are rejected at Round 2, AI Rejection Analysis identifies recurring rejection patterns across submissions so recruiters can immediately recalibrate sourcing to match client expectations."
+          },
+          {
+            question: "What does the 3-Candidate Compare Matrix evaluate?",
+            answer: "It displays a side-by-side comparison across finalists simultaneously\u2014contrasting skill match, experience, current vs. expected CTC, notice period, and structured scorecard ratings."
+          }
+        ]
+      },
+      {
+        slug: "pipeline",
+        title: "Scheduling, Pipeline & Analytics",
+        description: "Multi-stage active pipeline with audited overrides, tabbed role-based interview calendars, candidate reconfirmations, and hiring funnel analytics.",
+        icon: "solar:tuning-bold-duotone",
+        capabilities: [
+          { title: "Multi-Stage Pipeline", description: "End-to-end pipeline monitoring for every candidate profile from Screening through Joined and Replacement—check any candidate's status at a single glance.", icon: "solar:tuning-bold-duotone" },
+          { title: "Candidate Reconfirmations", description: "Systematically monitor pre-joining candidate commitment and track hesitation early.", icon: "solar:check-circle-bold-duotone" },
+          { title: "Client & Recruiter Scheduling", description: "Schedule and monitor interview bookings across Schedule, Upcoming, Pending, Completed, and Not-Completed tabs for clients and recruiters.", icon: "solar:calendar-bold-duotone" },
+          { title: "Hiring Analytics & Outcomes", description: "Track funnel drop-off rates, time-to-fill, recruiter outcomes delivered, and historical job delivery for data-driven QBRs.", icon: "solar:pulse-2-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "PIPELINE & RECONFIRMATIONS",
+            heading: "Automated Candidate Pipeline Telemetry",
+            bodyText: "Monitor Screening, Round 1, Round 2, Offered, Joined, and Dropped stages in real time\u2014with Mandatory Override controls and pre-joining Candidate Reconfirmations to protect offer-to-joining ratios.",
+            image: ASSETS.FunnelAnalysis
+          },
+          {
+            headerTitle: "TABBED INTERVIEW CALENDARS",
+            heading: "Automated Interview Scheduling",
+            bodyText: "Eliminate scheduling chaos with role-specific calendars and Schedule, Upcoming, Pending, Completed, and Not-Completed tabs so overdue interviewer feedback is never missed.",
+            image: ASSETS.CandProfile
+          },
+          {
+            headerTitle: "ANALYTICS & RECRUITER OUTCOMES",
+            heading: "Recruiter Delivery & Allocation Matrix",
+            bodyText: "Measure stage-by-stage funnel drop-offs, time-to-fill, and individual recruiter outcomes delivered\u2014giving leadership objective metrics for coaching and client QBRs.",
+            image: ASSETS.HiringAnalytics
+          }
+        ],
+        faqs: [
+          {
+            question: "How do Candidate Reconfirmations prevent offer-to-joining drop-offs?",
+            answer: "While offered candidates serve notice periods, recruiters run scheduled reconfirmation checkpoints inside G A Hiresync to track commitment and surface any hesitation early before a no-show occurs."
+          },
+          {
+            question: "How do Unified Role-Based Interview Calendars prevent missed feedback?",
+            answer: "Recruiters, Agency Managers, Clients, and Interviewers each get tailored calendar views plus tabbed interview lists (Upcoming, Pending, Completed, Not Completed) that immediately highlight overdue scorecards."
+          },
+          {
+            question: "What do Hiring Analytics and Recruiter Outcomes measure?",
+            answer: "Leadership gets real-time funnel conversion rates, stage-by-stage drop-off analysis, time-to-fill trends, and per-recruiter submission, interview, and closure metrics for performance reviews and client QBRs."
+          }
+        ]
+      },
+      {
+        slug: "network",
+        title: "Agency\u2013Client Network & Comms",
+        description: "Six-role portals, digital T&C negotiations with AI Negotiation Analysis, real-time in-app chat, Public Job Board, Shared Views, and Admin controls.",
+        icon: "solar:buildings-3-bold-duotone",
+        capabilities: [
+          {
+            title: "Agency–Enterprise Connection & Community",
+            description: "Companies connect with agencies using unique partner codes, while agencies invite clients to collaborate and proceed directly into digital terms and conditions.",
+            icon: "solar:users-group-two-rounded-bold-duotone"
+          },
+          {
+            title: "Digital T&C & Negotiation (Yuktha)",
+            description: "Formalize agency\u2013organization T&C (fees, payment terms, replacement clauses) in-app with version tracking and AI Negotiation Analysis to surface alignment gaps.",
+            icon: "solar:hand-money-bold-duotone"
+          },
+          {
+            title: "Support Ticketing with G A GRID",
+            description: "Integrated with G A GRID for the ticketing module, helping customer teams track and resolve concerns and issues across all user roles.",
+            icon: "solar:ticket-bold-duotone"
+          },
+          {
+            title: "In-App Chat",
+            description: "Real-time contextual messaging between recruiters, agencies, and clients linked directly to hiring workflows.",
+            icon: "solar:chat-round-dots-bold-duotone"
+          },
+          {
+            title: "Real-Time Notifications",
+            description: "Instant alerts for submissions, interview updates, approvals, and candidate milestones.",
+            icon: "solar:bell-bold-duotone"
+          },
+          {
+            title: "Reopened Job Candidate Outreach",
+            description: "Send automated reminder emails to past applicants when a job is reopened so they can update and resubmit their resumes in the G A Hiresync portal.",
+            icon: "solar:letter-bold-duotone"
+          }
+        ],
+        featureCards: [
+          {
+            headerTitle: "SIX-ROLE ARCHITECTURE",
+            heading: "Recruitment Vendor & Client Connection",
+            bodyText: "Purpose-built portals for Agencies, Clients, Recruiters, Interviewers, Candidates, and Accountants\u2014backed by real-time in-app chat, notifications, and zero-login shared shortlist views.",
+            image: ASSETS.Container
+          },
+          {
+            headerTitle: "T&C & NEGOTIATIONS",
+            heading: "Recruitment Vendor Manager Approval & Change Requests",
+            bodyText: "Formalize placement fees, warranty clauses, and payment schedules digitally before hiring begins. Use AI Negotiation Analysis to surface friction points and approve terms with a full audit trail.",
+            image: ASSETS.TcNegotiations
+          },
+          {
+            headerTitle: "AI RECRUITER ASSIGNMENT",
+            heading: "Recruiter Assignment & Replacement Allocation",
+            bodyText: "Match incoming client requisitions to the best-suited recruiter using AI assignment suggestions based on domain history and live bandwidth, plus instant priority backfill reallocation.",
+            image: ASSETS.RecruiterPerformance
+          }
+        ],
+        faqs: [
+          {
+            question: "How does the Six-Role Architecture keep data isolated across stakeholders?",
+            answer: "G A Hiresync provides dedicated layouts and strict role-based access control for Agencies, Clients, Recruiters, Interviewers, Candidates, and Accountants. Interviewers only see scheduled rounds and resumes\u2014never agency billing\u2014while competing agencies remain strictly isolated."
+          },
+          {
+            question: "How do Agency\u2013Organization Terms & Conditions (T&C) and Change Requests work?",
+            answer: "Before hiring begins, agencies and corporate clients formalize commission fees, payment terms, and replacement guarantees inside the T&C module. If any term needs adjustment, managers raise structured in-app Change Requests (CRs) with AI Negotiation Analysis and a timestamped audit trail."
+          },
+          {
+            question: "What do Platform Admin Controls & Public Views provide?",
+            answer: "Super-admins monitor platform revenue, user feedback, support tickets, and engagement tools centrally, while teams publish open roles to the Public Job Board and share zero-login shortlist views with executives."
+          }
+        ]
+      },
+      {
+        slug: "billing",
+        title: "Post-Hire, Replacements & AI Credits",
+        description: "Post-offer candidate document collection, post-hire replacement monitoring under agreed terms, and transparent AI credit usage tracking.",
+        icon: "solar:hand-money-bold-duotone",
+        capabilities: [
+          {
+            title: "Document Collection",
+            description: "G A Hiresync helps you collect and verify candidate documents after offer acceptance in one organized place.",
+            icon: "solar:folder-with-files-bold-duotone"
+          },
+          {
+            title: "Replacement Tracking",
+            description: "Monitor post-hire candidate replacements strictly based on the agreed terms and conditions between agencies and enterprises.",
+            icon: "solar:shield-check-bold-duotone"
+          },
+          {
+            title: "AI Credits Monitoring",
+            description: "Track how many AI credits your team spends, which actions and agents consume them, and manage credit usage clearly.",
+            icon: "solar:cpu-bolt-bold-duotone"
+          }
+        ],
+        featureCards: [
+          {
+            headerTitle: "POST-HIRE INTAKE",
+            heading: "Candidate Document Collection & Intake",
+            bodyText: "Collect candidate identification, educational certificates, and relieving letters in one structured intake hub ready for enterprise onboarding teams.",
+            image: ASSETS.CandProfile
+          },
+          {
+            headerTitle: "ACCOUNTANT PORTAL & CREDITS",
+            heading: "Automated Milestone Tenure Billing",
+            bodyText: "Separate financial operations cleanly into a dedicated Accountant Portal with multi-role invoice tracking, AI Credits subscription checkout, and manager-controlled AI credit allotment.",
+            image: ASSETS.JobPostNegotiations
+          },
+          {
+            headerTitle: "REPLACEMENTS & REOPEN JOBS",
+            heading: "90-Day Replacement Guarantee",
+            bodyText: "If a newly joined candidate exits within the guarantee window, clients trigger structured replacement requests and agencies reopen jobs seamlessly without rebuilding the requisition.",
+            image: ASSETS.Container
+          },
+          {
+            headerTitle: "SUPPORT TICKETING WITH G A GRID",
+            heading: "Support & Commercial Dispute Ticket Center",
+            bodyText: "Built-in internal and external ticketing lets candidates, clients, and agencies raise operational or billing tickets directly from their dashboard for fast SLA resolution.",
+            image: ASSETS.TcNegotiations
+          }
+        ],
+        faqs: [
+          {
+            question: "How does post-offer Document Collection work?",
+            answer: "After offer acceptance, G A Hiresync helps you collect and verify candidate documents in one structured, organized place ready for onboarding."
+          },
+          {
+            question: "How does Replacement Tracking work?",
+            answer: "G A Hiresync monitors post-hire candidate replacements strictly based on the agreed terms and conditions between agencies and enterprises."
+          },
+          {
+            question: "How does AI Credits Monitoring work?",
+            answer: "You can track exactly how many AI credits your team spends, which actions and AI agents consume them, and manage credit usage clearly."
+          }
+        ]
+      }
+    ]
+  },
+  solutions: {
+    title: "Solutions by Stakeholder",
+    items: [
+      {
+        slug: "recruitment-vendors",
+        title: "For Recruitment Vendors",
+        badge: "Agency & Headhunters",
+        headline: "Run your agency pipeline from client terms to placement in one workspace",
+        subheadline: "Connect with enterprise clients via partner invites, lock digital T&C with Yuktha, allocate jobs with Yogya, and track candidates from sourcing to post-hire replacement.",
+        description: "Monetize talent pools, accelerate candidate submissions, and automate placement milestone collections.",
+        icon: "solar:buildings-3-bold-duotone",
+        stats: [
+          { tag: "Protection", value: "100%", label: "Submission Ownership Lock", subtext: "Cryptographic submittal timestamp guarantees fee attribution." },
+          { tag: "Turnaround", value: "< 24 Hrs", label: "Client Feedback SLA", subtext: "Direct integration into client review stages eliminates ghosting." },
+          { tag: "Billing", value: "30-60-90", label: "Automated Milestone Triggers", subtext: "Invoices dispatch automatically as candidate tenure is verified." }
+        ],
+        capabilities: [
+          {
+            title: "Agency–Enterprise Connection & Digital T&C (Yuktha)",
+            description: "Invite enterprise clients to collaborate, formalize placement fees and replacement clauses in-app, and use Yuktha AI Negotiation Analysis to surface alignment gaps.",
+            icon: "solar:hand-money-bold-duotone"
+          },
+          {
+            title: "Recruiter Allocation (Yogya) & Sourcing (Anvesha, Drishti)",
+            description: "Auto-allocate mandates to best-fit recruiters with Yogya, extract passive LinkedIn profiles with Anvesha, and filter your resume bank with Drishti Smart Search.",
+            icon: "solar:users-group-two-rounded-bold-duotone"
+          },
+          {
+            title: "AI Screening & Comparison (Pratibha, Prashna, Samiksha)",
+            description: "Score resume-to-JD alignment with Pratibha, capture 1–10 skill scores with Prashna, and present side-by-side candidate comparisons with Samiksha.",
+            icon: "solar:shield-check-bold-duotone"
+          },
+          {
+            title: "Multi-Stage Pipeline, Document Collection & Replacement Tracking",
+            description: "Monitor every candidate from Screening to Joined, collect post-offer documents, and manage replacements strictly under agreed terms.",
+            icon: "solar:tuning-bold-duotone"
+          }
+        ],
+        workflowSteps: [
+          { step: "01", title: "Connect & Lock Terms", description: "Onboard enterprise clients, formalize fee structures and replacement clauses with Yuktha, and route mandates via Yogya.", icon: "solar:lock-keyhole-bold" },
+          { step: "02", title: "Source & Calibrate", description: "Discover passive talent with Anvesha, query your private vault with Drishti, and rank finalists using Pratibha and Samiksha.", icon: "solar:magnifer-bold" },
+          { step: "03", title: "Deliver & Govern Post-Hire", description: "Manage interview stages through Joined, re-engage past applicants via email when jobs reopen, centralize document verification, and enforce replacement terms.", icon: "solar:check-circle-bold" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "DATA ISOLATION",
+            heading: "G A Hiresync Database",
+            bodyText: "Zero cross-vendor data leaks. Even if multiple vendors interact with the same candidate profile, your interview notes, candidate communications, and submission records stay completely sequestered in your private vault.",
+            image: ASSETS.ResumeBank
+          },
+          {
+            headerTitle: "IMMUTABLE OWNERSHIP",
+            heading: "Recruitment Vendor & Client Connection",
+            bodyText: "Lock candidate submittal rights with cryptographic timestamps. Avoid fee disputes across multi-agency mandates with transparent ownership ledger tracking.",
+            image: ASSETS.TcNegotiations
+          },
+          {
+            headerTitle: "COMMERCIAL PROTECTION",
+            heading: "Recruitment Vendor Manager Approval & Change Requests",
+            bodyText: "Review commission structures and guarantee terms directly in-app. Request structured Change Requests (CRs) in one click without back-and-forth emails.",
+            image: ASSETS.TcNegotiations
+          },
+          {
+            headerTitle: "PLACEMENT SETTLEMENT",
+            heading: "Automated Milestone Tenure Billing",
+            bodyText: "Invoices generate automatically at candidate retention milestones (Day 30, 60, 90) linked with verified HR payroll feeds, ensuring prompt payments.",
+            image: ASSETS.TcNegotiations
+          }
+        ],
+        faqs: [
+          {
+            question: "How is candidate ownership guaranteed if two vendors submit the same profile?",
+            answer: "G A Hiresync logs verified cryptographic timestamps for every candidate submittal. The first vendor to submit an approved candidate receives exclusive representation for that mandate within the agreed SLA window."
+          },
+          {
+            question: "Can clients or other agencies see my candidate notes or pricing?",
+            answer: "Never. Your talent vault is isolated with multi-tenant encryption. Clients only see candidate details you choose to submit, and other agencies have zero visibility into your talent pipeline."
+          },
+          {
+            question: "How do agencies connect with enterprise clients and set terms?",
+            answer: "Agencies invite clients or connect via unique partner codes, then formalize fee structures and replacement clauses in-app with Yuktha AI Negotiation Analysis."
+          }
+        ]
+      },
+      {
+        slug: "enterprises",
+        title: "For Enterprise Talent Teams",
+        badge: "In-House TA & HR Leaders",
+        headline: "Orchestrate every external vendor in one intelligent hiring workspace",
+        subheadline: "Eliminate fragmented email submissions, subjective recruiter bias, and delayed interviews. Benchmark multiple agencies side-by-side with calibrated criteria and explainable candidate match scores.",
+        description: "Calibrate job requirements, benchmark multiple vendors, and shortlist top talent in record time.",
+        icon: "solar:city-bold-duotone",
+        stats: [
+          { tag: "Velocity", value: "48 Hours", label: "Shortlist Turnaround", subtext: "Average time from requisition broadcast to approved candidate shortlists." },
+          { tag: "Efficiency", value: "94%", label: "First-Round Approval Fit", subtext: "Hiring managers accept 9 out of 10 submitted candidates on initial review." },
+          { tag: "Control", value: "0 Inboxes", label: "Zero Email Clutter", subtext: "All vendor submittals, scorecards, and scheduling consolidated in-app." }
+        ],
+        capabilities: [
+          {
+            title: "Generative JD (Sarathi) & Edit Requests",
+            description: "Create complete, structured JDs in 3–5 minutes with Sarathi (or parse uploaded docs), and request up to 3 post-submission JD edits.",
+            icon: "solar:document-add-bold-duotone"
+          },
+          {
+            title: "Agency–Enterprise Connection & Digital T&C (Yuktha)",
+            description: "Connect with preferred recruitment agencies using unique partner codes and formalize terms and conditions cleanly in-app.",
+            icon: "solar:users-group-two-rounded-bold-duotone"
+          },
+          {
+            title: "Market Analysis (Nipuna) & Resume Comparison (Samiksha)",
+            description: "Benchmark compensation and talent supply with Nipuna, then review side-by-side 3-candidate comparisons from Samiksha.",
+            icon: "solar:cpu-bolt-bold-duotone"
+          },
+          {
+            title: "Hiring Analytics & Replacement Tracking",
+            description: "Monitor interview scheduling, funnel outcomes, post-offer document collection, and replacement guarantees under agreed terms.",
+            icon: "solar:chart-2-bold-duotone"
+          }
+        ],
+        workflowSteps: [
+          { step: "01", title: "Draft & Connect Partners", description: "Build calibrated JDs in minutes with Sarathi and connect with recruitment agencies via unique partner codes.", icon: "solar:plain-bold" },
+          { step: "02", title: "Compare & Interview", description: "Review Pratibha fitment scores, Samiksha 3-candidate comparisons, and Gatherly AI interview summaries.", icon: "solar:magnifer-bold" },
+          { step: "03", title: "Hire, Collect & Monitor", description: "Track every stage through Joined, collect onboarding documents, and monitor replacement terms in one place.", icon: "solar:calendar-date-bold" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "MULTI-VENDOR SHORTLISTS",
+            heading: "3-Candidate Decision Grid",
+            bodyText: "Put finalists side by side with automated scoring against enterprise job requirements, evaluating compensation, notice buyouts, and technical depth.",
+            image: ASSETS.ResumeComparison
+          },
+          {
+            headerTitle: "INTELLIGENT PRE-SCREENING",
+            heading: "AI Screening & Resume Fitment Score",
+            bodyText: "Auto-screen incoming candidate resumes with multi-dimensional match algorithms and objective fitment ratings across all participating agencies.",
+            image: ASSETS.CandProfile
+          },
+          {
+            headerTitle: "NETWORK ORCHESTRATION",
+            heading: "Recruitment Vendor & Client Connection",
+            bodyText: "Manage all approved staffing partners from one centralized console. Track placement SLAs, tier assignments, and active submittals with full visibility.",
+            image: ASSETS.Container
+          },
+          {
+            headerTitle: "STRUCTURED EVALUATION",
+            heading: "Human Evaluation & Skill Rating Scorecard",
+            bodyText: "Equip interview panelists with domain-specific evaluation rubrics, capturing objective competency scores without bias.",
+            image: ASSETS.CandProfile
+          }
+        ],
+        faqs: [
+          {
+            question: "How does G A Hiresync eliminate agency submittal clutter?",
+            answer: "All invited vendors submit through dedicated partner portals. Submissions are instantly matched against your calibrated parameters, deduplicated against existing database records, and pre-ranked for panel review."
+          },
+          {
+            question: "Can our existing ATS (Greenhouse, Lever, Workday) sync with G A Hiresync?",
+            answer: "Yes. G A Hiresync acts as the intelligent multi-vendor management and screening layer, pushing shortlisted finalists and panel scorecards into your core HRIS/ATS via secure enterprise webhooks."
+          },
+          {
+            question: "How do vendor scorecards help enterprise procurement?",
+            answer: "Scorecards automatically benchmark agency conversion rates, response velocity, and 90-day retention performance, giving talent leaders hard data to negotiate future commercial tiers."
+          }
+        ]
+      },
+      {
+        slug: "interviewers",
+        title: "For Interviewers & Hiring Panels",
+        badge: "Technical & Functional Panels",
+        headline: "Run focused, structured interviews with zero resume-hunting",
+        subheadline: "Give panelists a distraction-free workspace with assigned interviews, Gatherly live conduct with transcriptions and AI summaries, and 1–10 competency scoring.",
+        description: "Distraction-free interview portal with Gatherly live conduct, AI summaries, and structured 1–10 skill scoring.",
+        icon: "solar:users-group-rounded-bold-duotone",
+        stats: [
+          { tag: "Focus", value: "1 Portal", label: "Distraction-Free Workspace", subtext: "View assigned interviews, resumes, and scorecards in one clean view." },
+          { tag: "Clarity", value: "1–10", label: "Structured Skill Scoring", subtext: "Evaluate candidates objectively with Prashna competency rubrics." },
+          { tag: "Recall", value: "100%", label: "AI Interview Summaries", subtext: "Gatherly captures full transcriptions and structured AI summaries." }
+        ],
+        capabilities: [
+          {
+            title: "Dedicated Interviewer Portal",
+            description: "Distraction-free workspace for panelists to view assigned interviews, review candidate resumes, and score candidate skills.",
+            icon: "solar:user-check-rounded-bold-duotone"
+          },
+          {
+            title: "Gatherly (Live Conduct Workspace)",
+            description: "Built-in Gatherly integration inside G A Hiresync to conduct interviews, record full transcriptions, and generate AI interview summaries.",
+            icon: "solar:videocamera-record-bold-duotone"
+          },
+          {
+            title: "Manual Skill Scoring & AI Questions (Prashna)",
+            description: "Score candidate skills on a structured 1–10 scale with AI-generated role-specific interview questions from Prashna.",
+            icon: "solar:clipboard-check-bold-duotone"
+          },
+          {
+            title: "Client & Recruiter Scheduling",
+            description: "Stay aligned on Schedule, Upcoming, Pending, Completed, and Not-Completed interview bookings in real time.",
+            icon: "solar:calendar-bold-duotone"
+          }
+        ],
+        workflowSteps: [
+          { step: "01", title: "Review Assigned Candidates", description: "Open the Dedicated Interviewer Portal to see upcoming slots, resumes, and Prashna AI interview questions.", icon: "solar:document-text-bold" },
+          { step: "02", title: "Conduct Live on Gatherly", description: "Run the interview directly inside G A Hiresync with automatic live transcription and AI summary generation.", icon: "solar:videocamera-bold" },
+          { step: "03", title: "Submit 1–10 Scorecards", description: "Submit structured skill ratings immediately so recruiters and clients can move finalists forward without delay.", icon: "solar:check-square-bold" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "INTERVIEWER WORKSPACE",
+            heading: "Dedicated Interviewer Portal",
+            bodyText: "Panelists see only their assigned interviews, candidate resumes, and skill scorecards without pipeline clutter.",
+            image: ASSETS.CandProfile
+          }
+        ],
+        faqs: [
+          {
+            question: "Do interviewers need to install a separate video app?",
+            answer: "No. Gatherly is integrated directly inside G A Hiresync, giving panelists live conduct, full transcriptions, and AI summaries in one workspace."
+          },
+          {
+            question: "How does Prashna help during technical rounds?",
+            answer: "Prashna generates tailored interview questions from the JD and candidate resume and provides structured 1–10 skill scoring rubrics."
+          }
+        ]
+      }
+    ]
+  },
+  resources: {
+    title: "Resources & Knowledge",
+    items: [
+      {
+        slug: "blog",
+        title: "Recruitment Engineering Blog",
+        description: "Deep-dives into AI calibration, vendor management best practices, and hiring velocity metrics.",
+        icon: "solar:notes-bold-duotone",
+        badge: "Articles",
+        capabilities: [
+          { title: "Architectural Breakdowns", description: "How modern recruitment firms scale with autonomous AI.", icon: "solar:notes-bold-duotone" },
+          { title: "Industry Benchmarks", description: "Average placement turnaround times and fee benchmarks.", icon: "solar:chart-2-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "INSIGHTS",
+            heading: "Modern Recruitment Playbooks",
+            bodyText: "Actionable frameworks for recruitment vendor leaders and enterprise talent acquisition heads.",
+            image: ASSETS.HiringAnalytics
+          }
+        ]
+      },
+      {
+        slug: "faqs",
+        title: "Knowledge Base & FAQs",
+        description: "Everything you need to know about G A Hiresync security, integrations, and deployment workflows.",
+        icon: "solar:question-circle-bold-duotone",
+        badge: "Help Center",
+        capabilities: [
+          { title: "Security & Tenancy", description: "SOC2 compliance, private data vaults, and candidate privacy.", icon: "solar:shield-check-bold-duotone" },
+          { title: "ATS & CRM Integration", description: "Seamless connectors with Greenhouse, Lever, and Workday.", icon: "solar:widget-add-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "ANSWERS",
+            heading: "Frequently Asked Questions",
+            bodyText: "Quick answers to common questions about data isolation, vendor invites, and enterprise setups.",
+            image: ASSETS.SummeryPopup
+          }
+        ]
+      },
+      {
+        slug: "integrations",
+        title: "Integrations Directory",
+        description: "Connect G A Hiresync directly with WhatsApp, LinkedIn, Google Workspace, Microsoft Teams, Zoom, Workday, and enterprise ERPs.",
+        icon: "solar:widget-add-bold-duotone",
+        badge: "Ecosystem",
+        capabilities: [
+          { title: "Candidate Messaging Channels", description: "WhatsApp Business API and SMS automated interview reminders.", icon: "solar:chat-round-dots-bold-duotone" },
+          { title: "Calendar & Video Rooms", description: "Google Meet, Outlook Calendar, MS Teams, and Zoom automatic provisioning.", icon: "solar:calendar-bold-duotone" },
+          { title: "Core ATS & HRIS Connectors", description: "Bi-directional requisition and candidate sync with Workday, Greenhouse, and Lever.", icon: "solar:buildings-3-bold-duotone" },
+          { title: "ERP & Milestone Ledger", description: "Automated 30/60/90-day placement billing sync with SAP, Oracle NetSuite, and QuickBooks.", icon: "solar:wallet-money-bold-duotone" }
+        ],
+        featureCards: [
+          {
+            headerTitle: "ECOSYSTEM",
+            heading: "Works With Your Enterprise Stack",
+            bodyText: "Zero rip-and-replace. G A Hiresync hooks directly into your preferred messaging, video panels, and identity tools.",
+            image: ASSETS.Container
+          }
+        ]
+      }
+    ]
+  }
+};

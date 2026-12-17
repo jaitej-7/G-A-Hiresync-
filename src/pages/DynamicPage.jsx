@@ -1,0 +1,159 @@
+import { useEffect, useState, useRef } from "react";
+import { useParams, Navigate, useLocation } from "react-router-dom";
+import { SEOHead } from "../components/common/SEOHead";
+import { PageCTA } from "../components/common/PageCTA";
+import { menuData } from "../data/menuData";
+import { DynamicHero } from "../components/dynamic/DynamicHero";
+import { CapabilitiesSidebar } from "../components/dynamic/CapabilitiesSidebar";
+import { DynamicFaqSection } from "../components/dynamic/DynamicFaqSection";
+import { DynamicWidgetRouter } from "../components/dynamic/widgets/DynamicWidgetRouter";
+import scenicHorizonBg1 from "../assets/hero/scenic-horizon-bg.webp";
+import scenicHorizonBg2 from "../assets/hero/scenic-horizon-bg-2.webp";
+import scenicHorizonBg3 from "../assets/hero/scenic-horizon-bg-3.webp";
+import scenicHorizonBg4 from "../assets/hero/scenic-horizon-bg-4.webp";
+import scenicHorizonBg5 from "../assets/hero/scenic-horizon-bg-5.webp";
+const FEATURE_STAGE_BGS = {
+  "network": scenicHorizonBg1,
+  "jobs": scenicHorizonBg2,
+  "sourcing": scenicHorizonBg3,
+  "screening": scenicHorizonBg4,
+  "pipeline": scenicHorizonBg4,
+  "billing": scenicHorizonBg5,
+  "team-billing": scenicHorizonBg5,
+  "dashboards": scenicHorizonBg4,
+  // Fallbacks
+  "job-studio": scenicHorizonBg2,
+  "sourcing-vault": scenicHorizonBg3,
+  "candidate-intelligence": scenicHorizonBg4,
+  "recruitment-insights": scenicHorizonBg4,
+  "vendor-finance-compliance": scenicHorizonBg5,
+  "negotiations-finance": scenicHorizonBg5,
+  "bgv-compliance": scenicHorizonBg1
+};
+const LEGACY_SLUG_MAP = {
+  "team-billing": "billing",
+  "dashboards": "pipeline",
+  "job-studio": "jobs",
+  "sourcing-vault": "sourcing",
+  "candidate-intelligence": "screening",
+  "recruitment-insights": "pipeline",
+  "vendor-finance-compliance": "billing"
+};
+const DynamicPage = ({ type }) => {
+  const { slug } = useParams();
+  const location = useLocation();
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace("#", "");
+    const t = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+    return () => clearTimeout(t);
+  }, [location.hash, slug]);
+  const [activeSection, setActiveSection] = useState(0);
+  const sectionRefs = useRef([]);
+  const isLegacySlug = Boolean(slug && LEGACY_SLUG_MAP[slug]);
+  const safeType = type || "platform";
+  const sectionData = menuData[safeType] || menuData.platform;
+  let pageData = sectionData.items.find((item) => item.slug === slug);
+  if (!pageData) {
+    let found;
+    for (const key in menuData) {
+      found = menuData[key].items?.find((item) => item.slug === slug);
+      if (found) break;
+    }
+    pageData = found;
+  }
+  const capabilities = pageData?.capabilities || [];
+  const featureCards = pageData?.featureCards || [];
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+  useEffect(() => {
+    if (!capabilities.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Number(entry.target.getAttribute("data-index"));
+            setActiveSection(index);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 }
+    );
+    sectionRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+    return () => observer.disconnect();
+  }, [capabilities]);
+  if (isLegacySlug && slug) {
+    return <Navigate to={`/features/${LEGACY_SLUG_MAP[slug]}`} replace />;
+  }
+  if (!pageData) {
+    return <Navigate to="/features/jobs" replace />;
+  }
+  const handleSelectSection = (index) => {
+    const target = sectionRefs.current[index];
+    if (target) {
+      const navOffset = 70;
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = target.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - navOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+  const stageBg = slug && FEATURE_STAGE_BGS[slug] ? FEATURE_STAGE_BGS[slug] : scenicHorizonBg1;
+  return <div className="min-h-screen bg-white relative z-10 font-sans text-slate-900"><SEOHead
+    title={`${pageData.title} | G A Hiresync Platform`}
+    description={pageData.description || "Explore advanced recruitment capabilities with G A Hiresync's intelligent operating system."}
+    canonicalPath={`/features/${slug || ""}`}
+    keywords={`recruitment platform, ${pageData.title}, staffing software, hiring automation`}
+  />{
+    /* Hero Section */
+  }<DynamicHero pageData={pageData} safeType={safeType} slug={slug} />{
+    /* Anchor spacer */
+  }<div id="explore" className="h-8 bg-white" />{
+    /* Capabilities Section */
+  }{capabilities.length > 0 && <div className="bg-[#FAFAF9] text-slate-900 flex relative w-full border-t border-slate-200/80">{
+    /* Left Sticky Sidebar */
+  }<CapabilitiesSidebar
+    capabilities={capabilities}
+    activeSection={activeSection}
+    onSelectSection={handleSelectSection}
+  />{
+    /* Right Content Area */
+  }<div className="w-full lg:w-[70%]">{capabilities.map((cap, idx) => {
+    const feature = featureCards[idx];
+    return <div
+      key={idx}
+      id={`feature-${idx}`}
+      ref={(el) => sectionRefs.current[idx] = el}
+      data-index={idx}
+      className="flex flex-col lg:min-h-screen border-b border-slate-200"
+    >{
+      /* Top Text Area */
+    }<div className="bg-white px-5 sm:px-8 lg:px-20 py-12 sm:py-16 lg:py-20 flex flex-col justify-center border-b border-slate-100"><h2 className="text-[36px] md:text-[36px] lg:text-[42px] font-bold text-slate-900 mb-4 leading-[1.18] tracking-tight">{cap.title}</h2><p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">{cap.description}</p></div>{
+      /* Bottom Widget Stage */
+    }<div
+      className="flex-1 p-0 bg-white flex items-stretch justify-center relative overflow-hidden"
+    ><div className="w-full h-full flex justify-center items-stretch"><DynamicWidgetRouter feature={feature} cap={cap} /></div></div></div>;
+  })}</div></div>}{
+    /* FAQs Section */
+  }<DynamicFaqSection faqs={pageData.faqs} />{
+    /* Global Features CTA */
+  }<PageCTA
+    badge={`${pageData.title} Module`}
+    title={`Scale your pipeline with ${pageData.title}`}
+    description="Experience autonomous sourcing, calibrated fitment scorecards, and tamper-proof verification built for modern recruitment excellence."
+    primaryBtnText="Book Guided Demo"
+    primaryBtnLink="/contact-us"
+    secondaryBtnText="Start Free Trial"
+    secondaryBtnLink="/signup"
+  /></div>;
+};
+export default DynamicPage;

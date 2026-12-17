@@ -1,0 +1,70 @@
+.desktop-pet-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.desktop-pet-anchor {
+  position: fixed;
+  bottom: 12px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  will-change: left, bottom, transform;
+}
+
+.desktop-pet-canvas-wrap {
+  width: 128px;
+  height: 128px;
+  cursor: grab;
+  opacity: 0.94;
+}
+
+.desktop-pet-canvas-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.desktop-pet-bubble {
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.25);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: petBubblePop 0.22s ease-out;
+}
+
+@keyframes petBubblePop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .desktop-pet-canvas-wrap {
+    width: 96px;
+    height: 96px;
+  }
+
+  .desktop-pet-bubble {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}

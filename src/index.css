@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* 60-30-10 Color Rule Tokens */
+  --color-surface-60: #FAFAF9;
+  --color-surface-card-60: #FFFFFF;
+  --color-secondary-30: #0B1120;
+  --color-secondary-muted-30: #475569;
+  --color-accent-10: #002266;
+  --color-accent-hover-10: #001A4D;
+
+  --color-brand-blue: #3b82f6;
+  --color-brand-purple: #9383FD;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-indigo: #6366f1;
+  --color-obsidian-950: #030712;
+  --color-obsidian-900: #070b19;
+  --color-obsidian-800: #0f172a;
+  --color-recruiter: #4B356D;
+  --color-interviewer: #DBB2FD;
+  --color-agency: #FAEEB6;
+  --color-client: #FA642F;
+  --color-candidate: #8DDEF9;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+
+  /* Heading Scales */
+  --font-size-h1: 2rem;
+  --font-size-h2: 1.5rem;
+  --font-size-h3: 1rem;
+  --font-size-h4: 1rem;
+
+  /* Body Scales */
+  --font-size-body-lg: 1rem;
+  --font-size-body-base: 0.875rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-label: 0.75rem;
+}
+
+h1, .h1 {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+h2, .h2 {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+h3, .h3 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+p, .p {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: var(--color-surface-60);
+  color: var(--color-secondary-30);
+  font-family: var(--font-sans);
+}
