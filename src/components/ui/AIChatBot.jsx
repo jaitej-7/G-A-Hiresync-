@@ -116,13 +116,13 @@ export const AIChatBot = () => {
     whileTap={{ scale: 0.95 }}
     className="w-14 h-14 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full flex items-center justify-center shadow-2xl relative"
     aria-label="Toggle chat widget"
-  ><AnimatePresence mode="wait">{isOpen ? <motion.div
+  ><AnimatePresence initial={false} mode="wait">{isOpen ? <motion.div
     key="close"
     initial={{ rotate: -45, opacity: 0 }}
     animate={{ rotate: 0, opacity: 1 }}
     exit={{ rotate: 45, opacity: 0 }}
     transition={{ duration: 0.15 }}
-  ><Icon icon="solar:close-circle-bold" className="text-2xl" /></motion.div> : <motion.div
+  ><Icon icon="solar:close-circle-bold" width={24} height={24} className="text-2xl" /></motion.div> : <motion.div
     key="chat"
     initial={{ rotate: 45, opacity: 0 }}
     animate={{ rotate: 0, opacity: 1 }}

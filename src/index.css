@@ -70,6 +70,14 @@
   --font-caption-letter-spacing: 0.025em;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
+#root {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-family);
   font-size: var(--font-body-size);
@@ -137,6 +145,14 @@ p, .p {
 }
 
 html,
+html, body {
+  overflow-x: clip;
+}
+
+#root {
+  overflow-x: clip;
+}
+
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -145,6 +161,14 @@ body {
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+#root {
+  overflow-x: clip;
 }
 
 body {

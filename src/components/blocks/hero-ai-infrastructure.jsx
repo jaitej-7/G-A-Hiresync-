@@ -29,29 +29,20 @@ export const HeroAiInfrastructure = () => {
                             
                         </h1></div>{
     /* 2. Subtitle Paragraph */
-  }<motion.p
-    initial={{ opacity: 0, y: 12 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+  }<p
     className="text-slate-600 text-base max-w-2xl mx-auto font-normal leading-relaxed mb-4 text-center"
   >
                         Connect recruitment vendors, talent sourcers, and enterprise hiring leaders on one unified platform. Uncover candidate trends, calibrate requisitions, and audit verifications in one workspace.
-                    </motion.p>{
+                    </p>{
     /* 3. Interactive Focal CTA Button */
-  }<motion.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+  }<div
     className="flex flex-row items-center justify-center gap-4 mb-6 sm:mb-8"
   ><InteractiveCtaButton to="/app#signup" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><Link
     to="/contact-us"
     className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium transition-colors whitespace-nowrap"
-  >Book Demo</Link></motion.div></div>{
+  >Book Demo</Link></div></div>{
     /* Bottom Section: Product Dashboard Preview */
-  }<motion.div
-    initial={{ opacity: 0, y: 24, scale: 0.985 }}
-    animate={{ opacity: 1, y: 0, scale: 1 }}
-    transition={{ duration: 0.75, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+  }<div
     className="relative w-full max-w-5xl mx-auto"
   ><picture className="block w-full"><source srcSet={HeroWebp} type="image/webp" /><img
     src={HeroVisual}
@@ -59,8 +50,8 @@ export const HeroAiInfrastructure = () => {
     width={1200}
     height={675}
     fetchpriority="high"
-    decoding="async"
+    decoding="sync"
     className="block w-full h-auto max-h-[420px] sm:max-h-[480px] md:max-h-[540px] object-contain object-top"
-  /></picture></motion.div></div></section>;
+  /></picture></div></div></section>;
 };
 export default HeroAiInfrastructure;

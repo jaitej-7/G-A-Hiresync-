@@ -175,7 +175,7 @@ export const menuData = {
         icon: "solar:user-check-bold-duotone",
         capabilities: [
           { title: "AI Screening & Resume Score (Pratibha)", description: "Step 1: AI parses and scores each resume against the JD, telling you whether the profile is properly aligned with the given JD or not.", icon: "solar:cpu-bolt-bold-duotone" },
-          { title: "Manual Skill Scoring & AI Questions (Prashna)", description: "Step 2: Recruiters score candidate skills manually, assisted by AI-generated interview questions tailored to the JD.", icon: "solar:clipboard-check-bold-duotone" },
+          { title: "Live Interview Scoring (Prashna)", description: "Step 2: Recruiters score candidate skills manually, assisted by AI-generated interview questions tailored to the JD.", icon: "solar:clipboard-check-bold-duotone" },
           { title: "Resume Comparison (Samiksha)", description: "Objective side-by-side comparison of 3 candidates on skills, experience, compensation, and evaluation scores.", icon: "solar:users-group-two-rounded-bold-duotone" },
           { title: "Dedicated Interviewer Portal", description: "Distraction-free workspace for panelists to view assigned interviews, review candidate resumes, and score candidate skills.", icon: "solar:user-check-bold-duotone" },
           { title: "Gatherly (Live Conduct Workspace)", description: "Gatherly integration within G A Hiresync helps users schedule and conduct interviews in-app, delivering full transcriptions and an AI summary of the entire interview.", icon: "solar:videocamera-record-bold-duotone" }
@@ -420,22 +420,52 @@ export const menuData = {
         ],
         capabilities: [
           {
-            title: "Agency–Enterprise Connection & Digital T&C (Yuktha)",
+            title: "Digital T&C Negotiation (Yuktha)",
+            description: "Negotiate commercial fees, payment timelines, and replacement clauses digitally with Yuktha AI.",
+            icon: "solar:document-text-bold-duotone"
+          },
+          {
+            title: "LinkedIn X-Ray Sourcing (Anvesha)",
+            description: "Discover passive LinkedIn talent using automated X-Ray and Boolean search strings.",
+            icon: "solar:magnifer-bold-duotone"
+          },
+          {
+            title: "Smart Search (Drishti)",
+            description: "Run plain-English smart search across your private deduplicated resume bank.",
+            icon: "solar:database-bold-duotone"
+          },
+          {
+            title: "3-Candidate Compare (Samiksha)",
+            description: "Present side-by-side candidate comparisons across skills, compensation, and fitment.",
+            icon: "solar:chart-square-bold-duotone"
+          },
+          {
+            title: "Live Interview Scoring (Prashna)",
+            description: "Capture calibrated 1–10 skill scores and structured interview feedback inside Gatherly.",
+            icon: "solar:microphone-3-bold-duotone"
+          },
+          {
+            title: "Document Collection & Replacement Tracking",
+            description: "Collect post-offer candidate documents and enforce replacements strictly under agreed terms.",
+            icon: "solar:folder-check-bold-duotone"
+          },
+          {
+            title: "Agency–Enterprise Connection",
             description: "Invite enterprise clients to collaborate, formalize placement fees and replacement clauses in-app, and use Yuktha AI Negotiation Analysis to surface alignment gaps.",
             icon: "solar:hand-money-bold-duotone"
           },
           {
-            title: "Recruiter Allocation (Yogya) & Sourcing (Anvesha, Drishti)",
+            title: "Recruiter Allocation (Yogya)",
             description: "Auto-allocate mandates to best-fit recruiters with Yogya, extract passive LinkedIn profiles with Anvesha, and filter your resume bank with Drishti Smart Search.",
             icon: "solar:users-group-two-rounded-bold-duotone"
           },
           {
-            title: "AI Screening & Comparison (Pratibha, Prashna, Samiksha)",
+            title: "AI Fitment & Screening (Pratibha)",
             description: "Score resume-to-JD alignment with Pratibha, capture 1–10 skill scores with Prashna, and present side-by-side candidate comparisons with Samiksha.",
             icon: "solar:shield-check-bold-duotone"
           },
           {
-            title: "Multi-Stage Pipeline, Document Collection & Replacement Tracking",
+            title: "Multi-Stage Pipeline Tracking",
             description: "Monitor every candidate from Screening to Joined, collect post-offer documents, and manage replacements strictly under agreed terms.",
             icon: "solar:tuning-bold-duotone"
           }
@@ -501,22 +531,22 @@ export const menuData = {
         ],
         capabilities: [
           {
-            title: "Generative JD (Sarathi) & Edit Requests",
+            title: "Generative JD (Sarathi)",
             description: "Create complete, structured JDs in 3–5 minutes with Sarathi (or parse uploaded docs), and request up to 3 post-submission JD edits.",
             icon: "solar:document-add-bold-duotone"
           },
           {
-            title: "Agency–Enterprise Connection & Digital T&C (Yuktha)",
+            title: "Agency–Enterprise Connection",
             description: "Connect with preferred recruitment agencies using unique partner codes and formalize terms and conditions cleanly in-app.",
             icon: "solar:users-group-two-rounded-bold-duotone"
           },
           {
-            title: "Market Analysis (Nipuna) & Resume Comparison (Samiksha)",
+            title: "Market Analysis (Nipuna)",
             description: "Benchmark compensation and talent supply with Nipuna, then review side-by-side 3-candidate comparisons from Samiksha.",
             icon: "solar:cpu-bolt-bold-duotone"
           },
           {
-            title: "Hiring Analytics & Replacement Tracking",
+            title: "Replacement Tracking",
             description: "Monitor interview scheduling, funnel outcomes, post-offer document collection, and replacement guarantees under agreed terms.",
             icon: "solar:chart-2-bold-duotone"
           }
@@ -592,7 +622,7 @@ export const menuData = {
             icon: "solar:videocamera-record-bold-duotone"
           },
           {
-            title: "Manual Skill Scoring & AI Questions (Prashna)",
+            title: "Live Interview Scoring (Prashna)",
             description: "Score candidate skills on a structured 1–10 scale with AI-generated role-specific interview questions from Prashna.",
             icon: "solar:clipboard-check-bold-duotone"
           },

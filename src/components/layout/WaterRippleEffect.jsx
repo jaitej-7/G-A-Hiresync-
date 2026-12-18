@@ -166,11 +166,6 @@ export const WaterRippleEffect = () => {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(offscreen, 0, 0, viewW, viewH);
-      if (feImageEl && feDispEl && refractionOverlay) {
-        feImageEl.setAttribute("href", offscreen.toDataURL("image/png"));
-        feDispEl.setAttribute("scale", "22");
-        refractionOverlay.style.backdropFilter = "url(#hero-water-refraction)";
-      }
       if (evolving) {
         animationFrameId = requestAnimationFrame(drawNextFrame);
       } else {

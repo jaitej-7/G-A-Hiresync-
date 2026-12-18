@@ -69,7 +69,7 @@ const App = () => {
       /* Policy pages */
     }<Route path="/privacy-policy" element={<PrivacyPolicyPage />} /><Route path="/terms-and-conditions" element={<TermsConditionsPage />} /><Route path="/cancellation-policy" element={<CancellationPolicyPage />} /><Route path="/disclaimer" element={<DisclaimerPage />} />{
       /* Catch-all fallback */
-    }<Route path="*" element={<Navigate to="/" replace />} /></Routes></Suspense></main>{!isComingSoonPage && <Footer />}{!isComingSoonPage && <Link to="/contact-us" className="fixed left-5 bottom-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-medium shadow-lg transition-colors"><Icon icon="solar:calendar-linear" className="text-base" /><span>Book Demo</span></Link>}{!isComingSoonPage && <AIChatBot />}{!isComingSoonPage && <CookieConsent />}</>}
+    }<Route path="*" element={<Navigate to="/" replace />} /></Routes></Suspense></main>{!isComingSoonPage && <Footer />}{!isComingSoonPage && <Link to="/contact-us" className="fixed left-5 bottom-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-medium shadow-lg transition-colors"><Icon icon="solar:calendar-linear" width={16} height={16} className="text-base shrink-0" /><span>Book Demo</span></Link>}{!isComingSoonPage && <AIChatBot />}{!isComingSoonPage && <CookieConsent />}</>}
   />;
 };
 export default App;

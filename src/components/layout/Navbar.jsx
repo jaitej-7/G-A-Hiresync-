@@ -47,10 +47,7 @@ const Navbar = () => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  return <motion.nav
-    initial={{ y: -20, opacity: 0 }}
-    animate={{ y: 0, opacity: 1 }}
-    transition={{ duration: 0.2, ease: "easeOut" }}
+  return <nav
     className="fixed top-0 left-0 right-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E7EB] transition-all duration-200"
     onMouseLeave={handleMouseLeave}
   ><div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 relative">{
@@ -76,7 +73,9 @@ const Navbar = () => {
     aria-label="Features menu"
   ><span>Features</span><Icon
     icon="solar:alt-arrow-down-linear"
-    className={`text-xs transition-transform duration-150 ${activeMenu === "platform" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
+    width={12}
+    height={12}
+    className={`text-xs shrink-0 transition-transform duration-150 ${activeMenu === "platform" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
   /></button></div>{
     /* Solutions MegaMenu Trigger */
   }<div
@@ -91,7 +90,9 @@ const Navbar = () => {
     aria-label="Solutions menu"
   ><span>Solutions</span><Icon
     icon="solar:alt-arrow-down-linear"
-    className={`text-xs transition-transform duration-150 ${activeMenu === "solutions" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
+    width={12}
+    height={12}
+    className={`text-xs shrink-0 transition-transform duration-150 ${activeMenu === "solutions" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
   /></button></div>{
     /* Resources MegaMenu Trigger */
   }<div
@@ -106,7 +107,9 @@ const Navbar = () => {
     aria-label="Resources menu"
   ><span>Resources</span><Icon
     icon="solar:alt-arrow-down-linear"
-    className={`text-xs transition-transform duration-150 ${activeMenu === "resources" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
+    width={12}
+    height={12}
+    className={`text-xs shrink-0 transition-transform duration-150 ${activeMenu === "resources" ? "rotate-180 text-[#101828]" : "text-[#667085]"}`}
   /></button></div>{
     /* Direct Links */
   }<Link
@@ -155,7 +158,7 @@ const Navbar = () => {
     className="relative z-10 p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
     aria-label="Toggle navigation menu"
     aria-expanded={isMobileMenuOpen}
-  ><Icon icon={isMobileMenuOpen ? "solar:close-circle-linear" : "solar:hamburger-menu-linear"} className="text-2xl" /></button></div>{
+  ><Icon icon={isMobileMenuOpen ? "solar:close-circle-linear" : "solar:hamburger-menu-linear"} width={24} height={24} className="text-2xl shrink-0" /></button></div>{
     /* Mega Menu Overlay */
   }{activeMenu && <div
     id="mega-menu"
@@ -173,12 +176,12 @@ const Navbar = () => {
     onMouseLeave={handleMouseLeave}
   /></div>}</div>{
     /* Mobile Drawer Navigation */
-  }<AnimatePresence>{isMobileMenuOpen && <><div className="lg:hidden fixed inset-0 top-16 bg-slate-950/40 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)} /><motion.div
+  }<AnimatePresence>{isMobileMenuOpen && <><div className="lg:hidden fixed inset-0 top-16 bg-slate-950/40 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)} /><motion.div style={{ zIndex: 50 }}
     initial={{ opacity: 0, height: 0 }}
     animate={{ opacity: 1, height: "auto" }}
     exit={{ opacity: 0, height: 0 }}
     transition={{ duration: 0.18, ease: "easeOut" }}
-    className="lg:hidden overflow-hidden border-t border-slate-200 bg-white"
+    className="lg:hidden relative z-50 overflow-hidden border-t border-slate-200 bg-white"
   ><div className="px-4 sm:px-6 py-4 sm:py-5 flex flex-col gap-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain">{
     /* Features Accordion */
   }<div className="flex flex-col border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50"><button
@@ -255,6 +258,6 @@ const Navbar = () => {
     className="w-full text-center py-2.5 text-xs font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
   >
                                         Log in
-                                    </a></div></div></div></motion.div></>}</AnimatePresence></motion.nav>;
+                                    </a></div></div></div></motion.div></>}</AnimatePresence></nav>;
 };
 export default React.memo(Navbar);
