@@ -28,7 +28,7 @@ const milestones = [
 const AboutStory = () => {
   return <section className="py-24 bg-white text-neutral-900 border-b border-neutral-200/60"><div className="max-w-[1240px] mx-auto px-6 sm:px-8"><div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">{
     /* Left Sticky Column: Editorial Narrative */
-  }<div className="lg:col-span-5 lg:sticky lg:top-28"><span className="text-[11px] font-bold uppercase tracking-widest text-brand-purple bg-purple-50 border border-purple-200/60 px-3 py-1 rounded-full mb-4 inline-block">
+  }<div className="lg:col-span-5 lg:sticky lg:top-28"><span className="text-xs font-bold uppercase tracking-widest text-brand-purple bg-purple-50 border border-purple-200/60 px-3 py-1 rounded-full mb-4 inline-block">
                             Our Origins
                         </span><h2 className="text-[36px] sm:text-[36px] font-serif font-bold text-neutral-900 tracking-tight leading-tight mb-6">
                             Born out of real recruitment struggles, not a silicon valley whiteboard.
@@ -51,6 +51,6 @@ const AboutStory = () => {
     className="relative pl-8 sm:pl-10 border-l-2 border-neutral-200 hover:border-brand-purple transition-colors duration-300 group"
   >{
     /* Milestone Dot Indicator */
-  }<div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-neutral-400 group-hover:border-brand-purple group-hover:bg-brand-purple transition-all duration-300" /><div className="flex items-center gap-3 mb-2"><span className="text-xl sm:text-2xl font-bold font-serif text-neutral-900">{item.year}</span><span className="text-[10px] font-bold uppercase tracking-wider text-brand-purple bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-100">{item.tag}</span></div><h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-2">{item.title}</h3><p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">{item.description}</p></motion.div>)}</div></div></div></section>;
+  }<div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-neutral-400 group-hover:border-brand-purple group-hover:bg-brand-purple transition-all duration-300" /><div className="flex items-center gap-3 mb-2"><span className="text-xl sm:text-2xl font-bold font-serif text-neutral-900">{item.year}</span><span className="text-xs font-bold uppercase tracking-wider text-brand-purple bg-purple-50 px-3 py-0.5 rounded-full border border-purple-100">{item.tag}</span></div><h3 className="text-base sm:text-lg font-bold text-neutral-900 mb-2">{item.title}</h3><p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">{item.description}</p></motion.div>)}</div></div></div></section>;
 };
 export default AboutStory;

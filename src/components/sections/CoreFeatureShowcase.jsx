@@ -4,8 +4,8 @@ import { Icon } from "@iconify/react";
 import sarathiJdImg from "../../assets/Features/jd-edit-requests.webp";
 import linkedinSourcingImg from "../../assets/Features/linkedin-direct-post.webp";
 import drishtiSearchImg from "../../assets/Features/drishti-search.webp";
-import samikshaCompareImg from "../../assets/Features/samiksha-comparison.png";
-import gatherlyConductImg from "../../assets/Features/gatherly-conduct.png";
+import samikshaCompareImg from "../../assets/Features/samiksha-comparison.webp";
+import gatherlyConductImg from "../../assets/Features/gatherly-conduct.webp";
 import partnerConnectImg from "../../assets/Features/network-connection.webp";
 import yukthaTcImg from "../../assets/Features/network-tc-yuktha.webp";
 import replacementTrackingImg from "../../assets/Features/billing-replacement.webp";
@@ -17,7 +17,7 @@ const capabilityCards = [
     eyebrowColor: "text-blue-600",
     title: "Complete JDs in 3–5 Minutes",
     description: "Draft calibrated job descriptions interactively with Sarathi and parse uploaded PDF or Word specs.",
-    link: "/features/jobs",
+    link: "/features/jobs#feature-0",
     uiMockImage: sarathiJdImg,
     uiAlt: "Sarathi 3-5 Min Generative JD"
   },
@@ -27,7 +27,7 @@ const capabilityCards = [
     eyebrowColor: "text-purple-600",
     title: "LinkedIn X-Ray Sourcing",
     description: "Extract passive LinkedIn profiles with automated X-Ray and Boolean search strings.",
-    link: "/features/sourcing",
+    link: "/features/sourcing#feature-0",
     uiMockImage: linkedinSourcingImg,
     uiAlt: "Anvesha LinkedIn X-Ray Sourcing"
   },
@@ -37,7 +37,7 @@ const capabilityCards = [
     eyebrowColor: "text-violet-600",
     title: "Smart Search (Drishti)",
     description: "Search your private resume bank in plain English with adjustable skill and match thresholds.",
-    link: "/features/sourcing",
+    link: "/features/sourcing#feature-0",
     uiMockImage: drishtiSearchImg,
     uiAlt: "Drishti Smart Search"
   },
@@ -47,7 +47,7 @@ const capabilityCards = [
     eyebrowColor: "text-emerald-600",
     title: "3-Candidate Side-by-Side Compare",
     description: "Compare up to 3 shortlisted finalists side-by-side on skills, compensation, and fitment.",
-    link: "/features/screening",
+    link: "/features/screening#feature-1",
     uiMockImage: samikshaCompareImg,
     uiAlt: "Samiksha 3-Candidate Compare"
   },
@@ -57,7 +57,7 @@ const capabilityCards = [
     eyebrowColor: "text-cyan-600",
     title: "Live Interviews & AI Summaries",
     description: "Conduct interviews directly inside G A Hiresync with Gatherly transcriptions, AI summaries, and 1–10 Prashna scoring.",
-    link: "/features/screening",
+    link: "/features/screening#feature-1",
     uiMockImage: gatherlyConductImg,
     uiAlt: "Gatherly Live Interviews and AI Summaries"
   },
@@ -67,7 +67,7 @@ const capabilityCards = [
     eyebrowColor: "text-indigo-600",
     title: "Unique Partner Code Connections",
     description: "Connect companies and recruitment agencies in seconds using verified unique partner codes.",
-    link: "/features/network",
+    link: "/features/network#feature-0",
     uiMockImage: partnerConnectImg,
     uiAlt: "Unique Partner Code Connections"
   },
@@ -77,7 +77,7 @@ const capabilityCards = [
     eyebrowColor: "text-sky-600",
     title: "Digital T&C & Fee Negotiation",
     description: "Negotiate commercial fees, payment terms, and replacement clauses digitally with Yuktha AI.",
-    link: "/features/network",
+    link: "/features/network#feature-0",
     uiMockImage: yukthaTcImg,
     uiAlt: "Yuktha Digital T&C Negotiation"
   },
@@ -87,7 +87,7 @@ const capabilityCards = [
     eyebrowColor: "text-amber-600",
     title: "Strict Replacement SLA Tracking",
     description: "Monitor candidate replacements strictly under agreed commercial terms and reopen mandates in one click.",
-    link: "/features/billing",
+    link: "/features/billing#feature-1",
     uiMockImage: replacementTrackingImg,
     uiAlt: "Post-Hire Replacement Tracking"
   },
@@ -97,7 +97,7 @@ const capabilityCards = [
     eyebrowColor: "text-rose-600",
     title: "AI Credits Monitoring",
     description: "Track how many AI credits your team spends and on which workflows with full usage visibility.",
-    link: "/features/billing",
+    link: "/features/billing#feature-1",
     uiMockImage: aiCreditsImg,
     uiAlt: "AI Credits Monitoring"
   }
@@ -183,11 +183,11 @@ export const CoreFeatureShowcase = () => {
     /* Section Header + Controls (left-aligned on mobile, centered on sm+) */
   }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 lg:mb-10 flex flex-col items-start text-left sm:items-center sm:text-center"><span className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3 inline-block">
                     Platform Architecture
-                </span><h2 className="text-[36px] sm:text-[36px] lg:text-[44px] font-extrabold text-[#0B1120] tracking-tight leading-[1.14] text-left sm:text-center">
+                </span><h2 className="text-[36px] sm:text-[36px] lg:text-[44px] font-semibold text-[#0B1120] tracking-tight leading-[1.14] text-left sm:text-center">
                     Core Platform Capabilities.
                 </h2><p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-xl sm:mx-auto! text-left sm:text-center">
                     Six synchronized modules powering modern recruitment operations — from job requisition to verified post-hire settlement.
-                </p><div className="w-full flex items-center justify-center gap-2.5 mt-5"><button
+                </p><div className="w-full flex items-center justify-center gap-3 mt-5"><button
     onClick={() => scrollByDirection(-1)}
     disabled={!canScrollLeft}
     aria-label="Previous Slide"
@@ -218,7 +218,7 @@ export const CoreFeatureShowcase = () => {
   >{capabilityCards.map((card, idx) => <Link
     key={`${card.id}-${idx}`}
     to={card.link}
-    className="snap-start shrink-0 w-[82vw] max-w-[330px] sm:max-w-none sm:w-[320px] lg:w-[340px] group rounded-[22px] bg-white overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.10)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between text-left"
+    className="snap-start shrink-0 w-[82vw] max-w-[330px] sm:max-w-none sm:w-[320px] lg:w-[340px] group rounded-2xl bg-white overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.10)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between text-left"
   >{
     /* Clean Visual Product Area (Exact 16:10 Ratio) */
   }<div className="w-full aspect-[16/10] shrink-0 overflow-hidden bg-slate-50"><img
@@ -228,9 +228,9 @@ export const CoreFeatureShowcase = () => {
     loading="lazy"
   /></div>{
     /* Minimal Bottom Metadata + Circular Chevron */
-  }<div className="p-5 sm:p-7 shrink-0 flex items-end justify-between gap-4"><div className="min-w-0"><span className={`block text-[11px] font-semibold tracking-wide mb-1 ${card.eyebrowColor}`}>{card.eyebrow}</span><h3 className="text-[19px] font-bold text-[#1D1D1F] tracking-tight leading-snug mb-1.5">{card.title}</h3><p className="text-xs text-[#6E6E73] leading-relaxed line-clamp-2">{card.description}</p></div><span
+  }<div className="p-5 sm:p-7 shrink-0 flex items-end justify-between gap-4"><div className="min-w-0"><span className={`block text-xs font-semibold tracking-wide mb-1 ${card.eyebrowColor}`}>{card.eyebrow}</span><h3 className="text-[19px] font-bold text-[#1D1D1F] tracking-tight leading-snug mb-1.5">{card.title}</h3><p className="text-xs text-[#6E6E73] leading-relaxed line-clamp-2">{card.description}</p></div><span
     aria-hidden="true"
-    className="w-8 h-8 rounded-full bg-[#F5F5F7] group-hover:bg-accent-10 text-[#1D1D1F] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200"
+    className="w-8 h-8 rounded-lg bg-[#F5F5F7] group-hover:bg-accent-10 text-[#1D1D1F] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200"
   ><Icon icon="solar:alt-arrow-right-linear" className="text-sm" /></span></div></Link>)}</div>{
     /* Linear Slider Indicator with Smooth Linear Motion & Drag */
   }{dotCount > 1 && <div

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -22,7 +22,7 @@
   --color-agency: #FAEEB6;
   --color-client: #FA642F;
   --color-candidate: #8DDEF9;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Newsreader', Georgia, serif;
 
   /* Heading Scales */
@@ -38,14 +38,92 @@
   --font-size-label: 0.75rem;
 }
 
+:root {
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hero-size: 32px;
+  --font-hero-weight: 600;
+  --font-hero-line-height: 1.2;
+  --font-hero-letter-spacing: 0.000em;
+  --font-h2-size: 24px;
+  --font-h2-weight: 600;
+  --font-h2-line-height: 1.2;
+  --font-h2-letter-spacing: 0.000em;
+  --font-h3-size: 16px;
+  --font-h3-weight: 500;
+  --font-h3-line-height: 1.25;
+  --font-h3-letter-spacing: -0.015em;
+  --font-h4-size: 16px;
+  --font-h4-weight: 500;
+  --font-h4-line-height: 1.35;
+  --font-h4-letter-spacing: -0.01em;
+  --font-bodyLg-size: 16px;
+  --font-bodyLg-weight: 500;
+  --font-bodyLg-line-height: 1.2;
+  --font-bodyLg-letter-spacing: 0.000em;
+  --font-body-size: 14px;
+  --font-body-weight: 400;
+  --font-body-line-height: 1.2;
+  --font-body-letter-spacing: -0.005em;
+  --font-caption-size: 12px;
+  --font-caption-weight: 500;
+  --font-caption-line-height: 1.5;
+  --font-caption-letter-spacing: 0.025em;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line-height);
+  letter-spacing: var(--font-body-letter-spacing);
+}
+
 h1, .h1 {
-  font-size: 32px;
-  line-height: 40px;
+  font-size: var(--font-hero-size);
+  font-weight: var(--font-hero-weight);
+  line-height: var(--font-hero-line-height);
+  letter-spacing: var(--font-hero-letter-spacing);
 }
 
 h2, .h2 {
-  font-size: 24px;
-  line-height: 32px;
+  font-size: var(--font-h2-size);
+  font-weight: var(--font-h2-weight);
+  line-height: var(--font-h2-line-height);
+  letter-spacing: var(--font-h2-letter-spacing);
+}
+
+h3, .h3 {
+  font-size: var(--font-h3-size);
+  font-weight: var(--font-h3-weight);
+  line-height: var(--font-h3-line-height);
+  letter-spacing: var(--font-h3-letter-spacing);
+}
+
+h4, .h4 {
+  font-size: var(--font-h4-size);
+  font-weight: var(--font-h4-weight);
+  line-height: var(--font-h4-line-height);
+  letter-spacing: var(--font-h4-letter-spacing);
+}
+
+small, .caption {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line-height);
+  letter-spacing: var(--font-caption-letter-spacing);
+}
+
+button, a[role="button"] {
+  font-family: var(--font-family);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.000em;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
 }
 
 h3, .h3 {

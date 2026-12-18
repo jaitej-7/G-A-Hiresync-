@@ -15,7 +15,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
         if (index === 0) {
           return <svg viewBox="0 0 400 300" className="w-full h-full bg-[#171717] rounded-sm shadow-2xl font-mono text-xs" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dark-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="1" /></pattern></defs><rect width="100%" height="100%" fill="url(#dark-grid)" />{
             /* Search Box */
-          }<rect x="40" y="30" width="320" height="40" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" /><circle cx="65" cy="50" r="6" fill="none" stroke="#60a5fa" strokeWidth="2" /><line x1="70" y1="55" x2="77" y2="62" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" /><motion.text x="90" y="54" fill="#fff" className="text-[11px] font-semibold" key={step}>{step === 0 && "Search: React LeadSF..."}{step === 1 && "Search: React LeadSF 5+ YOE..."}{step === 2 && "Search: React LeadSF 5+ YOE [Processing]"}{step === 3 && "Search: React LeadSF 5+ YOE [Done]"}</motion.text>{
+          }<rect x="40" y="30" width="320" height="40" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" /><circle cx="65" cy="50" r="6" fill="none" stroke="#60a5fa" strokeWidth="2" /><line x1="70" y1="55" x2="77" y2="62" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" /><motion.text x="90" y="54" fill="#fff" className="text-xs font-semibold" key={step}>{step === 0 && "Search: React LeadSF..."}{step === 1 && "Search: React LeadSF 5+ YOE..."}{step === 2 && "Search: React LeadSF 5+ YOE [Processing]"}{step === 3 && "Search: React LeadSF 5+ YOE [Done]"}</motion.text>{
             /* Processing Orbit */
           }<circle cx="200" cy="150" r="24" fill="none" stroke="rgba(96, 165, 250, 0.1)" strokeWidth="2" /><motion.circle
             cx="200"
@@ -26,20 +26,20 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
             transition={{ repeat: Infinity, duration: 1.5 }}
           />{step >= 3 && <>{
             /* Result Card 1 */
-          }<motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}><rect x="40" y="210" width="140" height="50" rx="4" fill="rgba(255,255,255,0.05)" stroke="#10b981" strokeWidth="1" /><text x="50" y="230" fill="#fff" className="font-sans text-[10px] font-bold">Anjali Sharma</text><text x="50" y="246" fill="#10b981" className="font-sans text-[9px] font-bold">96% MATCH &bull; SF CA</text></motion.g>{
+          }<motion.g initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}><rect x="40" y="210" width="140" height="50" rx="4" fill="rgba(255,255,255,0.05)" stroke="#10b981" strokeWidth="1" /><text x="50" y="230" fill="#fff" className="font-sans text-xs font-bold">Anjali Sharma</text><text x="50" y="246" fill="#10b981" className="font-sans text-[9px] font-bold">96% MATCH &bull; SF CA</text></motion.g>{
             /* Result Card 2 */
-          }<motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}><rect x="220" y="210" width="140" height="50" rx="4" fill="rgba(255,255,255,0.05)" stroke="#10b981" strokeWidth="1" /><text x="230" y="230" fill="#fff" className="font-sans text-[10px] font-bold">Tejas Gupta</text><text x="230" y="246" fill="#10b981" className="font-sans text-[9px] font-bold">92% MATCH &bull; remote</text></motion.g></>}</svg>;
+          }<motion.g initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}><rect x="220" y="210" width="140" height="50" rx="4" fill="rgba(255,255,255,0.05)" stroke="#10b981" strokeWidth="1" /><text x="230" y="230" fill="#fff" className="font-sans text-xs font-bold">Tejas Gupta</text><text x="230" y="246" fill="#10b981" className="font-sans text-[9px] font-bold">92% MATCH &bull; remote</text></motion.g></>}</svg>;
         } else if (index === 1) {
           return <svg viewBox="0 0 400 300" className="w-full h-full bg-[#fcfbfc] border border-neutral-200 rounded-sm shadow-md" xmlns="http://www.w3.org/2000/svg"><path d="M 100 40 L 300 40 L 240 160 L 160 160 Z" fill="none" stroke="#e5e7eb" strokeWidth="2" /><motion.path
             d="M 115 60 L 285 60 L 265 100 L 135 100 Z"
             fill="#f3f4f6"
             animate={{ opacity: [0.5, 0.8, 0.5] }}
             transition={{ duration: 2, repeat: Infinity }}
-          /><text x="200" y="85" textAnchor="middle" fill="#171717" className="font-sans text-[11px] font-bold">Sourced Pipelines (142)</text><motion.path
+          /><text x="200" y="85" textAnchor="middle" fill="#171717" className="font-sans text-xs font-bold">Sourced Pipelines (142)</text><motion.path
             d="M 145 110 L 255 110 L 245 140 L 155 140 Z"
             fill="#e0f2fe"
             animate={{ opacity: step >= 1 ? 1 : 0.3 }}
-          />{step >= 1 && <text x="200" y="130" textAnchor="middle" fill="#0284c7" className="font-sans text-[9px] font-bold uppercase tracking-wider">AI Screened: 38</text>}<line x1="200" y1="160" x2="200" y2="220" stroke="#10b981" strokeWidth="2" strokeDasharray="4,4" />{step >= 2 && <motion.g initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}><rect x="130" y="215" width="140" height="40" rx="4" fill="#10b981" /><text x="200" y="238" textAnchor="middle" fill="#fff" className="font-sans text-[11px] font-bold">Shortlist: 4 Candidates</text></motion.g>}</svg>;
+          />{step >= 1 && <text x="200" y="130" textAnchor="middle" fill="#0284c7" className="font-sans text-[9px] font-bold uppercase tracking-wider">AI Screened: 38</text>}<line x1="200" y1="160" x2="200" y2="220" stroke="#10b981" strokeWidth="2" strokeDasharray="4,4" />{step >= 2 && <motion.g initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}><rect x="130" y="215" width="140" height="40" rx="4" fill="#10b981" /><text x="200" y="238" textAnchor="middle" fill="#fff" className="font-sans text-xs font-bold">Shortlist: 4 Candidates</text></motion.g>}</svg>;
         } else if (index === 2) {
           return <svg viewBox="0 0 400 300" className="w-full h-full bg-[#171717] rounded-sm shadow-2xl" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="30" width="150" height="230" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="2" /><line x1="80" y1="60" x2="160" y2="60" stroke="rgba(255,255,255,0.2)" strokeWidth="6" strokeLinecap="round" /><line x1="80" y1="90" x2="190" y2="90" stroke="rgba(255,255,255,0.12)" strokeWidth="4" strokeLinecap="round" /><line x1="80" y1="110" x2="170" y2="110" stroke="rgba(255,255,255,0.12)" strokeWidth="4" strokeLinecap="round" /><line x1="80" y1="130" x2="180" y2="130" stroke="rgba(255,255,255,0.12)" strokeWidth="4" strokeLinecap="round" /><line x1="80" y1="170" x2="140" y2="170" stroke="rgba(255,255,255,0.2)" strokeWidth="6" strokeLinecap="round" /><line x1="80" y1="200" x2="190" y2="200" stroke="rgba(255,255,255,0.12)" strokeWidth="4" strokeLinecap="round" /><motion.line
             x1="55"
@@ -131,7 +131,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
         }<rect x="175" y="115" width="50" height="50" rx="4" fill="#10b981" opacity="0.2" className="blur-sm" /><rect x="180" y="120" width="40" height="40" rx="4" fill="#10b981" /><path d="M 194 140 L 198 144 L 206 136" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" /><text x="200" y="240" textAnchor="middle" fill="#fff" className="font-bold">Compliance Synced</text></svg>;
       case "generative-jd":
         if (index === 0) {
-          return <svg viewBox="0 0 400 300" className="w-full h-full bg-[#171717] rounded-sm shadow-2xl font-mono text-xs text-white" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="40" width="240" height="220" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" /><text x="100" y="70" fill="rgba(255,255,255,0.4)" className="text-[10px]">&gt; Gemini-1.5 AI Draft...</text>{
+          return <svg viewBox="0 0 400 300" className="w-full h-full bg-[#171717] rounded-sm shadow-2xl font-mono text-xs text-white" xmlns="http://www.w3.org/2000/svg"><rect x="80" y="40" width="240" height="220" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" /><text x="100" y="70" fill="rgba(255,255,255,0.4)" className="text-xs">&gt; Gemini-1.5 AI Draft...</text>{
             /* Document rows appearing */
           }<motion.line
             x1="100"
@@ -171,7 +171,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
             /* Connecting lines */
           }{step >= 1 && <motion.path d="M 120 90 Q 200 100 240 100" fill="none" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3,3" />}{step >= 2 && <motion.path d="M 140 110 Q 200 130 240 140" fill="none" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3,3" />}{
             /* extracted Tags on right */
-          }<g><rect x="240" y="90" width="100" height="25" rx="3" fill={step >= 1 ? "#3b82f6" : "#f3f4f6"} /><text x="290" y="106" textAnchor="middle" fill={step >= 1 ? "#fff" : "#94a3b8"} className="font-bold text-[10px]">Cloud Infrastructure</text><rect x="240" y="130" width="100" height="25" rx="3" fill={step >= 2 ? "#3b82f6" : "#f3f4f6"} /><text x="290" y="146" textAnchor="middle" fill={step >= 2 ? "#fff" : "#94a3b8"} className="font-bold text-[10px]">Team Leadership</text></g></svg>;
+          }<g><rect x="240" y="90" width="100" height="25" rx="3" fill={step >= 1 ? "#3b82f6" : "#f3f4f6"} /><text x="290" y="106" textAnchor="middle" fill={step >= 1 ? "#fff" : "#94a3b8"} className="font-bold text-xs">Cloud Infrastructure</text><rect x="240" y="130" width="100" height="25" rx="3" fill={step >= 2 ? "#3b82f6" : "#f3f4f6"} /><text x="290" y="146" textAnchor="middle" fill={step >= 2 ? "#fff" : "#94a3b8"} className="font-bold text-xs">Team Leadership</text></g></svg>;
         }
         break;
       case "interview-coordination":
@@ -179,7 +179,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
           /* Calendar Slots */
         }<g>{
           /* Slot 1 */
-        }<rect x="60" y="80" width="80" height="80" rx="3" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" /><text x="100" y="115" textAnchor="middle" className="font-semibold">Mon 24</text><text x="100" y="135" textAnchor="middle" fill="#94a3b8" className="text-[10px]">10:00 AM</text>{
+        }<rect x="60" y="80" width="80" height="80" rx="3" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" /><text x="100" y="115" textAnchor="middle" className="font-semibold">Mon 24</text><text x="100" y="135" textAnchor="middle" fill="#94a3b8" className="text-xs">10:00 AM</text>{
           /* Slot 2 (Clicked) */
         }<motion.rect
           x="160"
@@ -190,9 +190,9 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
           fill={step >= 1 ? "#171717" : "#f8fafc"}
           stroke={step >= 1 ? "#171717" : "#e2e8f0"}
           strokeWidth="1.5"
-        /><text x="200" y="115" textAnchor="middle" className="font-semibold" fill={step >= 1 ? "#fff" : "#171717"}>Tue 25</text><text x="200" y="135" textAnchor="middle" className="text-[10px]" fill={step >= 1 ? "#a3a3a3" : "#94a3b8"}>12:30 PM</text>{
+        /><text x="200" y="115" textAnchor="middle" className="font-semibold" fill={step >= 1 ? "#fff" : "#171717"}>Tue 25</text><text x="200" y="135" textAnchor="middle" className="text-xs" fill={step >= 1 ? "#a3a3a3" : "#94a3b8"}>12:30 PM</text>{
           /* Slot 3 */
-        }<rect x="260" y="80" width="80" height="80" rx="3" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" /><text x="300" y="115" textAnchor="middle" className="font-semibold">Wed 26</text><text x="300" y="135" textAnchor="middle" fill="#94a3b8" className="text-[10px]">04:00 PM</text></g>{
+        }<rect x="260" y="80" width="80" height="80" rx="3" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" /><text x="300" y="115" textAnchor="middle" className="font-semibold">Wed 26</text><text x="300" y="135" textAnchor="middle" fill="#94a3b8" className="text-xs">04:00 PM</text></g>{
           /* Click Indicator */
         }{step === 0 && <motion.circle
           cx="200"
@@ -256,7 +256,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
             initial={{ y: 50, opacity: 0 }}
             animate={step >= 1 ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
             transition={{ duration: 0.6 }}
-          ><rect x="130" y="30" width="140" height="110" rx="2" fill="#fff" stroke="#171717" strokeWidth="1.5" /><line x1="145" y1="50" x2="210" y2="50" stroke="#171717" strokeWidth="4" /><line x1="145" y1="70" x2="245" y2="70" stroke="#94a3b8" strokeWidth="2" /><line x1="145" y1="90" x2="225" y2="90" stroke="#94a3b8" strokeWidth="2" /><text x="145" y="122" fill="#10b981" className="font-bold text-[10px]">$12,500 DUE</text></motion.g>{
+          ><rect x="130" y="30" width="140" height="110" rx="2" fill="#fff" stroke="#171717" strokeWidth="1.5" /><line x1="145" y1="50" x2="210" y2="50" stroke="#171717" strokeWidth="4" /><line x1="145" y1="70" x2="245" y2="70" stroke="#94a3b8" strokeWidth="2" /><line x1="145" y1="90" x2="225" y2="90" stroke="#94a3b8" strokeWidth="2" /><text x="145" y="122" fill="#10b981" className="font-bold text-xs">$12,500 DUE</text></motion.g>{
             /* Seal glow overlay */
           }{step >= 2 && <motion.g initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}><circle cx="200" cy="180" r="22" fill="#10b981" /><text x="200" y="184" textAnchor="middle" fill="#fff" className="font-bold text-[8px]">PAID</text></motion.g>}</svg>;
         }
@@ -273,7 +273,7 @@ export const FeatureVisual = ({ slug, index, fallbackImage }) => {
           className="font-mono text-sm font-bold"
           fill="#10b981"
           key={step}
-        >{step === 0 && "$0"}{step === 1 && "$4,500"}{step >= 2 && "$12,500"}</motion.text><text x="200" y="245" textAnchor="middle" fill="#94a3b8" className="text-[10px]">Tenure Dropout credits calculated automatically</text></svg>;
+        >{step === 0 && "$0"}{step === 1 && "$4,500"}{step >= 2 && "$12,500"}</motion.text><text x="200" y="245" textAnchor="middle" fill="#94a3b8" className="text-xs">Tenure Dropout credits calculated automatically</text></svg>;
       default:
         break;
     }

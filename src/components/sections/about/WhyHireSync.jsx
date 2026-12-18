@@ -39,9 +39,9 @@ const WhyHireSync = () => {
     /* Subtle atmospheric ambient glow */
   }<div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-transparent blur-[140px] pointer-events-none" /><div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">{
     /* Header */
-  }<div className="text-center max-w-3xl mx-auto mb-20"><div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold uppercase tracking-widest mb-6 backdrop-blur-md"><span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
+  }<div className="text-center max-w-3xl mx-auto mb-20"><div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold uppercase tracking-widest mb-6 backdrop-blur-md"><span className="w-1.5 h-1.5 rounded-full bg-blue-400 " />
                         End-to-End Operating Architecture
-                    </div><h2 className="text-[36px] lg:text-[36px] font-extrabold tracking-tight text-white mb-6 leading-[1.12]">
+                    </div><h2 className="text-[36px] lg:text-[36px] font-semibold tracking-tight text-white mb-6 leading-[1.12]">
                         The Engine Behind <br /><span className="text-blue-400 font-['Newsreader',serif] italic font-normal">
                             High-Velocity Enterprise Placements
                         </span></h2><p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -55,8 +55,8 @@ const WhyHireSync = () => {
     /* Accent Line on Top */
   }<div className={`absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r ${step.accentColor} rounded-full opacity-70 group-hover:opacity-100 transition-opacity`} />{
     /* Watermark Number */
-  }<span className="absolute top-6 right-8 text-6xl font-extrabold text-white/[0.04] select-none font-mono tracking-tighter group-hover:text-white/[0.08] transition-colors">{step.number}</span><div><div className="flex items-center gap-3.5 mb-6"><div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-200 group-hover:scale-105 transition-transform duration-300 shadow-inner"><Icon icon={step.icon} className="text-2xl text-slate-100" /></div><span className={`text-[11px] font-bold px-3 py-1 rounded-full border ${step.badgeColor} tracking-wider`}>{step.phase}</span></div><h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight group-hover:text-blue-300 transition-colors">{step.title}</h3><p className="text-slate-400 text-sm leading-relaxed mb-8">{step.description}</p></div>{
+  }<span className="absolute top-6 right-8 text-6xl font-semibold text-white/[0.04] select-none font-mono tracking-tighter group-hover:text-white/[0.08] transition-colors">{step.number}</span><div><div className="flex items-center gap-4 mb-6"><div className="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-200 group-hover:scale-105 transition-transform duration-300 shadow-inner"><Icon icon={step.icon} className="text-2xl text-slate-100" /></div><span className={`text-xs font-bold px-3 py-1 rounded-full border ${step.badgeColor} tracking-wider`}>{step.phase}</span></div><h3 className="text-xl sm:text-2xl font-bold text-white mb-3 tracking-tight group-hover:text-blue-300 transition-colors">{step.title}</h3><p className="text-slate-400 text-sm leading-relaxed mb-8">{step.description}</p></div>{
     /* Key Deliverables */
-  }<div className="pt-6 border-t border-slate-800/80 space-y-2.5">{step.features.map((feat, fIdx) => <div key={fIdx} className="flex items-center gap-2.5 text-xs text-slate-300 font-medium"><Icon icon="solar:check-circle-bold" className="text-blue-400 text-sm flex-shrink-0" /><span>{feat}</span></div>)}</div></div>)}</div></div></section>;
+  }<div className="pt-6 border-t border-slate-800/80 space-y-2.5">{step.features.map((feat, fIdx) => <div key={fIdx} className="flex items-center gap-3 text-xs text-slate-300 font-medium"><Icon icon="solar:check-circle-bold" className="text-blue-400 text-sm flex-shrink-0" /><span>{feat}</span></div>)}</div></div>)}</div></div></section>;
 };
 export default WhyHireSync;

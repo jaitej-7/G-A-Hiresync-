@@ -15,7 +15,7 @@ export const ModernFeatureCard = ({
     className={`group relative flex flex-col w-full h-[400px] rounded-[24px] overflow-hidden border border-neutral-200/50 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(157,144,245,0.15)] transition-all duration-700 ${className}`}
   >{
     /* Card Header - Browser/App Style */
-  }<div className="h-9 bg-[#9D90F5] flex-shrink-0 flex items-center px-4 gap-3"><div className="flex gap-1.5 text-center"><div className="w-2 h-2 rounded-full bg-white/60" /><div className="w-2 h-2 rounded-full bg-white/60" /><div className="w-2 h-2 rounded-full bg-white/60" /></div><span className="text-[10px] font-bold text-white uppercase tracking-[0.2em] pl-2 border-l border-white/20 ml-1">{headerTitle}</span></div>{
+  }<div className="h-9 bg-[#9D90F5] flex-shrink-0 flex items-center px-4 gap-3"><div className="flex gap-1.5 text-center"><div className="w-2 h-2 rounded-full bg-white/60" /><div className="w-2 h-2 rounded-full bg-white/60" /><div className="w-2 h-2 rounded-full bg-white/60" /></div><span className="text-xs font-bold text-white uppercase tracking-[0.2em] pl-2 border-l border-white/20 ml-1">{headerTitle}</span></div>{
     /* Card Content Pane */
   }<div className="relative p-6 flex-1 flex flex-col gap-5 overflow-hidden"><div className="flex flex-col gap-2"><h4 className="text-lg font-bold text-neutral-900 tracking-tight group-hover:text-brand-purple transition-colors duration-500">{heading}</h4><p className="text-xs text-neutral-500 leading-relaxed line-clamp-2">{bodyText}</p></div>{
     /* Image Container */

@@ -160,7 +160,7 @@ export const HirexaCopilotShowcase = () => {
     /* Top Header - Deep Blue #052668 */
   }<div className="bg-[#052668] px-5 py-4 flex items-center justify-between text-white select-none shrink-0"><div className="flex items-center gap-3">{
     /* Robot Avatar with Green Online Dot */
-  }<div className="relative"><div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-white backdrop-blur-xs"><RobotFaceIcon className="w-5 h-5 text-white" /></div><span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#00c950] border-2 border-[#052668]" /></div><div><h3 className="text-base font-bold text-white tracking-tight leading-none">Hirexa</h3><p className="text-[11px] text-blue-200/90 font-medium mt-1">Active Intelligence</p></div></div>{
+  }<div className="relative"><div className="w-10 h-10 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-white backdrop-blur-xs"><RobotFaceIcon className="w-5 h-5 text-white" /></div><span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#00c950] border-2 border-[#052668]" /></div><div><h3 className="text-base font-bold text-white tracking-tight leading-none">Hirexa</h3><p className="text-xs text-blue-200/90 font-medium mt-1">Active Intelligence</p></div></div>{
     /* Action Buttons: Broom (Clear) & Close */
   }<div className="flex items-center gap-2"><button
     onClick={handleClear}
@@ -174,48 +174,48 @@ export const HirexaCopilotShowcase = () => {
     /* Quick Suggestion Prompts */
   }<div className="px-4 py-2 bg-slate-50/80 border-b border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"><button
     onClick={() => setShowJobMenu(true)}
-    className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-bold border border-blue-200/60 whitespace-nowrap transition-colors flex items-center gap-1"
+    className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold border border-blue-200/60 whitespace-nowrap transition-colors flex items-center gap-1"
   ><span># Jobs</span></button>{JOBS_DATABASE.slice(0, 3).map((job) => <button
     key={job.code}
     onClick={() => handleSelectJob(job)}
-    className="px-2.5 py-1 rounded-full bg-white hover:bg-slate-100 text-[11px] font-medium text-slate-700 border border-slate-200 whitespace-nowrap transition-colors"
+    className="px-3 py-1 rounded-full bg-white hover:bg-slate-100 text-xs font-medium text-slate-700 border border-slate-200 whitespace-nowrap transition-colors"
   >{job.code}</button>)}</div>{
     /* Chat Message Scroll Area */
   }<div className="flex-1 p-5 overflow-y-auto space-y-4 bg-[#f8fafc]">{messages.map((msg) => {
     if (msg.sender === "user") {
-      return <div key={msg.id} className="flex justify-end"><div className="max-w-[85%] bg-blue-600 text-white rounded-2xl rounded-br-xs px-4 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm">{msg.text}</div></div>;
+      return <div key={msg.id} className="flex justify-end"><div className="max-w-[85%] bg-blue-600 text-white rounded-2xl rounded-br-xs px-4 py-3 text-xs sm:text-[13px] leading-relaxed shadow-sm">{msg.text}</div></div>;
     }
-    return <div key={msg.id} className="flex items-start gap-2.5">{
+    return <div key={msg.id} className="flex items-start gap-3">{
       /* Grey Circle Avatar with Robot Face */
     }<div className="w-8 h-8 rounded-full bg-slate-300 text-white flex items-center justify-center shrink-0 mt-0.5"><RobotFaceIcon className="w-4 h-4 text-white" /></div>{
       /* Message Bubble */
     }<div className="flex-1 space-y-2">{msg.text && <div className="bg-white border border-slate-200/80 rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs text-xs sm:text-[13px] text-slate-800 leading-relaxed font-normal">{msg.text}</div>}{
       /* Interactive Job Card when requested */
-    }{msg.job && <div className="bg-white border border-blue-200/90 rounded-2xl p-3.5 shadow-sm space-y-2.5"><div className="flex items-center justify-between border-b border-slate-100 pb-2"><div><span className="text-[10px] font-black text-blue-700 uppercase tracking-wide">{msg.job.code}</span><div className="text-xs font-bold text-slate-900 leading-snug">{msg.job.title}</div><div className="text-[10px] text-slate-500">{msg.job.client}</div></div><span
-      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${msg.job.status === "Interviewing" ? "bg-amber-50 text-amber-700 border-amber-200" : msg.job.status === "Offer Stage" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-blue-50 text-blue-700 border-blue-200"}`}
+    }{msg.job && <div className="bg-white border border-blue-200/90 rounded-2xl p-3.5 shadow-sm space-y-2.5"><div className="flex items-center justify-between border-b border-slate-100 pb-2"><div><span className="text-xs font-semibold text-blue-700 uppercase tracking-wide">{msg.job.code}</span><div className="text-xs font-bold text-slate-900 leading-snug">{msg.job.title}</div><div className="text-xs text-slate-500">{msg.job.client}</div></div><span
+      className={`px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${msg.job.status === "Interviewing" ? "bg-amber-50 text-amber-700 border-amber-200" : msg.job.status === "Offer Stage" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-blue-50 text-blue-700 border-blue-200"}`}
     >{msg.job.status}</span></div>{
       /* Stat Tiles */
-    }<div className="grid grid-cols-4 gap-1 text-center"><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-black text-slate-800">{msg.job.applicants}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Total</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-black text-blue-600">{msg.job.shortlisted}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Shortlist</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-black text-amber-600">{msg.job.inInterview}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Interview</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-black text-emerald-600">{msg.job.offerReleased}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Offers</div></div></div>{
+    }<div className="grid grid-cols-4 gap-1 text-center"><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-semibold text-slate-800">{msg.job.applicants}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Total</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-semibold text-blue-600">{msg.job.shortlisted}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Shortlist</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-semibold text-amber-600">{msg.job.inInterview}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Interview</div></div><div className="p-1.5 rounded-lg bg-slate-50 border border-slate-100"><div className="text-xs font-semibold text-emerald-600">{msg.job.offerReleased}</div><div className="text-[8px] text-slate-400 font-bold uppercase">Offers</div></div></div>{
       /* Details */
-    }<div className="space-y-1 text-[11px] bg-slate-50/70 p-2 rounded-xl border border-slate-100 text-slate-700"><div className="flex justify-between"><span className="text-slate-500">Compensation:</span><span className="font-bold text-slate-800">{msg.job.ctcBand}</span></div><div className="flex justify-between"><span className="text-slate-500">Notice Period:</span><span className="font-bold text-slate-800">{msg.job.noticePeriod}</span></div></div>{
+    }<div className="space-y-1 text-xs bg-slate-50/70 p-2 rounded-xl border border-slate-100 text-slate-700"><div className="flex justify-between"><span className="text-slate-500">Compensation:</span><span className="font-bold text-slate-800">{msg.job.ctcBand}</span></div><div className="flex justify-between"><span className="text-slate-500">Notice Period:</span><span className="font-bold text-slate-800">{msg.job.noticePeriod}</span></div></div>{
       /* Summary */
-    }<div className="text-[11px] text-slate-600 italic bg-amber-50/50 p-2 rounded-lg border border-amber-200/50">
+    }<div className="text-xs text-slate-600 italic bg-amber-50/50 p-2 rounded-lg border border-amber-200/50">
                         "{msg.job.summary}"
                       </div></div>}</div></div>;
   })}<div ref={messagesEndRef} /></div>{
     /* Autocomplete Dropdown when # is typed or clicked */
-  }{showJobMenu && <div className="border-t border-slate-200 bg-white p-2.5 shadow-lg z-20 max-h-48 overflow-y-auto shrink-0"><div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-100"><span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Icon icon="solar:hashtag-bold" className="text-blue-600" />
+  }{showJobMenu && <div className="border-t border-slate-200 bg-white p-3 shadow-lg z-20 max-h-48 overflow-y-auto shrink-0"><div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-slate-100"><span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Icon icon="solar:hashtag-bold" className="text-blue-600" />
                 Select a Requisition:
               </span><button
     onClick={() => setShowJobMenu(false)}
-    className="text-[10px] text-slate-400 hover:text-slate-600 font-bold"
+    className="text-xs text-slate-400 hover:text-slate-600 font-bold"
   >
                 ✕ Close
               </button></div><div className="space-y-1">{JOBS_DATABASE.map((job) => <div
     key={job.code}
     onClick={() => handleSelectJob(job)}
     className="p-2 rounded-xl hover:bg-blue-50/80 border border-transparent hover:border-blue-200 cursor-pointer transition-all flex items-center justify-between text-left"
-  ><div><div className="text-xs font-bold text-blue-700">{job.code} • <span className="text-slate-900">{job.title}</span></div><div className="text-[10px] text-slate-400">{job.client} • {job.applicants} candidates • {job.ctcBand}</div></div><span className="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-bold text-slate-600">{job.status}</span></div>)}</div></div>}{
+  ><div><div className="text-xs font-bold text-blue-700">{job.code} • <span className="text-slate-900">{job.title}</span></div><div className="text-xs text-slate-400">{job.client} • {job.applicants} candidates • {job.ctcBand}</div></div><span className="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-bold text-slate-600">{job.status}</span></div>)}</div></div>}{
     /* Bottom Input Field - Matching Screenshot */
   }<div className="p-3.5 pr-12 bg-white border-t border-slate-100 shrink-0"><form
     onSubmit={(e) => {

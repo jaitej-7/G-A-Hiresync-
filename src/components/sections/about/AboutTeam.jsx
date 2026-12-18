@@ -29,7 +29,7 @@ const team = [
 export const AboutTeam = () => {
   return <section className="py-24 bg-white text-slate-900 border-b border-slate-200/80"><div className="max-w-[1240px] mx-auto px-6 sm:px-8">{
     /* Section Header */
-  }<div className="max-w-2xl mb-16"><h2 className="text-[36px] md:text-[36px] font-extrabold text-slate-900 tracking-[-0.035em] leading-[1.15] mb-4">
+  }<div className="max-w-2xl mb-16"><h2 className="text-[36px] md:text-[36px] font-semibold text-slate-900 tracking-[-0.035em] leading-[1.15] mb-4">
                         The People Behind the Platform
                     </h2><p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
                         Our leadership team bridges frontline recruitment operations with modern software engineering.

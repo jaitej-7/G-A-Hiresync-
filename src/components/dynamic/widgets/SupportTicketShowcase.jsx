@@ -11,17 +11,17 @@ export const SupportTicketShowcase = () => {
     type="text"
     readOnly
     value="Dispute regarding 60-Day Milestone Invoicing for REQ-2026-092"
-    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 bg-slate-50/50 font-medium"
+    className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-900 bg-slate-50/50 font-medium"
   /></div><div><div className="flex items-center justify-between mb-2"><label className="block text-xs font-bold text-slate-800">
-              Description <span className="text-rose-500">*</span></label><span className="text-[11px] text-slate-400 flex items-center gap-1"><Icon icon="solar:info-circle-linear" /> Ctrl+V image paste supported
+              Description <span className="text-rose-500">*</span></label><span className="text-xs text-slate-400 flex items-center gap-1"><Icon icon="solar:info-circle-linear" /> Ctrl+V image paste supported
             </span></div><div className="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/40"><textarea
     rows={4}
     readOnly
     value="Candidate Priya Sharma completed Day 60 milestone on 18th Oct. Client approval was logged in portal, but invoice #INV-8820 remains in pending sync. Please check ERP sync status."
     className="w-full p-4 border-none bg-transparent text-xs sm:text-sm text-slate-800 resize-none font-normal leading-relaxed focus:outline-none"
-  /><div className="flex items-center justify-between px-4 py-2.5 bg-white border-t border-slate-100"><div className="flex items-center gap-2"><button className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors"><Icon icon="solar:paperclip-2-bold" className="text-base" /></button><button className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors"><Icon icon="solar:gallery-bold" className="text-base" /></button></div><span className="text-[11px] text-slate-400 font-medium">1 screenshot attached</span></div></div></div>{
+  /><div className="flex items-center justify-between px-4 py-3 bg-white border-t border-slate-100"><div className="flex items-center gap-2"><button className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors"><Icon icon="solar:paperclip-2-bold" className="text-base" /></button><button className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors"><Icon icon="solar:gallery-bold" className="text-base" /></button></div><span className="text-xs text-slate-400 font-medium">1 screenshot attached</span></div></div></div>{
     /* Attachment Chips */
-  }<div><div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Attachments (1)</div><div className="flex items-center gap-3"><div className="flex items-center gap-2.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800"><Icon icon="solar:gallery-wide-bold" className="text-blue-600 text-sm" /><span className="font-semibold">milestone_receipt_sync_error.png</span><span className="text-[10px] text-slate-400">(412 KB)</span></div></div></div></div>{
+  }<div><div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Attachments (1)</div><div className="flex items-center gap-3"><div className="flex items-center gap-3 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800"><Icon icon="solar:gallery-wide-bold" className="text-blue-600 text-sm" /><span className="font-semibold">milestone_receipt_sync_error.png</span><span className="text-xs text-slate-400">(412 KB)</span></div></div></div></div>{
     /* Modal Footer */
   }<div className="p-4 px-6 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between"><div className="flex items-center gap-1.5 text-xs text-emerald-700 font-medium"><Icon icon="solar:shield-check-bold" className="text-emerald-600 text-sm" /><span>Encrypted ticket thread logged to audit history</span></div><div className="flex items-center gap-2"><button className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/60 transition-colors">
             Cancel

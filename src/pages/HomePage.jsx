@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { SEOHead } from "../components/common/SEOHead";
 import { PageCTA } from "../components/common/PageCTA";
 import { HeroAiInfrastructure } from "../components/blocks/hero-ai-infrastructure";
@@ -6,6 +6,7 @@ import { TrustedBy } from "../components/sections";
 import { AgencyWorkflowSteps } from "../components/sections/AgencyWorkflowSteps";
 import { CoreFeatureShowcase } from "../components/sections/CoreFeatureShowcase";
 import { TestimonialsSection } from "../components/sections/TestimonialsSection";
+const AiAgentsSection = lazy(() => import("../components/sections/AiAgentsSection"));
 import Integrations from "../components/sections/Integrations";
 // import { Pet } from "../components/DesktopPet/Pet";
 const homeSchemas = [
@@ -73,7 +74,7 @@ const HomePage = () => {
     /* 4. Core Features / Benefits (Carousel Cards) */
   }<CoreFeatureShowcase />{
     /* 6. Social Proof (Deep-Dive Testimonials & Metrics) */
-  }<TestimonialsSection />{
+  }<Suspense fallback={<div className="h-[360px] bg-[#FAFAF9]" />}><AiAgentsSection /></Suspense><TestimonialsSection />{
     /* 7. Connected Ecosystem & Integrations */
   }<Integrations />{
     /* 8. Final Call to Action (Closing Hero with Friction Removal) */

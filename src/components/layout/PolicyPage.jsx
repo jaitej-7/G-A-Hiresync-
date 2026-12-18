@@ -10,7 +10,7 @@ const PolicyPage = ({ badge, title, effectiveDate, description, sections }) => {
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5 }}
-    className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200/80 bg-white text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-6 shadow-sm"
+    className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200/80 bg-white text-xs font-bold text-neutral-500 uppercase tracking-widest mb-6 shadow-sm"
   ><span className="w-1.5 h-1.5 rounded-full bg-blue-500" />{badge}</motion.div><motion.h1
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}

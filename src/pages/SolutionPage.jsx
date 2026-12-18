@@ -92,7 +92,7 @@ const SolutionPage = () => {
     initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.08 }}
-    className="text-3xl sm:text-5xl md:text-6xl lg:text-[60px] tracking-[-0.015em] font-extrabold text-slate-900 mb-6 leading-[1.14] max-w-4xl"
+    className="text-3xl sm:text-5xl md:text-6xl lg:text-[60px] tracking-[-0.015em] font-semibold text-slate-900 mb-6 leading-[1.14] max-w-4xl"
   >{headline}</motion.h1>{
     /* Subheadline Description */
   }<motion.p
@@ -106,10 +106,10 @@ const SolutionPage = () => {
     initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.22 }}
-    className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto mb-14 sm:mb-16"
+    className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-14 sm:mb-16"
   ><Link
     to="/contact-us"
-    className="w-full sm:w-auto justify-center px-7 py-3.5 bg-accent-10 hover:bg-accent-hover-10 text-white font-semibold text-sm rounded-full transition-all shadow-md hover:shadow-lg flex items-center gap-2.5 min-h-[46px]"
+    className="w-full sm:w-auto justify-center px-7 py-4 bg-accent-10 hover:bg-accent-hover-10 text-white font-semibold text-sm rounded-lg transition-all shadow-md hover:shadow-lg flex items-center gap-3 min-h-[46px]"
   ><span>Book Guided Walkthrough</span><span className="w-5 h-5 rounded-full bg-white/15 text-white flex items-center justify-center text-xs"><Icon icon="solar:arrow-right-linear" /></span></Link><a
     href="#platform-proof"
     className="hidden" aria-label="Explore Platform Proof"
@@ -135,18 +135,18 @@ const SolutionPage = () => {
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.3 + i * 0.08 }}
     className="p-6 sm:p-7 rounded-2xl bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50 transition-all flex flex-col justify-between"
-  ><div><div className="flex items-center justify-between mb-4"><span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-blue-50 text-blue-700 border-blue-200/60">{stat.tag}</span><div className="w-8 h-8 rounded-lg flex items-center justify-center text-blue-600 bg-blue-50"><Icon icon="solar:shield-check-bold" className="text-base" /></div></div><div className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-1">{stat.value}</div><div className="text-xs font-semibold text-slate-800 mb-2">{stat.label}</div></div><p className="text-xs text-slate-600 font-normal leading-relaxed">{stat.subtext}</p></motion.div>)}</div>}</div></section>{
+  ><div><div className="flex items-center justify-between mb-4"><span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border bg-blue-50 text-blue-700 border-blue-200/60">{stat.tag}</span><div className="w-8 h-8 rounded-lg flex items-center justify-center text-accent-10 bg-blue-50"><Icon icon="solar:shield-check-bold" className="text-base" /></div></div><div className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight mb-1">{stat.value}</div><div className="text-xs font-semibold text-slate-800 mb-2">{stat.label}</div></div><p className="text-xs text-slate-600 font-normal leading-relaxed">{stat.subtext}</p></motion.div>)}</div>}</div></section>{
     /* 2. PERSONA WORKFLOW JOURNEY: HOW IT WORKS FOR YOU */
   }{workflowSteps.length > 0 && <section className="py-20 sm:py-24 bg-white border-b border-slate-200/80"><div className="max-w-[1240px] mx-auto px-6 sm:px-8"><div className="max-w-2xl mb-14"><span className="hidden">
                                 Daily Operations
-                            </span><h2 className="text-[36px] sm:text-[36px] font-extrabold text-slate-900 tracking-tight mb-4">
+                            </span><h2 className="text-[36px] sm:text-[36px] font-semibold text-slate-900 tracking-tight mb-4">
                                 How G A Hiresync fits into your workflow
                             </h2><p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                                 Clear execution from job intake to final placement and replacement tracking.
                             </p></div><div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">{workflowSteps.map((step, idx) => <div
     key={idx}
     className="p-7 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
-  ><div><div className="flex items-center justify-between mb-6"><span className="text-2xl font-black text-slate-300">{step.step}</span><div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-800 text-lg shadow-2xs"><Icon icon={step.icon} /></div></div><h3 className="text-lg font-bold text-slate-900 tracking-tight mb-2">{step.title}</h3><p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">{step.description}</p></div></div>)}</div></div></section>}{
+  ><div><div className="flex items-center justify-between mb-6"><span className="text-2xl font-semibold text-slate-300">{step.step}</span><div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-800 text-lg shadow-2xs"><Icon icon={step.icon} /></div></div><h3 className="text-lg font-bold text-slate-900 tracking-tight mb-2">{step.title}</h3><p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">{step.description}</p></div></div>)}</div></div></section>}{
     /* 3. PLATFORM PROOF: EXACT SPLIT STICKY SIDEBAR + INTERACTIVE STAGE COMPONENT AS SEEN IN THE FEATURES PAGE */
   }{capabilities.length > 0 && <div id="platform-proof" className="bg-[#FAFAF9] text-slate-900 flex relative w-full border-t border-b border-slate-200/80">{
     /* Left Sticky Sidebar Index */
@@ -174,8 +174,8 @@ const SolutionPage = () => {
     /* 4. ROLE-SPECIFIC FAQS */
   }{faqs.length > 0 && <section className="py-20 sm:py-24 bg-slate-50/40 border-b border-slate-200/80"><div className="max-w-[860px] mx-auto px-6 sm:px-8"><div className="text-center max-w-xl mx-auto mb-14"><span className="hidden">
                                 Common Questions
-                            </span><h2 className="text-[36px] sm:text-[36px] font-extrabold text-slate-900 tracking-tight">
-                                Frequently asked by {solutionData.badge || "teams"}</h2></div><div className="space-y-3.5">{faqs.map((faq, idx) => {
+                            </span><h2 className="text-[36px] sm:text-[36px] font-semibold text-slate-900 tracking-tight">
+                                Frequently asked by {solutionData.badge || "teams"}</h2></div><div className="space-y-4">{faqs.map((faq, idx) => {
     const isOpen = openFaqIndex === idx;
     return <div
       key={idx}

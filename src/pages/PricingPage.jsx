@@ -13,7 +13,7 @@ const PricingPage = () => {
       price: "0",
       billingPeriod: "/mo",
       billingSubtext: "Free forever, 50 AI credits / mo",
-      description: "Solo recruiters & early-stage teams testing the OS.",
+      description: "Solo recruiters and early-stage teams testing the platform.",
       features: [
         "Up to 2 team seats & 2 active jobs",
         "Basic Candidate Pipeline & Resume Bank (up to 250 resumes)",
@@ -30,7 +30,7 @@ const PricingPage = () => {
       price: isYearly ? "3,999" : "4,999",
       billingPeriod: "/seat/mo",
       billingSubtext: isYearly ? "billed annually, 500 AI credits / mo" : "billed monthly, 500 AI credits / mo",
-      description: "Built for boutique agencies & small hiring teams (up to 5 seats).",
+      description: "Boutique agencies and small hiring teams up to 5 seats.",
       features: [
         "Up to 5 team seats & 10 active jobs",
         "Core Pipeline, Centralized Resume Bank & Automatic Deduplication",
@@ -48,7 +48,7 @@ const PricingPage = () => {
       price: isYearly ? "9,999" : "12,499",
       billingPeriod: "/seat/mo",
       billingSubtext: isYearly ? "billed annually, 2,500 AI credits / mo" : "billed monthly, 2,500 AI credits / mo",
-      description: "Scaling staffing agencies & multi-client teams.",
+      description: "Scaling staffing agencies and multi-client recruiting teams.",
       features: [
         "Unlimited active jobs & client organizations",
         "All 6 Role Portals (Agency, Client, Recruiter, Interviewer, Candidate, Accountant)",
@@ -66,7 +66,7 @@ const PricingPage = () => {
       price: "Custom",
       billingPeriod: "",
       billingSubtext: "Annual contract, Custom AI credit pools",
-      description: "Enterprise talent orgs & high-volume vendor networks.",
+      description: "Enterprise talent orgs and high-volume vendor networks.",
       features: [
         "Dedicated isolated Talent Vault & custom data retention",
         "Custom AI credit pools & Corporate PO billing",
@@ -137,16 +137,16 @@ const PricingPage = () => {
   }<div className="flex flex-col items-center text-center mb-16 w-full"><motion.div
     initial={{ opacity: 0, y: 16 }}
     animate={{ opacity: 1, y: 0 }}
-    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-200/90 bg-white text-[11px] font-bold text-neutral-700 uppercase tracking-widest mb-6 shadow-2xs mx-auto"
-  ><span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-neutral-200/90 bg-white text-xs font-bold text-neutral-700 uppercase tracking-widest mb-6 shadow-2xs mx-auto"
+  ><span className="w-1.5 h-1.5 rounded-lg bg-accent-10 " />
                             Predictable & Transparent Pricing
                         </motion.div><motion.h1
     initial={{ opacity: 0, y: 16 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.08 }}
-    className="text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900 mb-5 leading-[1.15] max-w-3xl mx-auto"
+    className="text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 mb-5 leading-[1.15] max-w-3xl mx-auto"
   >
-                            Transparent pricing for <br /><span className="text-blue-600">
+                            Transparent pricing for <br /><span className="text-accent-10">
                                 modern recruitment teams
                             </span></motion.h1><motion.p
     initial={{ opacity: 0, y: 16 }}
@@ -161,7 +161,7 @@ const PricingPage = () => {
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ delay: 0.22 }}
-    className="flex items-center justify-center gap-3.5 mt-8 select-none"
+    className="flex items-center justify-center gap-4 mt-8 select-none"
   ><span
     onClick={() => setIsYearly(false)}
     className={`text-sm cursor-pointer transition-colors ${!isYearly ? "text-neutral-900 font-bold" : "text-neutral-500 font-medium hover:text-neutral-700"}`}
@@ -172,7 +172,7 @@ const PricingPage = () => {
     role="switch"
     aria-checked={isYearly}
     onClick={() => setIsYearly(!isYearly)}
-    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isYearly ? "bg-blue-600" : "bg-neutral-300"}`}
+    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-lg border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${isYearly ? "bg-accent-10" : "bg-neutral-300"}`}
     aria-label="Toggle annual billing discount"
   ><span
     aria-hidden="true"
@@ -189,16 +189,16 @@ const PricingPage = () => {
     initial={{ opacity: 0, y: 24 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ delay: 0.08 * idx + 0.2 }}
-    className={`group relative bg-white rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ${plan.highlight ? "border-2 border-blue-600 shadow-xl ring-4 ring-blue-600/10 lg:-translate-y-1.5" : "border border-neutral-200/90 hover:border-neutral-300 hover:shadow-lg shadow-2xs"}`}
+    className={`group relative bg-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 ${plan.highlight ? "border-2 border-accent-10 shadow-xl ring-4 ring-blue-600/10 lg:-translate-y-1.5" : "border border-neutral-200/90 hover:border-neutral-300 hover:shadow-lg shadow-2xs"}`}
   >{
     /* Popular Pill Badge */
-  }{plan.highlight && <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-bold uppercase tracking-wider py-1 px-3.5 rounded-full shadow-md flex items-center gap-1.5 z-20"><Icon icon="solar:star-bold" className="text-amber-300 text-xs" /><span>{plan.badge}</span></div>}<div>{
+  }{plan.highlight && <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-accent-10 text-white text-xs font-medium uppercase tracking-wider py-1 px-4 rounded-lg shadow-md flex items-center gap-1.5 z-20"><Icon icon="solar:star-bold" className="text-amber-300 text-xs" /><span>{plan.badge}</span></div>}<div>{
     /* Header block with uniform fixed height */
-  }<div className="min-h-[80px] mb-2 flex flex-col justify-start"><h3 className="text-xl font-bold text-neutral-900 mb-1.5 tracking-tight">{plan.name}</h3><p className="text-sm text-neutral-500 leading-relaxed">{plan.description}</p></div>{
-    /* Price block with uniform height for guaranteed horizontal divider baseline */
-  }<div className="h-[92px] mb-6 pb-2 flex flex-col justify-center"><div className="flex items-baseline gap-1.5"><span className="text-4xl md:text-5xl font-extrabold tracking-tight text-neutral-900">{plan.price === "Custom" ? plan.price : `₹${plan.price}`}</span>{plan.billingPeriod && <span className="text-base font-semibold text-neutral-500">{plan.billingPeriod}</span>}</div><div className="text-xs text-neutral-400 font-medium mt-1.5">{plan.billingSubtext}</div></div></div>{
+  }<div className="mb-4 flex flex-col justify-start"><h3 className="text-[20px] font-medium text-neutral-900 mb-1.5 tracking-tight leading-[1.3]">{plan.name}</h3><p className="text-sm text-neutral-500 leading-relaxed line-clamp-2 min-h-[44px]">{plan.description}</p></div>{
+    /* Price block */
+  }<div className="mb-5 flex flex-col justify-center"><div className="flex items-baseline gap-1.5"><span className="text-[32px] font-semibold tracking-tight text-neutral-900 leading-[1.2]">{plan.price === "Custom" ? plan.price : `₹${plan.price}`}</span>{plan.billingPeriod && <span className="text-sm font-medium text-neutral-500">{plan.billingPeriod}</span>}</div><div className="text-xs text-neutral-400 font-medium mt-1.5">{plan.billingSubtext}</div></div></div>{
     /* Call to action button: aligned along exact horizontal baseline */
-  }<div className="pt-2 mt-auto"><Link to={plan.ctaLink} className="block w-full"><button className={`w-full h-12 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-blue-600 text-white hover:bg-blue-700 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" className="text-base" /></button></Link></div></motion.div>)}</div>{
+  }<div className="pt-2 mt-auto"><Link to={plan.ctaLink} className="block w-full"><button className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" className="text-base" /></button></Link></div></motion.div>)}</div>{
     /* ============================================================== */
   }{
   /* 4-TIER FEATURE COMPARISON TABLE (OORWIN-STYLE)                 */
@@ -217,11 +217,11 @@ const PricingPage = () => {
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-neutral-200 bg-neutral-50/80 text-xs font-bold uppercase tracking-wider text-neutral-500">
-            <th className="py-3.5 px-5">Feature</th>
-            <th className="py-3.5 px-4 text-center">Freemium</th>
-            <th className="py-3.5 px-4 text-center">Starter</th>
-            <th className="py-3.5 px-4 text-center text-blue-600">Professional</th>
-            <th className="py-3.5 px-4 text-center">Enterprise</th>
+            <th className="py-4 px-5">Feature</th>
+            <th className="py-4 px-4 text-center">Freemium</th>
+            <th className="py-4 px-4 text-center">Starter</th>
+            <th className="py-4 px-4 text-center text-accent-10">Professional</th>
+            <th className="py-4 px-4 text-center">Enterprise</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-neutral-200/70 text-sm text-neutral-700">
@@ -239,11 +239,11 @@ const PricingPage = () => {
             ["SSO / SAML & Custom Webhooks", "—", "—", "Add-On", "✓"]
           ].map(([label, f, s, p, e], idx) => (
             <tr key={idx} className="hover:bg-neutral-50/60 transition-colors">
-              <td className="py-3.5 px-5 font-semibold text-neutral-900">{label}</td>
+              <td className="py-4 px-5 font-semibold text-neutral-900">{label}</td>
               {[f, s, p, e].map((val, cIdx) => (
                 <td
                   key={cIdx}
-                  className={`py-3.5 px-4 text-center ${val === "✓" ? "text-emerald-600 font-bold text-base" : val === "—" ? "text-neutral-300" : "text-neutral-700 font-medium"} ${cIdx === 2 ? "bg-blue-50/30" : ""}`}
+                  className={`py-4 px-4 text-center ${val === "✓" ? "text-emerald-600 font-bold text-base" : val === "—" ? "text-neutral-300" : "text-neutral-700 font-medium"} ${cIdx === 2 ? "bg-blue-50/30" : ""}`}
                 >
                   {val}
                 </td>
@@ -287,7 +287,7 @@ const PricingPage = () => {
             <p className="text-xs text-neutral-500 leading-relaxed mb-4">{addon.desc}</p>
           </div>
           <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-            <span className="text-sm font-extrabold text-blue-600">{addon.price}</span>
+            <span className="text-sm font-semibold text-accent-10">{addon.price}</span>
             <Link
               to={addon.to}
               className="px-3 py-1.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-semibold transition-colors"
@@ -312,7 +312,7 @@ const PricingPage = () => {
       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
       className="w-full flex items-center justify-between text-left gap-4 group focus:outline-none cursor-pointer"
       aria-expanded={isOpen}
-    ><span className={`text-base font-semibold transition-colors ${isOpen ? "text-blue-600" : "text-neutral-800 group-hover:text-blue-600"}`}>{faq.question}</span><div className="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-neutral-500 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors"><Icon
+    ><span className={`text-base font-semibold transition-colors ${isOpen ? "text-accent-10" : "text-neutral-800 group-hover:text-accent-10"}`}>{faq.question}</span><div className="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center shrink-0 text-neutral-500 group-hover:bg-blue-50 group-hover:text-accent-10 transition-colors"><Icon
       icon="solar:alt-arrow-down-linear"
       className={`text-base transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
     /></div></button><AnimatePresence initial={false}>{isOpen && <motion.div

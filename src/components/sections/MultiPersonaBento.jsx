@@ -98,7 +98,7 @@ export const MultiPersonaBento = () => {
   const current = ROLES_DATA.find((r) => r.id === selectedRole) || ROLES_DATA[0];
   return <section className="relative w-full py-16 px-6 max-w-7xl mx-auto text-slate-900" aria-label="Multi-Persona Ecosystem"><div className="text-center max-w-3xl mx-auto mb-12"><div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold mb-4"><span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
                     Ecosystem Architecture
-                </div><h2 className="text-[36px] sm:text-[36px] font-extrabold tracking-tight text-slate-900 mb-4">
+                </div><h2 className="text-[36px] sm:text-[36px] font-semibold tracking-tight text-slate-900 mb-4">
                     Engineered for Every Stakeholder in the <span className="text-blue-600">Hiring Chain</span></h2><p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
                     Recruitment breaks when recruitment vendors, recruiters, and enterprises operate in silos. G A Hiresync connects all five key roles inside one unified workflow.
                 </p>{
@@ -106,7 +106,7 @@ export const MultiPersonaBento = () => {
   }<div className="flex justify-center mt-8"><div className="p-1 rounded-xl bg-slate-100 border border-slate-200 flex flex-wrap gap-1">{ROLES_DATA.map((r) => <button
     key={r.id}
     onClick={() => setSelectedRole(r.id)}
-    className={`px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${selectedRole === r.id ? "bg-white text-slate-900 border border-slate-200 shadow-xs" : "text-slate-600 hover:text-slate-900"}`}
+    className={`px-4 sm:px-5 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${selectedRole === r.id ? "bg-white text-slate-900 border border-slate-200 shadow-xs" : "text-slate-600 hover:text-slate-900"}`}
   >{r.role}</button>)}</div></div></div>{
     /* Persona Content Display Card */
   }<div className="max-w-5xl mx-auto rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"><AnimatePresence mode="wait"><motion.div
@@ -118,9 +118,9 @@ export const MultiPersonaBento = () => {
     className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
   >{
     /* Left Column: Context & Capabilities */
-  }<div className="lg:col-span-7 flex flex-col justify-between"><div><div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4 w-max"><Icon icon={current.icon} className="text-sm" />{current.badge}</div><h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">{current.headline}</h3><p className="text-slate-600 text-sm leading-relaxed mb-6">{current.description}</p></div><div><h4 className="text-xs uppercase font-bold text-slate-500 tracking-wider mb-3">Key Platform Capabilities</h4><div className="space-y-2.5">{current.capabilities.map((cap, i) => <div key={i} className="flex items-start gap-2.5 text-xs text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-200"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-base flex-shrink-0 mt-0.5" /><span className="font-medium">{cap}</span></div>)}</div></div></div>{
+  }<div className="lg:col-span-7 flex flex-col justify-between"><div><div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4 w-max"><Icon icon={current.icon} className="text-sm" />{current.badge}</div><h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 tracking-tight">{current.headline}</h3><p className="text-slate-600 text-sm leading-relaxed mb-6">{current.description}</p></div><div><h4 className="text-xs uppercase font-bold text-slate-500 tracking-wider mb-3">Key Platform Capabilities</h4><div className="space-y-2.5">{current.capabilities.map((cap, i) => <div key={i} className="flex items-start gap-3 text-xs text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-200"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-base flex-shrink-0 mt-0.5" /><span className="font-medium">{cap}</span></div>)}</div></div></div>{
     /* Right Column: Tangible Metrics Grid */
-  }<div className="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-6 space-y-4"><h4 className="text-xs uppercase font-bold text-slate-500 tracking-wider mb-2">Verified Operational Metrics</h4>{current.metrics.map((m, idx) => <div key={idx} className="p-4 rounded-lg bg-white border border-slate-200 flex justify-between items-center shadow-2xs"><span className="text-xs font-medium text-slate-600">{m.label}</span><span className="text-base font-extrabold text-slate-900">{m.value}</span></div>)}<div className="pt-2"><span className="text-[11px] text-slate-500 flex items-center gap-1.5"><Icon icon="solar:shield-check-bold" className="text-emerald-600 text-sm" />
+  }<div className="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-6 space-y-4"><h4 className="text-xs uppercase font-bold text-slate-500 tracking-wider mb-2">Verified Operational Metrics</h4>{current.metrics.map((m, idx) => <div key={idx} className="p-4 rounded-lg bg-white border border-slate-200 flex justify-between items-center shadow-2xs"><span className="text-xs font-medium text-slate-600">{m.label}</span><span className="text-base font-semibold text-slate-900">{m.value}</span></div>)}<div className="pt-2"><span className="text-xs text-slate-500 flex items-center gap-1.5"><Icon icon="solar:shield-check-bold" className="text-emerald-600 text-sm" />
                                     Zero manual data re-entry across vendor-enterprise handoffs.
                                 </span></div></div></motion.div></AnimatePresence></div></section>;
 };

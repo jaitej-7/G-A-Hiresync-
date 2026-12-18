@@ -67,9 +67,9 @@ export const JobFilters = ({
   const isFiltered = searchQuery.trim() !== "" || selectedLocation !== "All Locations" || selectedDepartment !== "All Roles" || selectedWorkMode !== "All" || selectedExperience !== "All" || selectedCtc !== "All" || onlyUrgent;
   return <div className="w-full space-y-4 max-w-5xl mx-auto">{
     /* Search Bar Container */
-  }<div className="w-full bg-white rounded-2xl sm:rounded-full border border-slate-200/90 p-2 sm:p-2.5 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] flex flex-col md:flex-row items-center gap-2">{
+  }<div className="w-full bg-white rounded-2xl sm:rounded-full border border-slate-200/90 p-2 sm:p-3 shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] flex flex-col md:flex-row items-center gap-2">{
     /* Keyword Search Input */
-  }<div className="flex items-center gap-2.5 flex-1 px-4 py-2 w-full"><Icon icon="solar:magnifer-linear" className="text-slate-400 text-lg shrink-0" /><input
+  }<div className="flex items-center gap-3 flex-1 px-4 py-2 w-full"><Icon icon="solar:magnifer-linear" className="text-slate-400 text-lg shrink-0" /><input
     type="text"
     value={searchQuery}
     onChange={(e) => onSearchChange(e.target.value)}
@@ -97,7 +97,7 @@ export const JobFilters = ({
     onClick={() => {
       window.scrollBy({ top: 220, behavior: "smooth" });
     }}
-    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
+    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 sm:py-3 rounded-xl sm:rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer shrink-0"
   ><Icon icon="solar:magnifer-linear" className="text-base" /><span>Find Mandates</span></button></div>{
     /* Department Quick Filter Pills Row */
   }<div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2">{DEPARTMENTS.map((dept) => {
@@ -113,12 +113,12 @@ export const JobFilters = ({
   }<button
     type="button"
     onClick={onToggleUrgent}
-    className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 inline-flex items-center gap-1.5 ${onlyUrgent ? "bg-rose-600 text-white shadow-xs" : "bg-white hover:bg-rose-50 text-rose-700 border border-rose-200/80"}`}
+    className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 inline-flex items-center gap-1.5 ${onlyUrgent ? "bg-rose-600 text-white shadow-xs" : "bg-white hover:bg-rose-50 text-rose-700 border border-rose-200/80"}`}
   ><span
-    className={`w-1.5 h-1.5 rounded-full ${onlyUrgent ? "bg-white" : "bg-rose-500 animate-pulse"}`}
+    className={`w-1.5 h-1.5 rounded-full ${onlyUrgent ? "bg-white" : "bg-rose-500 "}`}
   /><span>Urgent Backfills</span></button></div>{
     /* Secondary Dropdown Filter Bar */
-  }<div className="bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs"><div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1">{
+  }<div className="bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs"><div className="flex flex-wrap items-center gap-3 sm:gap-3 flex-1">{
     /* Work Mode */
   }<div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-700"><Icon icon="solar:laptop-linear" className="text-slate-400" /><select
     value={selectedWorkMode}

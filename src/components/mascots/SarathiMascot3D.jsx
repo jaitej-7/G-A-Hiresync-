@@ -276,7 +276,7 @@ export const SarathiMascot3D = () => {
         type="button"
         onClick={handleTriggerNext}
         title="Click to switch Sarathi's action"
-        className="mb-1 rounded-full bg-[#000d29]/90 px-3 py-1 text-[11px] font-medium text-amber-200 shadow-lg backdrop-blur-md border border-amber-400/30 transition hover:scale-105 hover:border-amber-400/70 cursor-pointer"
+        className="mb-1 rounded-full bg-[#000d29]/90 px-3 py-1 text-xs font-medium text-amber-200 shadow-lg backdrop-blur-md border border-amber-400/30 transition hover:scale-105 hover:border-amber-400/70 cursor-pointer"
       >
         {ACTION_LABELS[action]}
       </button>

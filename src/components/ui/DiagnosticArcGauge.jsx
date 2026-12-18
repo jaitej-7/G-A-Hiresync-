@@ -30,6 +30,6 @@ export const DiagnosticArcGauge = ({
   }<g
     className="transition-transform duration-700 ease-out origin-[50px_50px]"
     style={{ transform: `rotate(${needleRotation}deg)` }}
-  ><polygon points="48.5,50 51.5,50 50,15" fill="#ffffff" /><circle cx="50" cy="50" r="4" fill="#06b6d4" /></g></svg></div>{label && <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-slate-400 mt-4">{label}</span>}</div>;
+  ><polygon points="48.5,50 51.5,50 50,15" fill="#ffffff" /><circle cx="50" cy="50" r="4" fill="#06b6d4" /></g></svg></div>{label && <span className="text-xs font-mono font-semibold uppercase tracking-widest text-slate-400 mt-4">{label}</span>}</div>;
 };
 export default DiagnosticArcGauge;

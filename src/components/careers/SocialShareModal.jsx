@@ -49,7 +49,7 @@ export const SocialShareModal = ({ isOpen, onClose, job }) => {
   ];
   return <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-sm animate-fadeIn"><div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-7 relative overflow-hidden">{
     /* Modal Header */
-  }<div className="flex items-center justify-between pb-4 border-b border-slate-100"><div><span className="text-[11px] font-bold text-blue-600 bg-blue-50 border border-blue-200/60 px-2.5 py-0.5 rounded-full inline-block mb-1">
+  }<div className="flex items-center justify-between pb-4 border-b border-slate-100"><div><span className="text-xs font-bold text-blue-600 bg-blue-50 border border-blue-200/60 px-3 py-0.5 rounded-full inline-block mb-1">
               Social Virality
             </span><h3 className="text-lg font-bold text-slate-900 tracking-tight">
               Share this Job Mandate
@@ -60,7 +60,7 @@ export const SocialShareModal = ({ isOpen, onClose, job }) => {
     /* Job Snippet */
   }<div className="p-3.5 my-4 bg-slate-50 rounded-2xl border border-slate-200/70"><h4 className="text-sm font-bold text-slate-900 line-clamp-1">{job.title}</h4><p className="text-xs text-slate-500 mt-0.5">{job.clientName} • {job.location}</p></div>{
     /* Share Channels */
-  }<div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">{shareChannels.map((ch) => <a
+  }<div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">{shareChannels.map((ch) => <a
     key={ch.name}
     href={ch.href}
     target="_blank"
@@ -74,9 +74,9 @@ export const SocialShareModal = ({ isOpen, onClose, job }) => {
     type="text"
     readOnly
     value={currentUrl}
-    className="flex-1 px-3.5 py-2.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl select-all font-mono"
+    className="flex-1 px-4 py-3 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl select-all font-mono"
   /><button
     onClick={handleCopy}
-    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${copied ? "bg-emerald-600 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"}`}
+    className={`px-4 py-3 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${copied ? "bg-emerald-600 text-white" : "bg-slate-900 hover:bg-slate-800 text-white"}`}
   ><Icon icon={copied ? "solar:check-circle-bold" : "solar:copy-linear"} className="text-sm" /><span>{copied ? "Copied!" : "Copy"}</span></button></div></div></div></div>;
 };

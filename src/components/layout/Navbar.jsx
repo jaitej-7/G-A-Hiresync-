@@ -57,7 +57,7 @@ const Navbar = () => {
     /* Brand Logo */
   }<Link
     to="/"
-    className="flex items-center gap-2.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded-lg"
+    className="flex items-center gap-3 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 rounded-lg"
     onClick={() => setIsMobileMenuOpen(false)}
     aria-label="G A Hiresync Home"
   ><img src={Logo} alt="G A Hiresync" className="h-6 sm:h-7 md:h-8 w-auto max-w-[160px] sm:max-w-none object-contain shrink-0" /></Link>{
@@ -69,7 +69,7 @@ const Navbar = () => {
     onMouseEnter={() => handleMouseEnter("platform")}
     onClick={() => setActiveMenu(activeMenu === "platform" ? null : "platform")}
   ><button
-    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "platform" || isFeaturesPage ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
+    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-4 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "platform" || isFeaturesPage ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
     aria-haspopup="true"
     aria-expanded={activeMenu === "platform"}
     aria-controls="mega-menu"
@@ -84,7 +84,7 @@ const Navbar = () => {
     onMouseEnter={() => handleMouseEnter("solutions")}
     onClick={() => setActiveMenu(activeMenu === "solutions" ? null : "solutions")}
   ><button
-    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "solutions" || isSolutionsPage ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
+    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-4 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "solutions" || isSolutionsPage ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
     aria-haspopup="true"
     aria-expanded={activeMenu === "solutions"}
     aria-controls="mega-menu"
@@ -99,7 +99,7 @@ const Navbar = () => {
     onMouseEnter={() => handleMouseEnter("resources")}
     onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
   ><button
-    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "resources" ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
+    className={`hover:text-[#101828] transition-colors flex items-center gap-1.5 px-4 py-1.5 rounded-lg cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${activeMenu === "resources" ? "bg-[#F1F5F9] text-[#101828] font-semibold" : "hover:bg-[#F8FAFC]"}`}
     aria-haspopup="true"
     aria-expanded={activeMenu === "resources"}
     aria-controls="mega-menu"
@@ -111,13 +111,13 @@ const Navbar = () => {
     /* Direct Links */
   }<Link
     to="/careers"
-    className={`hover:text-[#101828] px-3.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${isCareersPage ? "text-[#101828] bg-[#F1F5F9] font-semibold" : "hover:bg-[#F8FAFC]"}`}
+    className={`hover:text-[#101828] px-4 py-1.5 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${isCareersPage ? "text-[#101828] bg-[#F1F5F9] font-semibold" : "hover:bg-[#F8FAFC]"}`}
     onMouseEnter={() => handleMouseEnter(null)}
-  ><span>Jobs Hub</span><span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[11px] font-semibold text-[#1D4ED8] leading-none">
+  ><span>Jobs Hub</span><span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-xs font-semibold text-[#1D4ED8] leading-none">
                             Hiring
                         </span></Link><Link
     to="/pricing"
-    className={`hover:text-[#101828] px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${isPricingPage ? "text-[#101828] bg-[#F1F5F9] font-semibold" : "hover:bg-[#F8FAFC]"}`}
+    className={`hover:text-[#101828] px-4 py-1.5 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40 ${isPricingPage ? "text-[#101828] bg-[#F1F5F9] font-semibold" : "hover:bg-[#F8FAFC]"}`}
     onMouseEnter={() => handleMouseEnter(null)}
   >
                         Pricing
@@ -130,24 +130,24 @@ const Navbar = () => {
                         Sign up
                     </a><a
     href="/app#login"
-    className="relative z-10 inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] text-[13.5px] font-medium text-[#344054] hover:text-[#101828] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40"
+    className="relative z-10 inline-flex items-center justify-center px-4 py-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] text-[13.5px] font-medium text-[#344054] hover:text-[#101828] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40"
   >
                         Log in
                     </a><Link
     to="/contact-us"
-    className="relative z-10 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#001738] hover:bg-[#0B254B] text-white text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#001738]/40"
+    className="relative z-10 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-[13.5px] font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-10/40"
   >
                         Request Demo
                     </Link></div>{
     /* Mobile / Tablet Menu Controls */
   }<div className="flex lg:hidden items-center gap-1.5 sm:gap-2 relative z-10 shrink-0"><Link
     to="/contact-us"
-    className="hidden sm:inline-flex relative z-10 items-center justify-center px-3.5 py-1.5 rounded-full bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-bold border border-slate-900/10 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
+    className="hidden sm:inline-flex relative z-10 items-center justify-center px-4 py-1.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-bold border border-slate-900/10 transition-colors shadow-2xs cursor-pointer whitespace-nowrap"
   >
                         Request Demo
                     </Link><a
     href="/app#login"
-    className="relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
+    className="relative z-10 px-3 sm:px-4 py-1.5 rounded-full border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap"
   >
                         Login
                     </a><button
@@ -173,7 +173,7 @@ const Navbar = () => {
     onMouseLeave={handleMouseLeave}
   /></div>}</div>{
     /* Mobile Drawer Navigation */
-  }<AnimatePresence>{isMobileMenuOpen && <motion.div
+  }<AnimatePresence>{isMobileMenuOpen && <><div className="lg:hidden fixed inset-0 top-16 bg-slate-950/40 backdrop-blur-sm z-40" onClick={() => setIsMobileMenuOpen(false)} /><motion.div
     initial={{ opacity: 0, height: 0 }}
     animate={{ opacity: 1, height: "auto" }}
     exit={{ opacity: 0, height: 0 }}
@@ -184,7 +184,7 @@ const Navbar = () => {
   }<div className="flex flex-col border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50"><button
     onClick={() => setMobileExpandedSection(mobileExpandedSection === "platform" ? null : "platform")}
     className="flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-900 cursor-pointer"
-  ><div className="flex items-center gap-2.5"><Icon icon="solar:database-bold-duotone" className="text-lg text-slate-700" /><span>Features</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "platform" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "platform" && <motion.div
+  ><div className="flex items-center gap-3"><Icon icon="solar:database-bold-duotone" className="text-lg text-slate-700" /><span>Features</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "platform" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "platform" && <motion.div
     initial={{ height: 0, opacity: 0 }}
     animate={{ height: "auto", opacity: 1 }}
     exit={{ height: 0, opacity: 0 }}
@@ -193,13 +193,13 @@ const Navbar = () => {
     key={item.slug}
     to={`/features/${item.slug}`}
     onClick={() => setIsMobileMenuOpen(false)}
-    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white text-xs font-medium text-slate-700 transition-colors"
+    className="flex items-center justify-between p-3 rounded-xl hover:bg-white text-xs font-medium text-slate-700 transition-colors"
   ><span className="truncate">{item.title}</span><Icon icon="solar:arrow-right-linear" className="text-slate-400 text-xs" /></Link>)}</motion.div>}</AnimatePresence></div>{
     /* Solutions Accordion */
   }<div className="flex flex-col border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50"><button
     onClick={() => setMobileExpandedSection(mobileExpandedSection === "solutions" ? null : "solutions")}
     className="flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-900"
-  ><div className="flex items-center gap-2.5"><Icon icon="solar:buildings-3-bold-duotone" className="text-lg text-slate-700" /><span>Solutions by Role</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "solutions" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "solutions" && <motion.div
+  ><div className="flex items-center gap-3"><Icon icon="solar:buildings-3-bold-duotone" className="text-lg text-slate-700" /><span>Solutions by Role</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "solutions" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "solutions" && <motion.div
     initial={{ height: 0, opacity: 0 }}
     animate={{ height: "auto", opacity: 1 }}
     exit={{ height: 0, opacity: 0 }}
@@ -208,22 +208,22 @@ const Navbar = () => {
     key={item.slug}
     to={`/solutions/${item.slug}`}
     onClick={() => setIsMobileMenuOpen(false)}
-    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white text-xs font-medium text-slate-700 transition-colors"
-  ><span>{item.title}</span>{item.badge && <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">{item.badge}</span>}</Link>)}</motion.div>}</AnimatePresence></div>{
+    className="flex items-center justify-between p-3 rounded-xl hover:bg-white text-xs font-medium text-slate-700 transition-colors"
+  ><span>{item.title}</span>{item.badge && <span className="text-xs px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold">{item.badge}</span>}</Link>)}</motion.div>}</AnimatePresence></div>{
     /* Resources Accordion */
   }<div className="flex flex-col border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/50"><button
     onClick={() => setMobileExpandedSection(mobileExpandedSection === "resources" ? null : "resources")}
     className="flex items-center justify-between p-3.5 text-left font-semibold text-sm text-slate-900"
-  ><div className="flex items-center gap-2.5"><Icon icon="solar:notes-bold-duotone" className="text-lg text-slate-700" /><span>Resources</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "resources" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "resources" && <motion.div
+  ><div className="flex items-center gap-3"><Icon icon="solar:notes-bold-duotone" className="text-lg text-slate-700" /><span>Resources</span></div><Icon icon="solar:alt-arrow-down-linear" className={`transition-transform duration-200 text-xs ${mobileExpandedSection === "resources" ? "rotate-180" : ""}`} /></button><AnimatePresence>{mobileExpandedSection === "resources" && <motion.div
     initial={{ height: 0, opacity: 0 }}
     animate={{ height: "auto", opacity: 1 }}
     exit={{ height: 0, opacity: 0 }}
     className="px-3 pb-3 flex flex-col gap-1 border-t border-slate-200/60 pt-2"
-  ><Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
+  ><Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="p-3 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
                                                 Recruitment Blog
-                                            </Link><Link to="/faqs" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
+                                            </Link><Link to="/faqs" onClick={() => setIsMobileMenuOpen(false)} className="p-3 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
                                                 Frequently Asked Questions
-                                            </Link><Link to="/integrations" onClick={() => setIsMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
+                                            </Link><Link to="/integrations" onClick={() => setIsMobileMenuOpen(false)} className="p-3 rounded-xl hover:bg-white text-xs font-medium text-slate-700">
                                                 Integrations Directory
                                             </Link></motion.div>}</AnimatePresence></div>{
     /* Direct Mobile Links */
@@ -231,30 +231,30 @@ const Navbar = () => {
     to="/careers"
     onClick={() => setIsMobileMenuOpen(false)}
     className="flex items-center justify-center gap-1.5 p-3 rounded-xl border border-blue-200 bg-blue-50/50 text-xs font-semibold text-blue-900 hover:bg-blue-50"
-  ><Icon icon="solar:case-round-linear" className="text-base text-blue-600" /><span>Careers</span></Link><Link
+  ><Icon icon="solar:case-round-linear" className="text-base text-accent-10" /><span>Jobs Hub</span></Link><Link
     to="/pricing"
     onClick={() => setIsMobileMenuOpen(false)}
     className="flex items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50"
   ><Icon icon="solar:bill-list-linear" className="text-base" /><span>Pricing</span></Link></div>{
     /* Mobile CTA Footer */
-  }<div className="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2.5"><Link
+  }<div className="pt-4 mt-auto border-t border-slate-100 flex flex-col gap-3"><Link
     to="/contact-us"
     onClick={() => setIsMobileMenuOpen(false)}
-    className="w-full bg-accent-10 hover:bg-accent-hover-10 text-white font-bold px-5 py-3 rounded-full text-center text-xs shadow-2xs"
+    className="w-full bg-accent-10 hover:bg-accent-hover-10 text-white font-medium px-5 py-3 rounded-lg text-center text-sm shadow-sm transition-colors"
   >
-                                    Request Technical Demo
+                                    Request Demo
                                 </Link><div className="grid grid-cols-2 gap-2"><a
     href="/app#signup"
     onClick={() => setIsMobileMenuOpen(false)}
-    className="w-full text-center py-2.5 text-xs font-semibold text-slate-700 border border-slate-200 rounded-full"
+    className="w-full text-center py-2.5 text-xs font-medium text-slate-700 border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors"
   >
                                         Sign up
                                     </a><a
     href="/app#login"
     onClick={() => setIsMobileMenuOpen(false)}
-    className="w-full text-center py-2.5 text-xs font-semibold text-slate-900 bg-slate-100 rounded-full"
+    className="w-full text-center py-2.5 text-xs font-medium text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
   >
-                                        Login
-                                    </a></div></div></div></motion.div>}</AnimatePresence></motion.nav>;
+                                        Log in
+                                    </a></div></div></div></motion.div></>}</AnimatePresence></motion.nav>;
 };
 export default React.memo(Navbar);

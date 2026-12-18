@@ -409,7 +409,7 @@ export const menuData = {
         slug: "recruitment-vendors",
         title: "For Recruitment Vendors",
         badge: "Agency & Headhunters",
-        headline: "Run your agency pipeline from client terms to placement in one workspace",
+        headline: "Run your agency pipeline in one workspace",
         subheadline: "Connect with enterprise clients via partner invites, lock digital T&C with Yuktha, allocate jobs with Yogya, and track candidates from sourcing to post-hire replacement.",
         description: "Monetize talent pools, accelerate candidate submissions, and automate placement milestone collections.",
         icon: "solar:buildings-3-bold-duotone",
@@ -490,7 +490,7 @@ export const menuData = {
         slug: "enterprises",
         title: "For Enterprise Talent Teams",
         badge: "In-House TA & HR Leaders",
-        headline: "Orchestrate every external vendor in one intelligent hiring workspace",
+        headline: "Orchestrate every vendor in one workspace",
         subheadline: "Eliminate fragmented email submissions, subjective recruiter bias, and delayed interviews. Benchmark multiple agencies side-by-side with calibrated criteria and explainable candidate match scores.",
         description: "Calibrate job requirements, benchmark multiple vendors, and shortlist top talent in record time.",
         icon: "solar:city-bold-duotone",
@@ -571,7 +571,7 @@ export const menuData = {
         slug: "interviewers",
         title: "For Interviewers & Hiring Panels",
         badge: "Technical & Functional Panels",
-        headline: "Run focused, structured interviews with zero resume-hunting",
+        headline: "Run structured interviews with zero friction",
         subheadline: "Give panelists a distraction-free workspace with assigned interviews, Gatherly live conduct with transcriptions and AI summaries, and 1–10 competency scoring.",
         description: "Distraction-free interview portal with Gatherly live conduct, AI summaries, and structured 1–10 skill scoring.",
         icon: "solar:users-group-rounded-bold-duotone",
@@ -692,4 +692,177 @@ export const menuData = {
       }
     ]
   }
+};
+
+import aiAgentsHeroImg from "../assets/hero/ai-agents-hero.webp";
+export const aiAgentsPageData = {
+  slug: "ai-agents",
+  title: "Specialized AI Agents",
+  heroImage: aiAgentsHeroImg,
+  description:
+    "Every workflow in G A Hiresync is powered by a dedicated agent—from drafting JDs and sourcing passive talent to scoring interviews and negotiating terms.",
+  icon: "solar:cpu-bolt-bold-duotone",
+  capabilities: [
+    {
+      title: "Generative JD (Sarathi)",
+      description: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, with built-in JD parsing to extract details from your JD document.",
+      widgetType: "sarathi-jd",
+      badge: "Sarathi Copilot",
+      highlight: "3–5 Min JD"
+    },
+    {
+      title: "Recruiter Allocation (Yogya)",
+      description: "Matches open requisitions to the best-fit recruiter based on domain track record, active workload, and historical conversion speed.",
+      widgetType: "yogya-allocation",
+      badge: "Yogya Agent",
+      highlight: "Smart Routing"
+    },
+    {
+      title: "Market Analysis (Nipuna)",
+      description: "Benchmarks role compensation bands, regional talent availability, and requisition health before you launch sourcing.",
+      widgetType: "nipuna-market",
+      badge: "Nipuna Agent",
+      highlight: "Live Benchmarks"
+    },
+    {
+      title: "Job Summary AI (Vivarna)",
+      description: "Gives hiring leads a concise brief of applicant quality, pipeline velocity, and shortlist readiness.",
+      widgetType: "vivarna-summary",
+      badge: "Vivarna AI",
+      highlight: "Instant Brief"
+    },
+    {
+      title: "LinkedIn X-Ray Sourcing (Anvesha)",
+      description: "Constructs precision Boolean and X-Ray search strings to surface passive LinkedIn candidates automatically.",
+      widgetType: "anvesha-sourcing",
+      badge: "Anvesha Agent",
+      highlight: "X-Ray Search"
+    },
+    {
+      title: "Smart Search (Drishti)",
+      description: "Searches your private deduplicated Resume Bank in plain English with adjustable skill match thresholds.",
+      widgetType: "drishti-search",
+      badge: "Drishti Search",
+      highlight: "Plain English"
+    },
+    {
+      title: "AI Fitment & Joining (Pratibha)",
+      description: "Evaluates candidate-to-JD alignment and predicts notice-period joining probability before panel interviews.",
+      widgetType: "pratibha-screening",
+      badge: "Pratibha Agent",
+      highlight: "Fitment & Risk"
+    },
+    {
+      title: "3-Candidate Compare (Samiksha)",
+      description: "Compares up to 3 shortlisted finalists side-by-side across skills, compensation, notice period, and fitment.",
+      widgetType: "samiksha-comparison",
+      badge: "Samiksha",
+      highlight: "3-Way Matrix"
+    },
+    {
+      title: "Live Interview Scoring (Prashna)",
+      description: "Works inside built-in Gatherly video interviews to generate transcripts, AI summaries, and 1–10 competency scores.",
+      widgetType: "prashna-scoring",
+      badge: "Prashna + Gatherly",
+      highlight: "1–10 Scoring"
+    },
+    {
+      title: "Digital T&C Negotiation (Yuktha)",
+      description: "Standardizes service fees, payment milestones, and replacement clauses between enterprises and agencies.",
+      widgetType: "yuktha-tc",
+      badge: "Yuktha AI",
+      highlight: "T&C Governance"
+    },
+    {
+      title: "Global AI Assistant (Mithwa AI)",
+      description: "Your always-available copilot across every portal to query candidates, requisitions, and pipeline status.",
+      widgetType: "mithwa-assistant",
+      badge: "Mithwa AI",
+      highlight: "Global Copilot"
+    }
+  ]
+};
+
+export const integrationsPageData = {
+  slug: "integrations",
+  title: "Connected Ecosystem",
+  description:
+    "Zero disruption or rip-and-replace. G A Hiresync hooks directly into Gatherly, Mithwa AI, LinkedIn, G A GRID, and Resend.",
+  icon: "solar:plug-circle-bold-duotone",
+  capabilities: [
+    {
+      title: "Gatherly (Live Interviews & Huddles)",
+      description: "Embedded video meeting rooms and Huddle dashboard built directly into G A Hiresync—no external Zoom or Meet links needed.",
+      setupType: "Already Integrated",
+      howItHelps: "Host live candidate interviews and team huddles inside your workspace with automatic transcriptions, AI summaries, and 1–10 Prashna scoring.",
+      badge: "Already Integrated",
+      highlight: "Built-In Video"
+    },
+    {
+      title: "Mithwa AI (Global Copilot Widget)",
+      description: "Built-in floating AI copilot assistant available across all workspace portals.",
+      setupType: "Already Integrated",
+      howItHelps: "Query candidates, requisitions, interview notes, and pipeline status from anywhere in G A Hiresync without switching tabs.",
+      badge: "Already Integrated",
+      highlight: "Global Copilot"
+    },
+    {
+      title: "LinkedIn (OAuth2 & Direct Posting)",
+      description: "Connect your agency or company LinkedIn account via OAuth2 from Manager Profile → LinkedIn Sync.",
+      setupType: "One-Click OAuth Connect",
+      howItHelps: "Preview formatted job posts with hashtags and publish approved requisitions directly to your LinkedIn organization or personal feed.",
+      badge: "OAuth Connect",
+      highlight: "Direct Job Post"
+    },
+    {
+      title: "G A GRID (Support Ticketing)",
+      description: "Native external support ticketing integration with GA Grid across Agency, Client, Recruiter, and Admin portals.",
+      setupType: "Already Integrated",
+      howItHelps: "Raise, track, and resolve operational or billing tickets in a split-pane helpdesk UI with real-time in-app notifications.",
+      badge: "Already Integrated",
+      highlight: "Helpdesk Sync"
+    },
+    {
+      title: "Email (Resend)",
+      description: "Primary transactional and scheduled email delivery engine powering all platform notifications.",
+      setupType: "Already Integrated",
+      howItHelps: "Delivers auth alerts, interview schedules, invoices, performance reports, and past-applicant job reopen reminders reliably.",
+      badge: "Already Integrated",
+      highlight: "Auto-Delivery"
+    },
+    {
+      title: "WhatsApp Business (Coming Soon)",
+      description: "Direct candidate outreach, interview confirmations, and document collection reminders via WhatsApp.",
+      setupType: "Coming Soon",
+      howItHelps: "Reach candidates where they respond fastest with automated interview slot confirmations and pre-joining checkpoints.",
+      badge: "Coming Soon",
+      highlight: "Coming Soon"
+    },
+    {
+      title: "SMS & Tel (Coming Soon)",
+      description: "Automated candidate reminders, schedule alerts, and voice follow-ups.",
+      setupType: "Coming Soon",
+      howItHelps: "Reduce interview no-shows with automated SMS reminders and instant schedule updates.",
+      badge: "Coming Soon",
+      highlight: "Coming Soon"
+    }
+  ],
+  faqs: [
+    {
+      question: "Which integrations are already built in vs. manual setup?",
+      answer: "Gatherly (video interviews & huddles), Mithwa AI (copilot), G A GRID (support ticketing), and Resend (email delivery) are already integrated out of the box. LinkedIn requires a one-click OAuth2 sign-in from your Manager Profile."
+    },
+    {
+      question: "Do interviewers or candidates need to install Gatherly?",
+      answer: "No. Gatherly runs directly inside the G A Hiresync browser workspace using embedded meeting rooms—no downloads or external accounts required."
+    },
+    {
+      question: "How does LinkedIn job posting work?",
+      answer: "Once you connect your LinkedIn account via OAuth2 in Manager Profile → LinkedIn Sync, you can preview and publish approved job posts directly to your LinkedIn company page or personal profile."
+    },
+    {
+      question: "When will WhatsApp Business and SMS & Tel be available?",
+      answer: "Both WhatsApp Business and SMS & Tel are currently marked Coming Soon and will roll out as native outreach channels."
+    }
+  ]
 };

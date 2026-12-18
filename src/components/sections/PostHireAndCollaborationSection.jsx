@@ -44,7 +44,7 @@ export const PostHireAndCollaborationSection = () => {
     /* Subtle top ambient wash */
   }<div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[360px] bg-gradient-to-b from-slate-50 to-transparent rounded-full blur-3xl pointer-events-none" /><div className="max-w-[1240px] mx-auto px-6 lg:px-8 relative z-10">{
     /* Section Header */
-  }<div className="max-w-3xl mx-auto text-center mb-14 lg:mb-16"><div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs font-semibold uppercase tracking-widest mb-4"><Icon icon="solar:shield-check-bold" className="text-sm" /><span>Beyond Offer Acceptance</span></div><h2 className="text-[36px] sm:text-[36px] font-extrabold tracking-tight text-slate-900 mb-5 leading-[1.15]">
+  }<div className="max-w-3xl mx-auto text-center mb-14 lg:mb-16"><div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-xs font-semibold uppercase tracking-widest mb-4"><Icon icon="solar:shield-check-bold" className="text-sm" /><span>Beyond Offer Acceptance</span></div><h2 className="text-[36px] sm:text-[36px] font-semibold tracking-tight text-slate-900 mb-5 leading-[1.15]">
                         Post-Offer &amp; Post-Hire Protection
                     </h2><p className="text-slate-600 text-base sm:text-lg leading-relaxed">
                         Most recruitment platforms stop at “Offer Accepted.” G A Hiresync protects the entire stretch from offer sign-off through joining day and the post-hire replacement window.
@@ -57,17 +57,17 @@ export const PostHireAndCollaborationSection = () => {
     viewport={{ once: true }}
     transition={{ duration: 0.45, delay: idx * 0.08 }}
     className="bg-slate-50/70 hover:bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 hover:border-slate-300 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
-  ><div><div className="flex items-center justify-between mb-6"><span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${item.tagStyle}`}>{item.tag}</span><div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl ${item.iconBg}`}><Icon icon={item.icon} /></div></div><div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                                    Stage {item.step}</div><h3 className="text-xl font-extrabold text-slate-900 tracking-tight mb-1.5">{item.title}</h3><p className="text-xs font-semibold text-slate-700 mb-3">{item.subtitle}</p><p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">{item.explanation}</p></div><Link
+  ><div><div className="flex items-center justify-between mb-6"><span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${item.tagStyle}`}>{item.tag}</span><div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl ${item.iconBg}`}><Icon icon={item.icon} /></div></div><div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
+                                    Stage {item.step}</div><h3 className="text-xl font-semibold text-slate-900 tracking-tight mb-1.5">{item.title}</h3><p className="text-xs font-semibold text-slate-700 mb-3">{item.subtitle}</p><p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">{item.explanation}</p></div><Link
     to={item.link}
     className="pt-4 border-t border-slate-200/70 text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors flex items-center justify-between"
   ><span>{item.linkLabel}</span><Icon icon="solar:arrow-right-linear" className="text-sm" /></Link></motion.div>)}</div>{
     /* 2 Companion Collaboration & Public Access Cards */
   }<div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">{
     /* Card A: Real-Time In-App Chat & Integrated Ticketing */
-  }<div className="rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between"><div><div className="flex items-center gap-3 mb-4"><div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl"><Icon icon="solar:chat-round-dots-bold-duotone" /></div><div><span className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+  }<div className="rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between"><div><div className="flex items-center gap-3 mb-4"><div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl"><Icon icon="solar:chat-round-dots-bold-duotone" /></div><div><span className="text-xs font-bold uppercase tracking-wider text-blue-700">
                                         Contextual Communication
-                                    </span><h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
+                                    </span><h3 className="text-lg font-semibold text-slate-900 tracking-tight">
                                         Real-Time In-App Chat &amp; Support Ticketing
                                     </h3></div></div><p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                                 Keep candidate clarifications, notice-period discussions, and billing questions linked inside HireSync instead of scattered across WhatsApp or email threads. Built-in internal and external Support Ticketing routes operational issues cleanly with full resolution history.
@@ -76,9 +76,9 @@ export const PostHireAndCollaborationSection = () => {
     className="text-xs font-bold text-slate-900 hover:text-blue-600 transition-colors inline-flex items-center gap-1.5"
   ><span>Explore Collaboration Tools</span><Icon icon="solar:arrow-right-linear" /></Link></div>{
     /* Card B: Public Job Board & Zero-Login Shared Views */
-  }<div className="rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between"><div><div className="flex items-center gap-3 mb-4"><div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl"><Icon icon="solar:share-circle-bold-duotone" /></div><div><span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+  }<div className="rounded-3xl p-7 sm:p-8 bg-white border border-slate-200/90 shadow-2xs flex flex-col justify-between"><div><div className="flex items-center gap-3 mb-4"><div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl"><Icon icon="solar:share-circle-bold-duotone" /></div><div><span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
                                         Inbound &amp; Executive Sharing
-                                    </span><h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
+                                    </span><h3 className="text-lg font-semibold text-slate-900 tracking-tight">
                                         Public Job Board &amp; Zero-Login Shared Views
                                     </h3></div></div><p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                                 Publish open roles directly to the Public Job Board for frictionless inbound applications, and generate secure, zero-login Shared Views so busy executives can review curated candidate shortlists without logging into a full dashboard.

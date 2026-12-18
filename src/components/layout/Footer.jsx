@@ -95,13 +95,18 @@ const Footer = () => {
                         </h3><ul className="flex flex-col gap-3 text-[13.5px] font-normal"><li><Link
     to="/careers"
     className="text-[#8997ac] hover:text-white transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
-  ><span>Jobs Hub</span><span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-400/30">
+  ><span>Jobs Hub</span><span className="text-xs px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-400/30">
                                         Hiring
                                     </span></Link></li><li><Link
     to="/about"
     className="text-[#8997ac] hover:text-white transition-colors"
   >
                                     About Us
+                                </Link></li><li><Link
+    to="/ai-agents"
+    className="text-[#8997ac] hover:text-white transition-colors"
+  >
+                                    AI Agents
                                 </Link></li><li><Link
     to="/contact-us"
     className="text-[#8997ac] hover:text-white transition-colors"
@@ -125,11 +130,11 @@ const Footer = () => {
     className="h-11 sm:h-14 md:h-16 w-auto max-w-full object-contain transition-transform group-hover:scale-105"
   /></Link></div>{
     /* Product Attribution: • */
-  }<div className="flex flex-wrap items-center gap-1.5 text-xs text-[#94a3b8] mb-5"><span className="text-[#22d3ee] font-bold text-sm leading-none">•</span><span>A product by</span><strong className="text-[#e2e8f0] font-semibold">G A Consulting Services</strong></div>{
-    /* Follow & Connect Social Links */
-  }<div><div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#94a3b8] mb-3">
-                                FOLLOW & CONNECT
-                            </div><div className="flex flex-wrap items-center gap-2.5"><a
+  }<div className="flex flex-wrap items-center gap-1.5 text-xs text-[#94a3b8] mb-5"><span className="text-[#22d3ee] font-bold text-sm leading-none">•</span><span>A product by</span><strong className="text-[#e2e8f0] font-semibold">G . A . Consulting Services</strong></div>{
+    /* Connect with us on Social Links */
+  }<div><div className="text-xs font-bold uppercase tracking-[0.08em] text-[#94a3b8] mb-3">
+                                Connect with us on
+                            </div><div className="flex flex-wrap items-center gap-3"><a
     href="https://x.com/hiresyncga"
     target="_blank"
     rel="noreferrer"
@@ -181,7 +186,7 @@ const Footer = () => {
     target="_blank"
     rel="noopener noreferrer"
     className="hover:text-[#cbd5e1] transition-colors inline-flex items-center gap-1"
-  ><span>Sitemap</span><span className="text-[10px]">↗</span></a></div>{
+  ><span>Sitemap</span><span className="text-xs">↗</span></a></div>{
     /* Copyright Row (Figma node 4129:45178) */
   }<div className="text-xs text-[#718096] text-left lg:text-center">
                             <p className="text-xs text-[#94a3b8] mb-2">No credit card required, encrypted data vaults, 24/7 support.</p>© {(/* @__PURE__ */ new Date()).getFullYear()} G A Hiresync. All rights reserved.

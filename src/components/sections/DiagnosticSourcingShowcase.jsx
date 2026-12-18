@@ -16,9 +16,9 @@ export const DiagnosticSourcingShowcase = () => {
   };
   return <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden text-slate-900">{
     /* Header with High-Contrast Human Typography */
-  }<div className="text-center max-w-3xl mx-auto mb-14"><div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-5"><span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+  }<div className="text-center max-w-3xl mx-auto mb-14"><div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-5"><span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
                     sourcing & diagnostic screening
-                </div><h2 className="text-[36px] sm:text-[36px] font-extrabold tracking-tight text-slate-900 mb-4">
+                </div><h2 className="text-[36px] sm:text-[36px] font-semibold tracking-tight text-slate-900 mb-4">
                     Dual-Channel Sourcing & <span className="text-blue-600">Autonomous Screening</span></h2><p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto font-normal leading-relaxed">
                     Adapted directly from the G A Hiresync platform: discover candidates via LinkedIn X-Ray, tune suitability cutoffs, and audit match calibration on live scorecards.
                 </p>{
@@ -30,7 +30,7 @@ export const DiagnosticSourcingShowcase = () => {
   ].map((tab) => <button
     key={tab.id}
     onClick={() => setActiveTab(tab.id)}
-    className={`px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all relative cursor-pointer ${activeTab === tab.id ? "bg-white text-slate-900 shadow-xs border border-slate-200/80" : "text-slate-600 hover:text-slate-900"}`}
+    className={`px-4 sm:px-6 py-2 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all relative cursor-pointer ${activeTab === tab.id ? "bg-white text-slate-900 shadow-xs border border-slate-200/80" : "text-slate-600 hover:text-slate-900"}`}
   ><span className="relative z-10">{tab.label}</span></button>)}</div></div></div>{
     /* Interactive Showcase Canvas (Clean White Elevation) */
   }<div className="relative max-w-5xl mx-auto rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-[0_10px_30px_rgba(15,23,42,0.06)] min-h-[460px] flex items-center justify-center"><AnimatePresence mode="wait">{
@@ -65,7 +65,7 @@ export const DiagnosticSourcingShowcase = () => {
     exit={{ opacity: 0, y: -14 }}
     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-  ><div className="lg:col-span-6 flex flex-col"><div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-3 w-max"><Icon icon="solar:bolt-bold" />
+  ><div className="lg:col-span-6 flex flex-col"><div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-3 w-max"><Icon icon="solar:bolt-bold" />
                                     Suitability Engine
                                 </div><h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3 tracking-tight">
                                     Tune Candidate Match Threshold
@@ -127,7 +127,7 @@ export const DiagnosticSourcingShowcase = () => {
     className="transition-all duration-300"
   /><circle cx="50" cy="45" r="4" fill="#0F172A" /><g transform={`rotate(${needleRotation} 50 45)`} className="transition-transform duration-300"><line x1="50" y1="45" x2="50" y2="12" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" /></g></svg></div><div className="flex gap-6 text-xs text-slate-600"><span>50% Minimum</span><span className="font-bold text-blue-600">{fitmentScore}% Current</span><span>100% Ideal</span></div></div>{
     /* Human Scorecard Breakdown */
-  }<div className="space-y-3.5"><h4 className="text-lg font-bold text-slate-900 mb-2">Automated Calibration Breakdown</h4>{[
+  }<div className="space-y-4"><h4 className="text-lg font-bold text-slate-900 mb-2">Automated Calibration Breakdown</h4>{[
     { label: "Technical Architecture & Stack", score: "94%", note: "Matched React, TypeScript, GraphQL" },
     { label: "Relevant Domain Experience", score: "89%", note: "4+ yrs in B2B SaaS organizations" },
     { label: "Compensation & Notice Calibration", score: "96%", note: "15-Day notice period within budget" }

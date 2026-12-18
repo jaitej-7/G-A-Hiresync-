@@ -43,9 +43,9 @@ const ContactUsPage = () => {
     jsonLd={contactSchema}
   /><div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">{
     /* Minimal Header (Left-aligned on mobile, centered on sm+) */
-  }<div className="max-w-2xl sm:mx-auto text-left sm:text-center mb-10 sm:mb-12"><span className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-3 inline-block">
+  }<div className="max-w-2xl sm:mx-auto text-left sm:text-center mb-10 sm:mb-12"><span className="text-xs font-bold uppercase tracking-widest text-accent-10 mb-3 inline-block">
                         Contact Us
-                    </span><h1 className="text-[36px] sm:text-[36px] font-extrabold text-[#0B1120] tracking-tight leading-[1.1] mb-3.5">
+                    </span><h1 className="text-[36px] sm:text-[36px] font-semibold text-[#0B1120] tracking-tight leading-[1.1] mb-4">
                         Let’s talk about your hiring workflow.
                     </h1><p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                         Send us a quick note below, raise a callback request, or reach out directly by phone or email.
@@ -82,7 +82,7 @@ const ContactUsPage = () => {
         message: ""
       });
     }}
-    className="px-5 py-2.5 rounded-full border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+    className="px-5 py-3 rounded-full border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
   >
                                     Send another request
                                 </button></div> : <form className="flex flex-col gap-4" onSubmit={handleSubmit}><div className="grid grid-cols-1 sm:grid-cols-2 gap-4"><div className="flex flex-col gap-1.5"><label htmlFor="name" className="text-xs font-bold text-slate-700">
@@ -135,31 +135,31 @@ const ContactUsPage = () => {
     size="lg"
     icon={mode === "call" ? "solar:phone-calling-bold" : "solar:arrow-right-linear"}
     className="mt-2"
-  >{isSubmitting ? "Submitting..." : mode === "call" ? "Request Callback" : "Send Message"}</InteractiveCtaButton><p className="text-[11px] text-slate-500 text-left sm:text-center mt-1">
+  >{isSubmitting ? "Submitting..." : mode === "call" ? "Request Callback" : "Send Message"}</InteractiveCtaButton><p className="text-xs text-slate-500 text-left sm:text-center mt-1">
                                     By submitting, you agree to our{" "}<Link to="/privacy-policy" className="underline hover:text-slate-900 font-medium">Privacy Policy</Link>{" "}and{" "}<Link to="/terms-and-conditions" className="underline hover:text-slate-900 font-medium">Terms</Link>.
                                 </p></form>}</div>{
     /* Right: Direct Call & Direct Email Quick Cards */
   }<div className="lg:col-span-5 flex flex-col gap-4">{
     /* Raise a Call */
-  }<div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs"><div className="flex items-start gap-4"><div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0"><Icon icon="solar:phone-calling-bold-duotone" className="text-xl" /></div><div className="flex-1 min-w-0"><h2 className="text-base font-bold text-[#0B1120] mb-1">Raise a Call</h2><p className="text-xs text-slate-600 leading-relaxed mb-3.5">
+  }<div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs"><div className="flex items-start gap-4"><div className="w-10 h-10 rounded-xl bg-blue-50 text-accent-10 border border-blue-100 flex items-center justify-center shrink-0"><Icon icon="solar:phone-calling-bold-duotone" className="text-xl" /></div><div className="flex-1 min-w-0"><h2 className="text-base font-bold text-[#0B1120] mb-1">Raise a Call</h2><p className="text-xs text-slate-600 leading-relaxed mb-4">
                                         Prefer talking directly? Call our team or request a callback at your convenience.
-                                    </p><div className="flex flex-wrap items-center gap-2.5"><a
+                                    </p><div className="flex flex-wrap items-center gap-3"><a
     href="tel:+18005550199"
-    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
   ><Icon icon="solar:phone-bold" className="text-sm" /><span>Call Now</span></a><button
     type="button"
     onClick={switchToCallback}
-    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-400 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-slate-200 hover:border-slate-400 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
   ><span>Schedule Callback</span></button></div></div></div></div>{
     /* Make an Email */
-  }<div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs"><div className="flex items-start gap-4"><div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0"><Icon icon="solar:letter-bold-duotone" className="text-xl" /></div><div className="flex-1 min-w-0"><h2 className="text-base font-bold text-[#0B1120] mb-1">Send an Email</h2><p className="text-xs text-slate-600 leading-relaxed mb-3.5">
+  }<div className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-2xs"><div className="flex items-start gap-4"><div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0"><Icon icon="solar:letter-bold-duotone" className="text-xl" /></div><div className="flex-1 min-w-0"><h2 className="text-base font-bold text-[#0B1120] mb-1">Send an Email</h2><p className="text-xs text-slate-600 leading-relaxed mb-4">
                                         Write directly to sales or support — we respond within 1 business day.
                                     </p><div className="flex flex-col gap-2"><a
     href="mailto:sales@gahiresync.com"
-    className="inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAFAF9] hover:bg-slate-100 border border-slate-200/70 text-xs font-semibold text-slate-800 transition-colors"
+    className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#FAFAF9] hover:bg-slate-100 border border-slate-200/70 text-xs font-semibold text-slate-800 transition-colors"
   ><span>sales@gahiresync.com</span><Icon icon="solar:arrow-right-up-linear" className="text-slate-400 text-sm" /></a><a
     href="mailto:support@gahiresync.com"
-    className="inline-flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FAFAF9] hover:bg-slate-100 border border-slate-200/70 text-xs font-semibold text-slate-800 transition-colors"
+    className="inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#FAFAF9] hover:bg-slate-100 border border-slate-200/70 text-xs font-semibold text-slate-800 transition-colors"
   ><span>support@gahiresync.com</span><Icon icon="solar:arrow-right-up-linear" className="text-slate-400 text-sm" /></a></div></div></div></div></div></div></div></div>;
 };
 export default ContactUsPage;

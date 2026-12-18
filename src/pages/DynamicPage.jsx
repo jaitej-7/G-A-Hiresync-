@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { useParams, Navigate, useLocation } from "react-router-dom";
 import { SEOHead } from "../components/common/SEOHead";
 import { PageCTA } from "../components/common/PageCTA";
-import { menuData } from "../data/menuData";
+import { menuData, aiAgentsPageData, integrationsPageData } from "../data/menuData";
 import { DynamicHero } from "../components/dynamic/DynamicHero";
 import { CapabilitiesSidebar } from "../components/dynamic/CapabilitiesSidebar";
 import { DynamicFaqSection } from "../components/dynamic/DynamicFaqSection";
@@ -39,8 +39,9 @@ const LEGACY_SLUG_MAP = {
   "recruitment-insights": "pipeline",
   "vendor-finance-compliance": "billing"
 };
-const DynamicPage = ({ type }) => {
-  const { slug } = useParams();
+const DynamicPage = ({ type, forcedSlug }) => {
+  const { slug: paramSlug } = useParams();
+  const slug = forcedSlug || paramSlug;
   const location = useLocation();
   useEffect(() => {
     if (!location.hash) return;
@@ -55,7 +56,7 @@ const DynamicPage = ({ type }) => {
   const isLegacySlug = Boolean(slug && LEGACY_SLUG_MAP[slug]);
   const safeType = type || "platform";
   const sectionData = menuData[safeType] || menuData.platform;
-  let pageData = sectionData.items.find((item) => item.slug === slug);
+  let pageData = slug === "ai-agents" ? aiAgentsPageData : slug === "integrations" ? integrationsPageData : sectionData.items.find((item) => item.slug === slug);
   if (!pageData) {
     let found;
     for (const key in menuData) {
@@ -134,14 +135,27 @@ const DynamicPage = ({ type }) => {
       id={`feature-${idx}`}
       ref={(el) => sectionRefs.current[idx] = el}
       data-index={idx}
-      className="flex flex-col lg:min-h-screen border-b border-slate-200"
+      className={`flex flex-col ${slug === "integrations" ? "" : "lg:min-h-screen"} border-b border-slate-200`}
     >{
       /* Top Text Area */
-    }<div className="bg-white px-5 sm:px-8 lg:px-20 py-12 sm:py-16 lg:py-20 flex flex-col justify-center border-b border-slate-100"><h2 className="text-[36px] md:text-[36px] lg:text-[42px] font-bold text-slate-900 mb-4 leading-[1.18] tracking-tight">{cap.title}</h2><p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">{cap.description}</p></div>{
+    }<div className="bg-white px-5 sm:px-8 lg:px-20 py-12 sm:py-16 flex flex-col justify-center border-b border-slate-100"><h2 className="text-[32px] font-semibold text-slate-900 mb-4 leading-[1.2] tracking-tight">{cap.title}</h2><p className="text-base text-slate-600 font-normal leading-relaxed max-w-3xl">{cap.description}</p>{slug === "integrations" && (
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
+        <div className="bg-[#FAFAF9] border border-slate-200/80 rounded-xl p-4">
+          <span className="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Integration Status</span>
+          <span className={`inline-block text-xs font-medium px-2.5 py-1 rounded-md ${cap.setupType === "Coming Soon" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
+            {cap.setupType || "Already Integrated"}
+          </span>
+        </div>
+        <div className="bg-[#FAFAF9] border border-slate-200/80 rounded-xl p-4">
+          <span className="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">How It Helps</span>
+          <p className="text-xs text-slate-700 leading-relaxed">{cap.howItHelps}</p>
+        </div>
+      </div>
+    )}</div>{
       /* Bottom Widget Stage */
-    }<div
+    }{slug !== "integrations" && <div
       className="flex-1 p-0 bg-white flex items-stretch justify-center relative overflow-hidden"
-    ><div className="w-full h-full flex justify-center items-stretch"><DynamicWidgetRouter feature={feature} cap={cap} /></div></div></div>;
+    ><div className="w-full h-full flex justify-center items-stretch"><DynamicWidgetRouter feature={feature} cap={cap} /></div></div>}</div>;
   })}</div></div>}{
     /* FAQs Section */
   }<DynamicFaqSection faqs={pageData.faqs} />{

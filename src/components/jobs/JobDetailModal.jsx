@@ -116,16 +116,16 @@ export const JobDetailModal = ({
     aria-labelledby="modal-job-title"
   >{
     /* Header */
-  }<div className="p-5 sm:p-7 border-b border-slate-100 bg-slate-50/70 flex items-start justify-between gap-4"><div className="flex items-start gap-3.5"><div
+  }<div className="p-5 sm:p-7 border-b border-slate-100 bg-slate-50/70 flex items-start justify-between gap-4"><div className="flex items-start gap-4"><div
     className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xs shrink-0 ${job.clientLogoBg || departmentTheme.iconBg}`}
     aria-hidden="true"
-  ><Icon icon={job.clientLogoIcon || departmentTheme.icon} className="text-2xl" /></div><div><div className="flex items-center gap-2 flex-wrap mb-1"><span className="text-xs font-semibold text-slate-800">{job.clientName}</span><span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200/60"><Icon icon="solar:verified-check-bold" className="text-blue-600 text-xs" />
+  ><Icon icon={job.clientLogoIcon || departmentTheme.icon} className="text-2xl" /></div><div><div className="flex items-center gap-2 flex-wrap mb-1"><span className="text-xs font-semibold text-slate-800">{job.clientName}</span><span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200/60"><Icon icon="solar:verified-check-bold" className="text-blue-600 text-xs" />
                       Verified Requisition
-                    </span>{job.urgentBackfill && <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80"><span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                    </span>{job.urgentBackfill && <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80"><span className="w-1.5 h-1.5 rounded-full bg-rose-500 " />
                         Urgent Backfill
                       </span>}</div><h2
     id="modal-job-title"
-    className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"
+    className="text-lg sm:text-xl font-semibold text-slate-900 leading-snug"
   >{job.title}</h2>{
     /* Sourcing Partner & Organization Pill */
   }<div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-600"><span className="font-medium text-slate-500">Hiring Organization:</span><span className="font-semibold text-slate-800">{job.clientName}</span><span className="text-slate-300">•</span><span className="font-medium text-slate-500">Recruitment Partner:</span><span className="font-semibold text-blue-700">{job.partnerAgency || "Apex Talent Partners"}</span></div><div className="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-600"><span className="font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
@@ -164,30 +164,30 @@ export const JobDetailModal = ({
   }<section><h3 className="text-xs font-bold text-slate-900 mb-2">Required Core Competencies</h3><div className="flex flex-wrap gap-2 mb-3">{job.primarySkills.map((skill) => <span
     key={skill}
     className="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/60"
-  >{skill}</span>)}</div>{job.secondarySkills && job.secondarySkills.length > 0 && <><h4 className="text-[11px] font-semibold text-slate-500 mb-1.5">Nice to Have</h4><div className="flex flex-wrap gap-1.5">{job.secondarySkills.map((skill) => <span
+  >{skill}</span>)}</div>{job.secondarySkills && job.secondarySkills.length > 0 && <><h4 className="text-xs font-semibold text-slate-500 mb-1.5">Nice to Have</h4><div className="flex flex-wrap gap-1.5">{job.secondarySkills.map((skill) => <span
     key={skill}
-    className="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200/60"
+    className="px-3 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200/60"
   >{skill}</span>)}</div></>}</section>{
     /* Key Responsibilities */
-  }<section><h3 className="text-xs font-bold text-slate-900 mb-2">Key Responsibilities</h3><ul className="space-y-2">{job.responsibilities.map((resp, idx) => <li key={idx} className="flex items-start gap-2.5 text-slate-600 text-xs sm:text-sm"><Icon
+  }<section><h3 className="text-xs font-bold text-slate-900 mb-2">Key Responsibilities</h3><ul className="space-y-2">{job.responsibilities.map((resp, idx) => <li key={idx} className="flex items-start gap-3 text-slate-600 text-xs sm:text-sm"><Icon
     icon="solar:check-circle-bold-duotone"
     className="text-emerald-600 text-base shrink-0 mt-0.5"
   /><span>{resp}</span></li>)}</ul></section>{
     /* Qualifications */
-  }<section><h3 className="text-xs font-bold text-slate-900 mb-2">Candidate Qualifications</h3><ul className="space-y-2">{job.qualifications.map((qual, idx) => <li key={idx} className="flex items-start gap-2.5 text-slate-600 text-xs sm:text-sm"><Icon
+  }<section><h3 className="text-xs font-bold text-slate-900 mb-2">Candidate Qualifications</h3><ul className="space-y-2">{job.qualifications.map((qual, idx) => <li key={idx} className="flex items-start gap-3 text-slate-600 text-xs sm:text-sm"><Icon
     icon="solar:shield-check-bold-duotone"
     className="text-blue-600 text-base shrink-0 mt-0.5"
   /><span>{qual}</span></li>)}</ul></section>{
     /* Perks */
   }<section className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80"><h3 className="text-xs font-bold text-slate-900 mb-3 flex items-center gap-1.5"><Icon icon="solar:gift-bold-duotone" className="text-amber-500 text-base" />
                       Benefits & Role Perks
-                    </h3><div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">{job.perks.map((perk, idx) => <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700"><Icon icon="solar:star-bold" className="text-amber-500 text-xs shrink-0" /><span>{perk}</span></div>)}</div></section></> : (
+                    </h3><div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{job.perks.map((perk, idx) => <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700"><Icon icon="solar:star-bold" className="text-amber-500 text-xs shrink-0" /><span>{perk}</span></div>)}</div></section></> : (
     /* Apply Tab */
     <div>{submitted ? <div className="py-8 text-center space-y-4"><div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto text-3xl"><Icon icon="solar:check-circle-bold" /></div><h3 className="text-lg font-bold text-slate-900">Application Submitted Successfully</h3><p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
                         Your profile and resume for <strong className="text-slate-900">{job.title}</strong> have been saved to the candidate database and synced to the recruiting team at {job.clientName}.
                       </p>{
       /* 3-way notification confirmation feedback */
-    }<div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-2xl max-w-md mx-auto text-left"><div className="flex items-center gap-2 text-xs font-bold text-blue-900 mb-1"><Icon icon="solar:letter-bold" className="text-blue-600 text-base" /><span>Automated 3-Way Notification Status</span></div><ul className="text-[11px] text-slate-600 space-y-1"><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Confirmation email dispatched to candidate ({formData.email})</span></li><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Requisition alert sent to client ({job.clientName})</span></li><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Inbound profile synced to Recruiter Dashboard pool</span></li></ul></div><div className="pt-4 flex justify-center gap-3"><button
+    }<div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-2xl max-w-md mx-auto text-left"><div className="flex items-center gap-2 text-xs font-bold text-blue-900 mb-1"><Icon icon="solar:letter-bold" className="text-blue-600 text-base" /><span>Automated 3-Way Notification Status</span></div><ul className="text-xs text-slate-600 space-y-1"><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Confirmation email dispatched to candidate ({formData.email})</span></li><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Requisition alert sent to client ({job.clientName})</span></li><li className="flex items-center gap-1.5"><Icon icon="solar:check-circle-bold" className="text-emerald-600 text-xs" /><span>Inbound profile synced to Recruiter Dashboard pool</span></li></ul></div><div className="pt-4 flex justify-center gap-3"><button
       type="button"
       onClick={handleResetForm}
       className="px-4 py-2 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
@@ -209,7 +209,7 @@ export const JobDetailModal = ({
       value={formData.fullName}
       onChange={handleInputChange}
       placeholder="e.g. Priya Sharma"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Email */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -220,7 +220,7 @@ export const JobDetailModal = ({
       value={formData.email}
       onChange={handleInputChange}
       placeholder="priya.sharma99@email.com"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Phone */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -231,7 +231,7 @@ export const JobDetailModal = ({
       value={formData.phone}
       onChange={handleInputChange}
       placeholder="+91 98765 43210"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Experience */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -243,7 +243,7 @@ export const JobDetailModal = ({
       value={formData.experience}
       onChange={handleInputChange}
       placeholder="e.g. 5"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Current Location */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -254,7 +254,7 @@ export const JobDetailModal = ({
       value={formData.currentLocation}
       onChange={handleInputChange}
       placeholder="e.g. Bengaluru, India"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Notice Period */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -262,7 +262,7 @@ export const JobDetailModal = ({
       name="noticePeriod"
       value={formData.noticePeriod}
       onChange={handleInputChange}
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
     ><option value="Immediate">Immediate Joiner (&lt; 7 Days)</option><option value="15 Days">15 Days</option><option value="30 Days">30 Days</option><option value="Serving Notice">Currently Serving Notice</option><option value="60-90 Days">60 - 90 Days</option></select></div>{
       /* Current CTC */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -273,7 +273,7 @@ export const JobDetailModal = ({
       value={formData.currentCtcLpa}
       onChange={handleInputChange}
       placeholder="e.g. 20"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Expected CTC */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -284,7 +284,7 @@ export const JobDetailModal = ({
       value={formData.expectedCtcLpa}
       onChange={handleInputChange}
       placeholder="e.g. 30"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* LinkedIn */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -295,7 +295,7 @@ export const JobDetailModal = ({
       value={formData.linkedIn}
       onChange={handleInputChange}
       placeholder="https://linkedin.com/in/username"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div>{
       /* Portfolio */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -306,7 +306,7 @@ export const JobDetailModal = ({
       value={formData.portfolio}
       onChange={handleInputChange}
       placeholder="https://github.com/username"
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
     /></div></div>{
       /* Resume Upload Dropzone */
     }<div><label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -318,7 +318,7 @@ export const JobDetailModal = ({
       className="sr-only"
     /><div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform"><Icon icon="solar:document-upload-linear" className="text-xl" /></div>{formData.resumeFileName ? <span className="text-xs font-bold text-blue-700 flex items-center gap-1"><Icon icon="solar:check-circle-bold" className="text-emerald-600" />{formData.resumeFileName}</span> : <><span className="text-xs font-semibold text-slate-700">
                                 Click or drag your resume file here
-                              </span><span className="text-[11px] text-slate-400 mt-0.5">
+                              </span><span className="text-xs text-slate-400 mt-0.5">
                                 Supported formats: PDF, DOCX up to 5MB
                               </span></>}</label></div>{
       /* Cover Note */
@@ -330,17 +330,17 @@ export const JobDetailModal = ({
       value={formData.coverNote}
       onChange={handleInputChange}
       placeholder="Highlight your relevant experience, top achievements, or availability details..."
-      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
     /></div><div className="pt-2 flex items-center justify-end gap-3"><button
       type="button"
       onClick={() => setActiveTab("details")}
-      className="px-4 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+      className="px-4 py-3 rounded-full border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
     >
                           Cancel
                         </button><button
       type="submit"
       disabled={isSubmitting}
-      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
+      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-60"
     >{isSubmitting ? <><div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" /><span>Submitting Profile...</span></> : <><Icon icon="solar:send-square-bold" className="text-base" /><span>Submit Application</span></>}</button></div></form>}</div>
   )}</div>{
     /* Modal Footer (only in Details view) */

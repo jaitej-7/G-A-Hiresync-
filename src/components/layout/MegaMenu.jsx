@@ -2,18 +2,24 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "@iconify/react";
+import menuJobsImg from "../../assets/menu/jobs.webp";
+import menuSourcingImg from "../../assets/menu/sourcing.webp";
+import menuScreeningImg from "../../assets/menu/screening.webp";
+import menuPipelineImg from "../../assets/menu/pipeline.webp";
+import menuNetworkImg from "../../assets/menu/network.webp";
+import menuBillingImg from "../../assets/menu/billing.webp";
 import heroMockup from "../../assets/hero/hero.webp";
 import step1Mockup from "../../assets/Features/dashboards_browser_ui.webp";
 import step2Mockup from "../../assets/Features/team_billing_ui.webp";
 import { menuData } from "../../data/menuData";
 
 const PILLAR_IMAGES = {
-  jobs: heroMockup,
-  sourcing: step1Mockup,
-  screening: heroMockup,
-  pipeline: step1Mockup,
-  network: step2Mockup,
-  billing: step2Mockup,
+  jobs: menuJobsImg,
+  sourcing: menuSourcingImg,
+  screening: menuScreeningImg,
+  pipeline: menuPipelineImg,
+  network: menuNetworkImg,
+  billing: menuBillingImg,
 };
 
 const PILLAR_COLORS = {
@@ -126,7 +132,7 @@ export const MegaMenu = ({ isOpen, onMouseEnter, onMouseLeave, activeMenu }) => 
                         className="p-5 rounded-xl border border-slate-200/80 hover:border-accent-10/40 hover:bg-slate-50/70 transition-all flex flex-col justify-between group"
                       >
                         <div>
-                          <div className="flex items-center gap-3 mb-2.5">
+                          <div className="flex items-center gap-3 mb-3">
                             <div className={`w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0 bg-slate-100 text-slate-600 transition-colors ${colorScheme.hoverBg}`}>
                               <Icon icon={item.icon || "solar:widget-bold-duotone"} />
                             </div>
@@ -245,9 +251,9 @@ export const MegaMenu = ({ isOpen, onMouseEnter, onMouseLeave, activeMenu }) => 
                     alt={activePillar?.title || "G A Hiresync"}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
                   <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-end text-white">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-blue-300 mb-1">Featured</span>
+                    <span className="text-xs font-bold uppercase tracking-widest text-blue-300 mb-1">Featured</span>
                     <h5 className="text-base font-bold text-white mb-1 leading-snug">
                       {activePillar?.title || "See G A Hiresync in Action"}
                     </h5>
@@ -257,7 +263,7 @@ export const MegaMenu = ({ isOpen, onMouseEnter, onMouseLeave, activeMenu }) => 
                     <Link
                       to="/contact-us"
                       onClick={() => onMouseLeave()}
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-bold transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-bold transition-colors"
                     >
                       <span>Book Guided Demo</span>
                       <Icon icon="solar:arrow-right-linear" className="text-xs" />

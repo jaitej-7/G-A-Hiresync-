@@ -196,7 +196,7 @@ const ComparePage = () => {
                 vs {competitorDataMap[key].name}</Link>;
   })}</div>{
     /* Hero Section */
-  }<div className="max-w-4xl mb-16"><div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-neutral-200 bg-neutral-50 text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-6"><span className="w-1.5 h-1.5 rounded-full bg-neutral-900 animate-pulse" />
+  }<div className="max-w-4xl mb-16"><div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm border border-neutral-200 bg-neutral-50 text-xs font-bold text-neutral-500 uppercase tracking-widest mb-6"><span className="w-1.5 h-1.5 rounded-full bg-neutral-900 " />
             Competitor Comparison
           </div><h1 className="text-[36px] md:text-[36px] font-semibold tracking-tight text-neutral-900 mb-6">
             G A Hiresync vs <span className="text-neutral-500">{comparison.name}</span></h1><p className="text-xl text-neutral-600 font-medium leading-relaxed mb-6">{comparison.tagline}</p><p className="text-neutral-500 leading-relaxed max-w-3xl">{comparison.description}</p></div>{

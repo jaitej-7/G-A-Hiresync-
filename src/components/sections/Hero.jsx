@@ -34,12 +34,12 @@ const FloatingCursor = ({ label, color, delay = 0, initialPos = { x: 0, y: 0 }, 
     background: `linear-gradient(135deg, ${color}, ${color}e0)`,
     boxShadow: `0 8px 24px -4px ${color}80, inset 0 1px 1px rgba(255,255,255,0.4)`
   }}
-  className="px-3.5 py-1.5 rounded-full text-[13px] font-semibold text-white whitespace-nowrap tracking-wide flex items-center gap-2 relative overflow-hidden border border-white/20"
+  className="px-4 py-1.5 rounded-full text-[13px] font-semibold text-white whitespace-nowrap tracking-wide flex items-center gap-2 relative overflow-hidden border border-white/20"
 >{
   /* Subtle gloss effect inside the pill */
 }<div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent opacity-50 rounded-full" />{
   /* Indicator dot */
-}<span className="w-1.5 h-1.5 rounded-full bg-white/90 animate-pulse shadow-[0_0_8px_rgba(255,255,255,0.8)]" /><span className="relative z-10">{label}</span></motion.div></motion.div>;
+}<span className="w-1.5 h-1.5 rounded-full bg-white/90  shadow-[0_0_8px_rgba(255,255,255,0.8)]" /><span className="relative z-10">{label}</span></motion.div></motion.div>;
 const ROTATING_ITEMS = [
   {
     word: "Sync",
@@ -132,9 +132,9 @@ const Hero = () => {
     className="flex items-center gap-2"
   ><span className={`inline-flex items-center gap-2 ${currentItem.bg} ${currentItem.text} ${currentItem.border} px-4 py-1 rounded-full border text-[0.85em] font-medium align-middle`}><span className={`w-2.5 h-2.5 rounded-full ${currentItem.dot}`} />{currentItem.word}</span><span>{currentItem.suffix}</span></motion.div></AnimatePresence></div></h1><p className="font-sans text-[15px] sm:text-[17px] text-neutral-600 mb-8 max-w-xl font-normal leading-[1.6]">
                         Source candidates, parse resumes, and automate hiring workflows with AI built specifically for your team.
-                    </p><div className="flex flex-row items-center justify-center gap-4 w-full"><Link to="/contact-us" className="flex-1 sm:flex-none"><button className="w-full sm:w-auto bg-neutral-900 text-white text-[15px] font-medium px-6 py-3.5 rounded-md hover:bg-black transition-colors whitespace-nowrap shadow-lg shadow-black/10">
+                    </p><div className="flex flex-row items-center justify-center gap-4 w-full"><Link to="/contact-us" className="flex-1 sm:flex-none"><button className="w-full sm:w-auto bg-neutral-900 text-white text-[15px] font-medium px-6 py-4 rounded-md hover:bg-black transition-colors whitespace-nowrap shadow-lg shadow-black/10">
                                 Book Demo
-                            </button></Link><Link to="/signup" className="flex-1 sm:flex-none"><button className="w-full sm:w-auto bg-white text-neutral-900 text-[15px] font-medium px-6 py-3.5 rounded-md border border-neutral-200 hover:border-neutral-900 transition-colors whitespace-nowrap shadow-md shadow-black/5">
+                            </button></Link><Link to="/signup" className="flex-1 sm:flex-none"><button className="w-full sm:w-auto bg-white text-neutral-900 text-[15px] font-medium px-6 py-4 rounded-md border border-neutral-200 hover:border-neutral-900 transition-colors whitespace-nowrap shadow-md shadow-black/5">
                                 Sign up for free
                             </button></Link></div></motion.div>{
     /* Dashboard Image (Layered IN FRONT of the Hero text - z-30) */

@@ -29,7 +29,7 @@ export const JobSidebarFilters = ({
     className="w-full bg-white rounded-2xl border border-slate-200/90 shadow-xs flex flex-col h-[calc(100vh-130px)] max-h-[800px] overflow-hidden select-none"
   >{
     /* Sticky Header with Filter count and Reset */
-  }<div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white shrink-0 z-10"><div className="flex items-center gap-2"><Icon icon="solar:tuning-2-linear" className="text-slate-700 text-lg" /><h2 className="text-sm font-bold text-slate-900">Filters</h2><span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">{totalResults}</span></div>{isFiltered && <button
+  }<div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-100 bg-white shrink-0 z-10"><div className="flex items-center gap-2"><Icon icon="solar:tuning-2-linear" className="text-slate-700 text-lg" /><h2 className="text-sm font-bold text-slate-900">Filters</h2><span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">{totalResults}</span></div>{isFiltered && <button
     type="button"
     onClick={onResetFilters}
     className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"

@@ -155,9 +155,9 @@ export const TestimonialsSection = () => {
     /* Ambient Background Accents */
   }<div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-blue-50/40 via-transparent to-transparent pointer-events-none" /><div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{
     /* Header Row: Title, Subtitle & Arrow Navigation (left-aligned on mobile, centered on sm+) */
-  }<div className="flex flex-col items-start sm:items-center justify-center gap-6 mb-12 lg:mb-16"><div className="max-w-2xl text-left sm:text-center"><span className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3.5 inline-block">
+  }<div className="flex flex-col items-start sm:items-center justify-center gap-6 mb-12 lg:mb-16"><div className="max-w-2xl text-left sm:text-center"><span className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4 inline-block">
                             Client Testimonials
-                        </span><h2 className="text-[36px] sm:text-[36px] lg:text-[44px] font-extrabold text-[#0B1120] tracking-tight leading-[1.14]">
+                        </span><h2 className="text-[36px] sm:text-[36px] lg:text-[44px] font-semibold text-[#0B1120] tracking-tight leading-[1.14]">
                             Loved by fast-scaling talent teams
                         </h2><p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
                             Discover how world-class agencies and enterprise leaders eliminate dispute friction, speed up candidate vetting, and close requisitions faster.
@@ -187,24 +187,24 @@ export const TestimonialsSection = () => {
     style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
   >{testimonials.map((item, idx) => <div
     key={`${item.id}-${idx}`}
-    className="snap-start shrink-0 w-[calc(100vw-2.5rem)] max-w-[340px] sm:max-w-none sm:w-[360px] md:w-[380px] bg-white rounded-[26px] p-2.5 sm:p-3 border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:border-slate-300/80 transition-all duration-300 flex flex-col group"
+    className="snap-start shrink-0 w-[calc(100vw-2.5rem)] max-w-[340px] sm:max-w-none sm:w-[360px] md:w-[380px] bg-white rounded-3xl p-3 sm:p-3 border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_32px_rgba(15,23,42,0.08)] hover:border-slate-300/80 transition-all duration-300 flex flex-col group"
   >{
     /* Inner Grey Quote Box */
-  }<div className="bg-[#F3F4F6] rounded-[20px] p-5 sm:p-6 flex flex-col flex-1">{
+  }<div className="bg-[#F3F4F6] rounded-2xl p-5 sm:p-6 flex flex-col flex-1">{
     /* Top Header: Brand Logo & 5 Stars */
   }<div className="flex items-center justify-between gap-3 pb-4 border-b border-dashed border-slate-300/90"><div className="flex items-center gap-2">{item.companyLogo ? <img
     src={item.companyLogo}
     alt={item.company}
     className="h-5 sm:h-6 w-auto max-w-[110px] object-contain filter grayscale contrast-125 opacity-85 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300"
-  /> : <span className="font-extrabold text-base tracking-tight text-slate-900">{item.company}</span>}</div>{
+  /> : <span className="font-semibold text-base tracking-tight text-slate-900">{item.company}</span>}</div>{
     /* 5 Stars */
   }<div className="flex items-center gap-0.5 text-[#FF5400]">{[...Array(item.rating)].map((_, i) => <Icon key={i} icon="solar:star-bold" className="text-base" />)}</div></div>{
     /* Quote Body */
-  }<p className="text-slate-800 text-[14px] sm:text-[14.5px] font-normal leading-relaxed pt-4.5 flex-1 text-left">
+  }<p className="text-slate-800 text-[14px] sm:text-[14.5px] font-normal leading-relaxed pt-4 flex-1 text-left">
                                     "{item.quote}"
                                 </p></div>{
     /* Bottom Author Section (in White Area) */
-  }<div className="flex items-center gap-3.5 px-3 py-3.5 mt-0.5"><img
+  }<div className="flex items-center gap-4 px-3 py-4 mt-0.5"><img
     src={item.avatarUrl}
     alt={item.author}
     className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-slate-200/90 shrink-0 shadow-2xs"

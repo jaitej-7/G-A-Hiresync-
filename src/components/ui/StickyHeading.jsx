@@ -10,7 +10,7 @@ export const StickyHeading = ({
     initial={{ opacity: 0, y: 10 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 mb-6 shadow-xs"
+    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 mb-6 shadow-xs"
   ><span className="w-1.5 h-1.5 rounded-full bg-blue-600" aria-hidden="true" /><span>{badgeText}</span></motion.div>}<motion.h2
     initial={{ opacity: 0, y: 16 }}
     whileInView={{ opacity: 1, y: 0 }}

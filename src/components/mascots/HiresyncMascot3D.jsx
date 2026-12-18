@@ -204,7 +204,7 @@ export const HiresyncMascot3D = () => {
         {chatOpen ? (
           <div className="mb-2 w-56 rounded-2xl bg-[#000d29]/95 p-3 text-left text-white shadow-2xl backdrop-blur-md border border-sky-400/30">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-semibold text-sky-300">G A Hiresync AI</span>
+              <span className="text-xs font-semibold text-sky-300">G A Hiresync AI</span>
               <button
                 type="button"
                 onClick={() => setChatOpen(false)}
@@ -213,7 +213,7 @@ export const HiresyncMascot3D = () => {
                 ✕
               </button>
             </div>
-            <p className="text-[12px] text-slate-200 mb-2.5 leading-snug">
+            <p className="text-[12px] text-slate-200 mb-3 leading-snug">
               Hi! 👋 I can help you explore our AI agents or book a quick demo.
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -223,7 +223,7 @@ export const HiresyncMascot3D = () => {
                   setChatOpen(false);
                   navigate("/features/jobs");
                 }}
-                className="rounded-lg bg-sky-500/20 px-2.5 py-1 text-[11px] font-medium text-sky-200 hover:bg-sky-500/35 transition cursor-pointer"
+                className="rounded-lg bg-sky-500/20 px-3 py-1 text-xs font-medium text-sky-200 hover:bg-sky-500/35 transition cursor-pointer"
               >
                 Explore Agents
               </button>
@@ -233,7 +233,7 @@ export const HiresyncMascot3D = () => {
                   setChatOpen(false);
                   navigate("/contact-us");
                 }}
-                className="rounded-lg bg-[#002266] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-blue-800 transition cursor-pointer"
+                className="rounded-lg bg-[#002266] px-3 py-1 text-xs font-medium text-white hover:bg-blue-800 transition cursor-pointer"
               >
                 Book Demo
               </button>
@@ -243,7 +243,7 @@ export const HiresyncMascot3D = () => {
           <button
             type="button"
             onClick={handleBotClick}
-            className="mb-1 max-w-[200px] truncate rounded-full bg-[#000d29]/90 px-3 py-1 text-[11px] font-medium text-sky-200 shadow-lg backdrop-blur-md border border-sky-400/30 transition hover:scale-105 hover:border-sky-400/70 cursor-pointer"
+            className="mb-1 max-w-[200px] truncate rounded-full bg-[#000d29]/90 px-3 py-1 text-xs font-medium text-sky-200 shadow-lg backdrop-blur-md border border-sky-400/30 transition hover:scale-105 hover:border-sky-400/70 cursor-pointer"
           >
             {hovered ? "Hi! 👋 Click to chat" : greeting}
           </button>

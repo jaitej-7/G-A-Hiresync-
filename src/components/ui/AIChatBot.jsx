@@ -79,7 +79,7 @@ export const AIChatBot = () => {
     className="w-[360px] h-[500px] bg-white border border-neutral-200 shadow-2xl rounded-sm flex flex-col mb-4 overflow-hidden"
   >{
     /* Header */
-  }<div className="bg-neutral-900 text-white p-4 flex items-center justify-between"><div className="flex items-center gap-2"><div className="w-8 h-8 bg-neutral-800 rounded-sm flex items-center justify-center border border-white/10"><Icon icon="solar:magic-stick-3-linear" className="text-lg text-white" /></div><div><h4 className="text-xs font-bold leading-tight">AI-03 Chatbot</h4><span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 font-mono"><span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+  }<div className="bg-neutral-900 text-white p-4 flex items-center justify-between"><div className="flex items-center gap-2"><div className="w-8 h-8 bg-neutral-800 rounded-sm flex items-center justify-center border border-white/10"><Icon icon="solar:magic-stick-3-linear" className="text-lg text-white" /></div><div><h4 className="text-xs font-bold leading-tight">AI-03 Chatbot</h4><span className="text-xs text-emerald-400 font-bold flex items-center gap-1 font-mono"><span className="w-1.5 h-1.5 bg-emerald-500 rounded-full " />
                     ONLINE
                   </span></div></div><button
     onClick={() => setIsOpen(false)}
@@ -107,7 +107,7 @@ export const AIChatBot = () => {
   }{msg.options && msg.options.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5 pt-2 border-t border-neutral-100">{msg.options.map((opt) => <button
     key={opt}
     onClick={() => handleOptionClick(opt)}
-    className="px-2.5 py-1 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-sm text-[10px] font-semibold text-neutral-700 transition-colors"
+    className="px-3 py-1 bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 rounded-sm text-xs font-semibold text-neutral-700 transition-colors"
   >{opt}</button>)}</div>}</div></div>)}{isTyping && <div className="flex justify-start"><div className="bg-white border border-neutral-200 p-3 rounded-sm flex items-center gap-1.5 shadow-sm"><span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} /><span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} /><span className="w-1.5 h-1.5 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} /></div></div>}<div ref={messagesEndRef} /></div></motion.div>}</AnimatePresence>{
     /* Floating Toggle Button */
   }<motion.button

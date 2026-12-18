@@ -38,7 +38,7 @@ const FeatureSection = ({ badge, title, description, items, reverse }) => {
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.8 }}
-  ><div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200/80 text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-6 shadow-sm"><span className="w-1.5 h-1.5 rounded-full bg-[#9D90F5]" />{badge}</div><h2 className="text-[24px] md:text-[38px] font-medium leading-[1.05] text-[#171717] mb-8 tracking-tighter">{words.map((word, i) => {
+  ><div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neutral-200/80 text-xs font-bold text-neutral-500 uppercase tracking-widest mb-6 shadow-sm"><span className="w-1.5 h-1.5 rounded-full bg-[#9D90F5]" />{badge}</div><h2 className="text-[24px] md:text-[38px] font-medium leading-[1.05] text-[#171717] mb-8 tracking-tighter">{words.map((word, i) => {
     const start = i / totalWords * 0.9;
     const end = start + 0.9 / totalWords;
     return <Word key={i} progress={smoothProgress} range={[start, end]}>{word}</Word>;

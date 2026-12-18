@@ -28,9 +28,9 @@ export const CookieConsent = () => {
     className="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-5 shadow-[0_20px_50px_-10px_rgba(15,23,42,0.18)] text-slate-800"
     role="region"
     aria-label="Cookie consent banner"
-  ><div className="flex items-start gap-3.5"><div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100"><Icon icon="solar:shield-check-bold-duotone" className="text-xl" /></div><div className="flex-1"><h4 className="text-sm font-bold text-slate-900 tracking-tight mb-1">
+  ><div className="flex items-start gap-4"><div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100"><Icon icon="solar:shield-check-bold-duotone" className="text-xl" /></div><div className="flex-1"><h4 className="text-sm font-bold text-slate-900 tracking-tight mb-1">
                                 Privacy &amp; Cookie Preferences
-                            </h4><p className="text-xs text-slate-600 leading-relaxed mb-3.5">
+                            </h4><p className="text-xs text-slate-600 leading-relaxed mb-4">
                                 We use essential cookies to maintain secure sessions and evaluate aggregated platform traffic under GDPR &amp; CCPA guidelines. Learn more in our{" "}<Link to="/privacy-policy" className="text-blue-600 underline font-semibold hover:text-blue-700">
                                     Privacy Policy
                                 </Link>.
@@ -41,7 +41,7 @@ export const CookieConsent = () => {
                                     Accept All
                                 </button><button
     onClick={handleDecline}
-    className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+    className="px-4 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
   >
                                     Essential Only
                                 </button></div></div></div></motion.div>}</AnimatePresence>;

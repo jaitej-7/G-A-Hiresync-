@@ -15,7 +15,7 @@ import { MarketAnalystShowcase } from "./MarketAnalystShowcase";
 import { ResumeFitmentShowcase } from "./ResumeFitmentShowcase";
 import { VendorClientConnectionShowcase } from "./VendorClientConnectionShowcase";
 import { Icon } from "@iconify/react";
-import sarathiJdImg from "../../../assets/Features/sarathi-jd.png";
+import sarathiJdImg from "../../../assets/Features/sarathi-jd.webp";
 import jdEditRequestsImg from "../../../assets/Features/sarathi-jd.webp";
 import jdEditSvg from "../../../assets/Features/jd-edit-requests.webp";
 import yogyaAllocationSvg from "../../../assets/Features/yogya-allocation.webp";
@@ -28,11 +28,11 @@ import scenicHorizonBg3 from "../../../assets/hero/scenic-horizon-bg-3.webp";
 import publicJobBoardSvg from "../../../assets/Features/public-job-board.webp";
 import pratibhaScreeningSvg from "../../../assets/Features/pratibha-screening.webp";
 import prashnaScoringSvg from "../../../assets/Features/prashna-scoring.webp";
-import samikshaComparisonSvg from "../../../assets/Features/samiksha-comparison.png";
+import samikshaComparisonSvg from "../../../assets/Features/samiksha-comparison.webp";
 import interviewerPortalSvg from "../../../assets/Features/interviewer-portal.svg";
-import gatherlyConductSvg from "../../../assets/Features/gatherly-conduct.png";
-import pipelineStageImg from "../../../assets/Features/pipeline-stage.png";
-import candidateReconfirmationsImg from "../../../assets/Features/candidate-reconfirmations.png";
+import gatherlyConductSvg from "../../../assets/Features/gatherly-conduct.webp";
+import pipelineStageImg from "../../../assets/Features/pipeline-stage.webp";
+import candidateReconfirmationsImg from "../../../assets/Features/candidate-reconfirmations.webp";
 import clientSchedulingImg from "../../../assets/Features/client-scheduling.webp";
 import hiringAnalyticsImg from "../../../assets/Features/hiring-analytics.webp";
 import networkConnectionImg from "../../../assets/Features/network-connection.webp";
@@ -148,9 +148,9 @@ export const DynamicWidgetRouter = ({ feature, cap }) => {
     return <div className="w-full max-w-4xl bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden"><LinkedInSourcingModal inline={true} /></div>;
   }
   if (heading === "Zero-Leak Multi-Agency Talent Vaults" || heading === "G A Hiresync Database" || heading === "HireSync Database" || heading === "Centralized Searchable Resume Bank" || capTitle === "Zero-Leak Multi-Agency Talent Vaults") {
-    return <div className="w-full max-w-4xl bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 text-left mr-auto"><div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-slate-100 gap-2.5 sm:gap-3 text-left"><div className="text-left"><div className="flex items-center gap-2 mb-1 justify-start text-left"><span className="text-[11px] sm:text-xs font-semibold text-slate-500">Candidate Database Matches</span><span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200 flex items-center gap-1"><Icon icon="solar:shield-check-bold" className="text-xs" />
+    return <div className="w-full max-w-4xl bg-white p-4 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 text-left mr-auto"><div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 sm:pb-4 mb-4 sm:mb-6 border-b border-slate-100 gap-3 sm:gap-3 text-left"><div className="text-left"><div className="flex items-center gap-2 mb-1 justify-start text-left"><span className="text-xs sm:text-xs font-semibold text-slate-500">Candidate Database Matches</span><span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 flex items-center gap-1"><Icon icon="solar:shield-check-bold" className="text-xs" />
                 Agency Private Vault
-              </span></div><div className="text-sm sm:text-base font-bold text-slate-900 text-left">Profiles Matched to Senior React Developer Requisition</div></div><span className="px-2.5 sm:px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] sm:text-xs font-semibold border border-blue-200 flex items-center gap-1.5 self-start sm:self-auto"><span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+              </span></div><div className="text-sm sm:text-base font-bold text-slate-900 text-left">Profiles Matched to Senior React Developer Requisition</div></div><span className="px-3 sm:px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs sm:text-xs font-semibold border border-blue-200 flex items-center gap-1.5 self-start sm:self-auto"><span className="w-2 h-2 rounded-full bg-blue-600 " />
             Auto-Scored from Talent Bank
           </span></div><CandidateCardGrid threshold={80} onViewDrawer={() => {
     }} /></div>;

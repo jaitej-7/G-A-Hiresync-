@@ -28,7 +28,7 @@ const AnalyticsGraphic = () => {
     { height: "20%", label: "191", color: "from-amber-400 to-amber-200" },
     { height: "35%", label: "376", color: "from-blue-400 to-blue-200" }
   ];
-  return <div className="relative w-full h-48 bg-white overflow-hidden rounded-t-xl flex items-end justify-center gap-4 p-6 pb-8"><div className="absolute top-6 right-6 flex items-center gap-2"><span className="text-[10px] font-medium text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full">Matches</span><span className="text-[10px] font-medium text-white bg-neutral-800 px-2 py-0.5 rounded-full">92%</span></div>{
+  return <div className="relative w-full h-48 bg-white overflow-hidden rounded-t-xl flex items-end justify-center gap-4 p-6 pb-8"><div className="absolute top-6 right-6 flex items-center gap-2"><span className="text-xs font-medium text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full">Matches</span><span className="text-xs font-medium text-white bg-neutral-800 px-2 py-0.5 rounded-full">92%</span></div>{
     /* Dotted threshold line */
   }<div className="absolute top-16 left-6 right-6 border-t border-dashed border-neutral-300" />{bars.map((bar, i) => <div key={i} className="flex flex-col items-center gap-2 h-full justify-end group"><motion.div
     initial={{ height: 0 }}
@@ -58,7 +58,7 @@ const DocumentGraphic = () => <div className="relative w-full h-48 bg-white over
   animate={{ y: 0, opacity: 1 }}
   transition={{ delay: 0.5 }}
   className="absolute -bottom-4 bg-white border border-neutral-100 shadow-xl rounded-md p-2 w-48 z-20"
-><div className="flex items-center gap-2 mb-1"><div className="w-2 h-2 bg-emerald-500 rounded-full" /><span className="text-[10px] font-semibold text-neutral-800">BGV Cleared</span></div><div className="h-1.5 w-full bg-neutral-100 rounded-full mb-1" /><div className="h-1.5 w-3/4 bg-neutral-100 rounded-full" /></motion.div></div></div>;
+><div className="flex items-center gap-2 mb-1"><div className="w-2 h-2 bg-emerald-500 rounded-full" /><span className="text-xs font-semibold text-neutral-800">BGV Cleared</span></div><div className="h-1.5 w-full bg-neutral-100 rounded-full mb-1" /><div className="h-1.5 w-3/4 bg-neutral-100 rounded-full" /></motion.div></div></div>;
 const AiFeaturesBento = () => {
   return <section className="py-24 bg-[#FAFAFA] font-geist"><div className="max-w-[1200px] mx-auto px-6"><div className="text-center mb-16 max-w-2xl mx-auto"><h2 className="text-[40px] font-semibold tracking-tight text-neutral-900 leading-tight mb-4">
                         Powerful AI features to <br />skyrocket your hiring speed
@@ -103,6 +103,6 @@ const AiFeaturesBento = () => {
     src="/avatar_demo.png"
     alt="Agency Manager Persona"
     className="w-full h-full object-cover object-center absolute inset-0 z-0 scale-110 group-hover:scale-105 transition-transform duration-500"
-  /><div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent z-20"><h3 className="text-[14px] font-semibold text-white mb-0.5">Built for Agencies</h3><p className="text-[11px] text-white/80">Manage teams with ease.</p></div></motion.div></div></div></section>;
+  /><div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent z-20"><h3 className="text-[14px] font-semibold text-white mb-0.5">Built for Agencies</h3><p className="text-xs text-white/80">Manage teams with ease.</p></div></motion.div></div></div></section>;
 };
 export default AiFeaturesBento;

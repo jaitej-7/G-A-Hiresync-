@@ -18,7 +18,7 @@ export const SegmentedTabs = ({
       layoutId="segmentedTabActive"
       className={`absolute inset-0 rounded-full bg-gradient-to-r border ${pillGradient}`}
       transition={{ type: "spring", stiffness: 350, damping: 30 }}
-    />}<span className="relative z-10 flex items-center gap-2"><span>{tab.label}</span>{tab.badge && <span className="text-[10px] px-1.5 py-0.2 rounded bg-white/10 border border-white/15 text-slate-300">{tab.badge}</span>}</span></button>;
+    />}<span className="relative z-10 flex items-center gap-2"><span>{tab.label}</span>{tab.badge && <span className="text-xs px-1.5 py-0.2 rounded bg-white/10 border border-white/15 text-slate-300">{tab.badge}</span>}</span></button>;
   })}</div>;
 };
 export default SegmentedTabs;

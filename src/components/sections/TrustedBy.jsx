@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Icon } from "@iconify/react";
+import gaConsultingLogo from "../../assets/logos/ga-consulting.webp";
+import gaDigitalLogo from "../../assets/logos/ga-digital-solutions.webp";
 import shopifyLogo from "../../assets/logos/shopify.webp";
 import klarnaLogo from "../../assets/logos/klarna.webp";
 import redditLogo from "../../assets/logos/reddit.webp";
@@ -64,7 +66,7 @@ const CountUpMetric = ({
   return <div
     ref={ref}
     className={`bg-white sm:bg-transparent border border-slate-200/70 sm:border-0 rounded-2xl sm:rounded-none p-4 sm:p-0 sm:py-6 flex flex-col justify-between shadow-2xs sm:shadow-none ${isRightCol ? "sm:border-l sm:border-slate-100 sm:pl-8" : ""}`}
-  ><div><div className="text-3xl sm:text-5xl xl:text-6xl font-extrabold text-slate-900 tracking-tight font-sans">{prefix}{decimals > 0 ? count.toFixed(decimals) : Math.floor(count)}{suffix}</div><div className="text-xs sm:text-base text-slate-700 font-semibold mt-1.5 sm:mt-2 leading-snug">{label}</div></div><div className="mt-2.5 sm:mt-3 flex items-center"><span className="text-[11px] sm:text-xs font-semibold text-blue-600 bg-blue-50/80 px-2 py-0.5 rounded-md border border-blue-100/60">{change}</span></div></div>;
+  ><div><div className="text-3xl sm:text-5xl xl:text-6xl font-semibold text-slate-900 tracking-tight font-sans">{prefix}{decimals > 0 ? count.toFixed(decimals) : Math.floor(count)}{suffix}</div><div className="text-xs sm:text-base text-slate-700 font-semibold mt-1.5 sm:mt-2 leading-snug">{label}</div></div><div className="mt-3 sm:mt-3 flex items-center"><span className="text-xs sm:text-xs font-semibold text-blue-600 bg-blue-50/80 px-2 py-0.5 rounded-md border border-blue-100/60">{change}</span></div></div>;
 };
 export const TrustedBy = () => {
   const scrollItems = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
@@ -72,40 +74,22 @@ export const TrustedBy = () => {
     className="w-full bg-white border-y border-slate-100/80 py-14 sm:py-16 lg:py-24 overflow-hidden relative"
     aria-label="Enterprise Customers and Key Performance Reports"
   >{
-    /* 1. Seamless Enterprise Logos Marquee (Top) */
-  }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-12 sm:mb-16"><p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-8 text-center">
-                    Trusted by modern enterprise talent teams & recruitment vendors
-                </p>{
-    /* Smooth Logo Carousel with Fade Edges */
-  }<div
-    className="relative w-full py-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-    aria-hidden="true"
-  ><motion.div
-    className="flex w-max gap-8 sm:gap-12 lg:gap-16 items-center"
-    animate={{ x: ["0%", "-50%"] }}
-    transition={{
-      duration: 28,
-      ease: "linear",
-      repeat: Infinity
-    }}
-  >{scrollItems.map((item, idx) => <div
-    key={idx}
-    className="flex shrink-0 items-center justify-center opacity-60 hover:opacity-100 transition-opacity duration-200 select-none grayscale hover:grayscale-0"
-  ><img
-    src={item.logo}
-    alt={item.name}
-    className={`${item.height} w-auto object-contain filter contrast-125`}
-    loading="lazy"
-  /></div>)}</motion.div></div></div>{
+    /* 1. Client Logos (Static Centered Row) */
+  }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-12 sm:mb-16"><p className="text-xs font-medium text-slate-500 uppercase tracking-widest mb-8 text-center">
+                    Trusted by modern enterprise talent teams &amp; recruitment vendors
+                </p><div className="flex flex-wrap items-center justify-center gap-12 sm:gap-16 py-4">
+                  <img src={gaConsultingLogo} alt="G. A. Consulting Services" className="h-12 sm:h-14 w-auto object-contain" loading="lazy" />
+                  <img src={gaDigitalLogo} alt="GA Digital Solutions" className="h-12 sm:h-14 w-auto object-contain" loading="lazy" />
+                </div></div>{
     /* 2. Editorial Layout + Live Metric Gauges */
   }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">{
     /* Left Column: Context & Editorial Copy */
   }<div className="lg:col-span-5 flex flex-col"><span className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 inline-block">
                             Verified Placement Metrics
-                        </span><h2 className="text-[36px] lg:text-[36px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
+                        </span><h2 className="text-[32px] font-semibold text-slate-900 tracking-normal leading-[1.2] mb-5 whitespace-nowrap">
                             Real Velocity. Zero Guesswork.</h2><p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                             Unlike traditional staffing software where resumes disappear into email chains, G A Hiresync delivers complete visibility into vendor submissions, interview panel feedback, and audited placements.
-                        </p><div className="space-y-3.5"><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
+                        </p><div className="space-y-4"><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
                                     Full audit trail from initial screening to offer rollout
                                 </span></div><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
                                     Automated 90-day retention and replacement tracking

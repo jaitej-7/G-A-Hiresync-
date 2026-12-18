@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Icon } from "@iconify/react";
 import HeroWebp from "../../assets/hero/hero.webp";
 import HeroVisual from "../../assets/hero/hero.webp";
 import WaterRippleEffect from "../layout/WaterRippleEffect";
 import InteractiveCtaButton from "../common/InteractiveCtaButton";
-const SparkBorderHighlight = ({ children, className = "" }) => <span className={`inline-block bg-accent-10 text-white px-2.5 py-0.5 rounded-lg font-extrabold not-italic font-sans ${className}`}>{children}</span>;
+const SparkBorderHighlight = ({ children, className = "" }) => <span className={`inline-block bg-accent-10 text-white px-3 py-0.5 rounded-lg font-semibold not-italic font-sans ${className}`}>{children}</span>;
 export const HeroAiInfrastructure = () => {
   return <section
-    className="relative w-full pt-20 sm:pt-24 pb-0 flex flex-col overflow-hidden"
+    className="relative w-full pt-28 sm:pt-36 pb-0 flex flex-col overflow-hidden"
     aria-label="G A Hiresync Product Hero"
   >{
     /* Hero-only subtle water ripple overlay */
@@ -22,8 +24,8 @@ export const HeroAiInfrastructure = () => {
     /* Top Section: Headline + Subtitle + CTA */
   }<div className="flex flex-col items-center">{
     /* 1. Bold Sans + Italic Serif Editorial Headline (Restricted to exactly 2 lines) */
-  }<div className="w-full flex flex-col items-center mb-4"><h1 className="text-[26px] sm:text-[32px] lg:text-[36px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-extrabold font-sans max-w-6xl lg:whitespace-nowrap">
-                            Stop Guessing and <SparkBorderHighlight>Start Hiring</SparkBorderHighlight> 
+  }<div className="w-full flex flex-col items-center mb-4"><h1 className="text-[26px] sm:text-[32px] lg:text-[36px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-semibold font-sans max-w-6xl lg:whitespace-nowrap">
+                            Run Your Recruitment Agency in One Workspace 
                             
                         </h1></div>{
     /* 2. Subtitle Paragraph */
@@ -40,10 +42,11 @@ export const HeroAiInfrastructure = () => {
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-    className="flex flex-row items-center justify-center gap-3.5 mb-6 sm:mb-8"
-  ><InteractiveCtaButton to="/app#signup" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><span className="sr-only">
-                            Book Guided Demo
-</span></motion.div></div>{
+    className="flex flex-row items-center justify-center gap-4 mb-6 sm:mb-8"
+  ><InteractiveCtaButton to="/app#signup" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><Link
+    to="/contact-us"
+    className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium transition-colors whitespace-nowrap"
+  >Book Demo</Link></motion.div></div>{
     /* Bottom Section: Product Dashboard Preview */
   }<motion.div
     initial={{ opacity: 0, y: 24, scale: 0.985 }}

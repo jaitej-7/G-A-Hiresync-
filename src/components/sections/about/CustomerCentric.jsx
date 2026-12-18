@@ -7,7 +7,7 @@ const CustomerCentric = () => {
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     className="flex flex-col items-center"
-  ><span className="text-brand-purple font-semibold text-xs uppercase tracking-wider bg-brand-purple/10 px-3.5 py-1.5 rounded-full mb-5">
+  ><span className="text-brand-purple font-semibold text-xs uppercase tracking-wider bg-brand-purple/10 px-4 py-1.5 rounded-full mb-5">
                         Start The Conversation
                     </span><h2 className="text-[36px] md:text-[36px] font-bold tracking-tight text-neutral-900 mb-6 leading-[1.2]">
                         Ready to see how G A Hiresync fits into your hiring team?

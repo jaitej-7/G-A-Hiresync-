@@ -39,7 +39,7 @@ const InitialLoader = () => {
     /* Title */
   }<div className="flex items-center gap-2"><span className="font-sans font-bold text-2xl tracking-tight text-neutral-900">
                                 G A Hiresync
-                            </span><span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-bold uppercase tracking-wider">
+                            </span><span className="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider">
                                 AI 2.0
                             </span></div>{
     /* Minimal Progress Bar */
