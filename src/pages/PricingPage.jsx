@@ -233,7 +233,7 @@ const PricingPage = () => {
             ["Generative JD & Parsing", "✓", "✓", "✓", "✓"],
             ["Smart Search (Drishti)", "✓", "✓", "✓", "✓"],
             ["All 6 Role Portals", "—", "—", "✓", "✓"],
-            ["AI Fitment & Joining Probability", "—", "—", "✓", "✓"],
+            ["AI Fitment Score (Pratibha)", "—", "—", "✓", "✓"],
             ["Agency–Client T&C & Invoicing", "—", "—", "✓", "✓"],
             ["In-App Support & Chat", "—", "✓", "✓", "✓"],
             ["SSO / SAML & Custom Webhooks", "—", "—", "Add-On", "✓"]

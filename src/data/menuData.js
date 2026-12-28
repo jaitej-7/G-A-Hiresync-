@@ -171,7 +171,7 @@ export const menuData = {
       {
         slug: "screening",
         title: "Candidate Screening & Evaluations",
-        description: "Multi-dimensional resume scoring, structured 1\u201310 evaluation scorecards, dedicated Interviewer Conduct Portal, Joining Probability Agent, and side-by-side comparison.",
+        description: "Multi-dimensional resume scoring, structured 1\u201310 evaluation scorecards, dedicated Interviewer Conduct Portal, and side-by-side comparison.",
         icon: "solar:user-check-bold-duotone",
         capabilities: [
           { title: "AI Screening & Resume Score (Pratibha)", description: "Step 1: AI parses and scores each resume against the JD, telling you whether the profile is properly aligned with the given JD or not.", icon: "solar:cpu-bolt-bold-duotone" },
@@ -184,7 +184,7 @@ export const menuData = {
           {
             headerTitle: "AI SCREENING & FITMENT",
             heading: "AI Screening & Resume Fitment Score",
-            bodyText: "Auto-screen incoming resumes against job requirements, run AI Rejection Analysis to calibrate client expectations, and assess offer-dropout risk with the Joining Probability Agent.",
+            bodyText: "Auto-screen incoming resumes against job requirements with Pratibha AI Fitment Scoring, and calibrate shortlist quality with structured skill-set evaluations.",
             image: ASSETS.ResumeParsing
           },
           {
@@ -201,10 +201,6 @@ export const menuData = {
           }
         ],
         faqs: [
-          {
-            question: "How does the Joining Probability Agent reduce offer dropouts?",
-            answer: "For candidates serving long notice periods (e.g., 60 days), the Joining Probability Agent analyzes engagement patterns and candidate signals to estimate joining likelihood\u2014enabling proactive retention check-ins and backup pipelining."
-          },
           {
             question: "What does the Dedicated Interviewer Portal include?",
             answer: "Technical and hiring interviewers get a focused workspace (Overview, Assigned Interviews, Conduct, and Calendar) to review candidate resumes and submit structured evaluation scorecards without seeing agency commercial or billing data."
@@ -345,7 +341,7 @@ export const menuData = {
         capabilities: [
           {
             title: "Document Collection",
-            description: "G A Hiresync helps you collect and verify candidate documents after offer acceptance in one organized place.",
+            description: "G A Hiresync helps you collect candidate documents after offer acceptance in one organized place.",
             icon: "solar:folder-with-files-bold-duotone"
           },
           {
@@ -388,7 +384,7 @@ export const menuData = {
         faqs: [
           {
             question: "How does post-offer Document Collection work?",
-            answer: "After offer acceptance, G A Hiresync helps you collect and verify candidate documents in one structured, organized place ready for onboarding."
+            answer: "After offer acceptance, G A Hiresync helps you collect candidate documents in one structured, organized place ready for onboarding."
           },
           {
             question: "How does Replacement Tracking work?",
@@ -590,10 +586,6 @@ export const menuData = {
           {
             question: "Can our existing ATS (Greenhouse, Lever, Workday) sync with G A Hiresync?",
             answer: "Yes. G A Hiresync acts as the intelligent multi-vendor management and screening layer, pushing shortlisted finalists and panel scorecards into your core HRIS/ATS via secure enterprise webhooks."
-          },
-          {
-            question: "How do vendor scorecards help enterprise procurement?",
-            answer: "Scorecards automatically benchmark agency conversion rates, response velocity, and 90-day retention performance, giving talent leaders hard data to negotiate future commercial tiers."
           }
         ]
       },
@@ -776,11 +768,11 @@ export const aiAgentsPageData = {
       highlight: "Plain English"
     },
     {
-      title: "AI Fitment & Joining (Pratibha)",
-      description: "Evaluates candidate-to-JD alignment and predicts notice-period joining probability before panel interviews.",
+      title: "AI Fitment Score (Pratibha)",
+      description: "Evaluates candidate-to-JD alignment with a calibrated 0–100 semantic fitment score before panel interviews.",
       widgetType: "pratibha-screening",
       badge: "Pratibha Agent",
-      highlight: "Fitment & Risk"
+      highlight: "Fitment Score"
     },
     {
       title: "3-Candidate Compare (Samiksha)",

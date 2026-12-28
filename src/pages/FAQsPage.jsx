@@ -15,14 +15,38 @@ const baseFaqs = [
   },
   {
     question: "How do Anvesha, Drishti, and the Public Job Board handle sourcing?",
-    answer: "Anvesha extracts external LinkedIn profiles using automated X-Ray and Boolean strings, Drishti runs plain-English Smart Search across your agency resume bank with adjustable skill thresholds, and Public Job Board applications route straight to the dedicated recruiter board."
+    answer: "Anvesha supports candidate discovery through AI-assisted sourcing via LinkedIn Boolean and X-Ray searches, while Drishti helps recruiters search and filter candidate profiles within the associated G A Hiresync database using relevant skills, experience, and job requirements. The Public Job Board provides an additional channel for attracting candidates through published job openings, bringing relevant talent into a central recruitment workflow."
   },
   {
-    question: "How do Pratibha, Prashna, Samiksha, and Gatherly work together?",
-    answer: "Pratibha scores resume-to-JD alignment, Prashna generates AI interview questions and 1–10 manual skill rubrics, Samiksha compares 3 candidates side-by-side, and Gatherly runs live interviews inside G A Hiresync with full transcriptions and AI summaries."
+    question: "How do Pratibha and Prashna work together?",
+    answer: "Pratibha assists with resume screening by checking whether a candidate's profile aligns with the job description, while Prashna helps recruiters evaluate candidate technical skills with structured questions and skill-set ratings."
   },
   {
-    question: "How are Agency–Enterprise connections, T&C, and Replacements managed?",
+    question: "How many Collaborative JD Edit Requests are allowed?",
+    answer: "Collaborative JD edit requests are limited to 3 requests per job description. Users can review their remaining request count directly within their workspace or contact the G A Hiresync support team for assistance."
+  },
+  {
+    question: "What does Nipuna AI do?",
+    answer: "Nipuna AI provides market and talent intelligence, including salary benchmarks, skill availability, and hiring market insights to help teams calibrate requisitions."
+  },
+  {
+    question: "What does Vivarna AI do?",
+    answer: "Vivarana AI generates automated candidate and interview summaries, giving recruiters and hiring managers structured highlights of profiles, screening notes, and interview takeaways."
+  },
+  {
+    question: "What does Mithwa AI do?",
+    answer: "Mithwa AI acts as your global workspace assistant—answering questions, drafting communications, and guiding recruitment actions across G A Hiresync."
+  },
+  {
+    question: "What does the 3-Candidate Compare Matrix (Samiksha) evaluate?",
+    answer: "Samiksha helps hiring teams evaluate up to three shortlisted candidates side-by-side against relevant job criteria—including skills, experience, qualifications, compensation, notice period, and assessment feedback."
+  },
+  {
+    question: "Do interviewers need to install a separate video app? (Gatherly)",
+    answer: "No. Interviewers can conduct live interviews directly inside G A Hiresync using built-in Gatherly video rooms, complete with live transcriptions, AI summaries, and 1–10 Prashna skill scoring."
+  },
+  {
+    question: "How are Agency–Enterprise connections, T&C (Yuktha AI), and Replacements managed?",
     answer: "Companies connect with agencies via unique partner codes while agencies invite clients, formalize fees and replacement clauses in-app with Yuktha AI Negotiation Analysis, notify past applicants by email when jobs reopen, collect post-offer documents, and monitor replacements strictly under agreed terms."
   },
   {
@@ -30,10 +54,16 @@ const baseFaqs = [
     answer: "Teams can monitor how many AI credits are spent and which actions consume them in real time, while Support Ticketing with G A GRID lets customer and operations teams track and resolve issues cleanly."
   }
 ];
+const excludedModuleQuestions = new Set([
+  "How many Collaborative JD Edit Requests are allowed?",
+  "What does Nipuna, Vivarna, and Mithwa AI do?",
+  "What does the 3-Candidate Compare Matrix evaluate?",
+  "Do interviewers need to install a separate video app?"
+]);
 const moduleFaqs = [
   ...(menuData.platform?.items || []).flatMap((item) => item.faqs || []),
   ...(menuData.solutions?.items || []).flatMap((item) => item.faqs || []),
-];
+].filter((faq) => !excludedModuleQuestions.has(faq.question));
 const faqs = [...baseFaqs, ...moduleFaqs];
 const AccordionItem = ({ faq, isOpen, onClick }) => {
   return <div className="border-b border-neutral-200/60 last:border-0"><button

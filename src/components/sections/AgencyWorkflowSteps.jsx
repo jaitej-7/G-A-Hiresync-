@@ -34,11 +34,11 @@ const stepsData = [
     tabLabel: "Screening",
     title: "Pratibha Fitment, Samiksha & Gatherly",
     summary: "Evaluate candidates with Pratibha AI fitment, compare 3 finalists in Samiksha, and score live Gatherly interviews.",
-    description: "Verify JD alignment and joining probability with Pratibha, compare up to 3 shortlisted finalists side-by-side in Samiksha, and run live Gatherly interviews with 1–10 Prashna scoring.",
+    description: "Verify candidate-to-JD alignment with Pratibha AI fitment scoring, compare up to 3 shortlisted finalists side-by-side in Samiksha, and run live Gatherly interviews with 1–10 Prashna scoring.",
     metrics: "3-in-1",
     metricsLabel: "Fitment, comparison & live interviews",
     bullets: [
-      "Pratibha AI Fitment & Joining Probability analysis",
+      "Pratibha AI Fitment Score analysis",
       "Samiksha 3-candidate side-by-side comparison",
       "Built-in Gatherly live interviews with 1–10 Prashna scoring"
     ],
