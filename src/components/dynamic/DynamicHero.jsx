@@ -32,17 +32,12 @@ const FEATURE_HERO_IMAGES = {
 export const DynamicHero = ({ pageData, safeType, slug }) => {
   const showHeroImage = slug !== "integrations";
   const heroImage = slug && FEATURE_HERO_IMAGES[slug] ? FEATURE_HERO_IMAGES[slug] : heroPage1;
-  return <section className="relative pt-28 sm:pt-36 pb-16 md:pb-24 overflow-hidden bg-white border-b border-slate-200/80"><div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[500px] bg-gradient-to-b from-blue-50/70 via-slate-50/40 to-transparent rounded-full blur-[120px] pointer-events-none" /><div className="max-w-[1240px] mx-auto px-6 relative z-10 flex flex-col items-center text-center"><motion.div
-    initial={{ opacity: 0, y: 15 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.4 }}
-    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 mb-5 shadow-2xs"
-  ><Icon icon={pageData.icon} className="text-sm text-slate-900" /><span>{safeType === "industries" ? "Industry Solution" : "Platform Capability"}</span></motion.div><motion.h1
+  return <section className="relative pt-28 sm:pt-36 pb-16 md:pb-24 overflow-hidden bg-white border-b border-slate-200/80"><div className="max-w-[1240px] mx-auto px-6 relative z-10 flex flex-col items-center text-center"><motion.h1
     initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.08 }}
-    className="text-3xl sm:text-5xl md:text-6xl lg:text-[62px] tracking-[-0.035em] font-semibold text-slate-900 mb-5 leading-[1.12] max-w-4xl"
-  >{pageData.title}</motion.h1><motion.p
+    className="text-3xl sm:text-5xl md:text-6xl lg:text-[62px] tracking-tight font-semibold text-slate-900 mb-5 leading-[1.12] max-w-4xl whitespace-pre-line"
+  >{pageData.heroTitle || pageData.title}</motion.h1><motion.p
     initial={{ opacity: 0, y: 15 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.16 }}

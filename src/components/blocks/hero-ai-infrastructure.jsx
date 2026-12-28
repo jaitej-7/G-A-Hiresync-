@@ -24,15 +24,15 @@ export const HeroAiInfrastructure = () => {
     /* Top Section: Headline + Subtitle + CTA */
   }<div className="flex flex-col items-center">{
     /* 1. Bold Sans + Italic Serif Editorial Headline (Restricted to exactly 2 lines) */
-  }<div className="w-full flex flex-col items-center mb-4"><h1 className="text-[26px] sm:text-[32px] lg:text-[36px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-semibold font-sans max-w-6xl lg:whitespace-nowrap">
-                            Run Your Recruitment Agency in One Workspace 
+  }<div className="w-full flex flex-col items-center mb-4"><h1 className="text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-semibold font-sans max-w-6xl lg:whitespace-nowrap">
+                            One Workspace for Recruitment Agencies
                             
                         </h1></div>{
     /* 2. Subtitle Paragraph */
   }<p
-    className="text-slate-600 text-base max-w-2xl mx-auto font-normal leading-relaxed mb-4 text-center"
+    className="text-slate-600 text-sm sm:text-base max-w-4xl mx-auto font-normal leading-relaxed mb-4 text-center"
   >
-                        Connect recruitment vendors, talent sourcers, and enterprise hiring leaders on one unified platform. Uncover candidate trends, calibrate requisitions, and audit verifications in one workspace.
+                        Source, screen, interview, and coordinate client submittals in a single connected platform.
                     </p>{
     /* 3. Interactive Focal CTA Button */
   }<div

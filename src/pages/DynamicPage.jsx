@@ -88,6 +88,19 @@ const DynamicPage = ({ type, forcedSlug }) => {
     });
     return () => observer.disconnect();
   }, [capabilities]);
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.replace("#", "");
+    const timer = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        const idx = Number(el.getAttribute("data-index"));
+        if (!Number.isNaN(idx)) setActiveSection(idx);
+      }
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [location.hash, slug]);
   if (isLegacySlug && slug) {
     return <Navigate to={`/features/${LEGACY_SLUG_MAP[slug]}`} replace />;
   }
@@ -110,8 +123,8 @@ const DynamicPage = ({ type, forcedSlug }) => {
   };
   const stageBg = slug && FEATURE_STAGE_BGS[slug] ? FEATURE_STAGE_BGS[slug] : scenicHorizonBg1;
   return <div className="min-h-screen bg-white relative z-10 font-sans text-slate-900"><SEOHead
-    title={`${pageData.title} | G A Hiresync Platform`}
-    description={pageData.description || "Explore advanced recruitment capabilities with G A Hiresync's intelligent operating system."}
+    title={pageData.seoTitle || `${pageData.title} | G A Hiresync Platform`}
+    description={pageData.seoDescription || pageData.description || "Explore advanced recruitment capabilities with G A Hiresync's intelligent operating system."}
     canonicalPath={`/features/${slug || ""}`}
     keywords={`recruitment platform, ${pageData.title}, staffing software, hiring automation`}
   />{
@@ -138,10 +151,34 @@ const DynamicPage = ({ type, forcedSlug }) => {
       className={`flex flex-col ${slug === "integrations" ? "" : "lg:min-h-screen"} border-b border-slate-200`}
     >{
       /* Top Text Area */
-    }<div className="bg-white px-5 sm:px-8 lg:px-20 py-12 sm:py-16 flex flex-col justify-center border-b border-slate-100"><h2 className="text-[32px] font-semibold text-slate-900 mb-4 leading-[1.2] tracking-tight">{cap.title}</h2><p className="text-base text-slate-600 font-normal leading-relaxed max-w-3xl">{cap.description}</p>{slug === "integrations" && (
+    }<div className="bg-white px-5 sm:px-8 lg:px-20 py-12 sm:py-16 flex flex-col justify-center border-b border-slate-100"><h2 className="text-[32px] font-semibold text-slate-900 mb-4 leading-[1.2] tracking-tight">{cap.title}</h2><p className="text-base text-slate-600 font-normal leading-relaxed max-w-3xl">{cap.description}</p>{(cap.howItWorks?.length > 0 || cap.whyTeamsUseIt?.length > 0) && (
+      <div className="mt-5 space-y-3 max-w-3xl">
+        {cap.howItWorks?.length > 0 && (
+          <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 text-xs text-slate-600">
+            {cap.howItWorks.map((step, sIdx) => (
+              <span key={sIdx} className="inline-flex items-baseline gap-1.5">
+                <span className="font-mono text-[11px] font-semibold text-accent-10">0{sIdx + 1}</span>
+                <span className="font-medium text-slate-900">{step.label}:</span>
+                <span>{step.text}</span>
+              </span>
+            ))}
+          </div>
+        )}
+        {cap.whyTeamsUseIt?.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1">
+            {cap.whyTeamsUseIt.map((reason, rIdx) => (
+              <span key={rIdx} className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                {reason}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    )}{slug === "integrations" && (
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
         <div className="bg-[#FAFAF9] border border-slate-200/80 rounded-xl p-4">
-          <span className="text-xs font-medium uppercase tracking-wider text-slate-400 block mb-1">Integration Status</span>
+          <span className="text-xs font-medium uppercase tracking-wider text-slate-600 block mb-1">Integration Status</span>
           <span className={`inline-block text-xs font-medium px-2.5 py-1 rounded-md ${cap.setupType === "Coming Soon" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
             {cap.setupType || "Already Integrated"}
           </span>
@@ -163,7 +200,7 @@ const DynamicPage = ({ type, forcedSlug }) => {
   }<PageCTA
     badge={`${pageData.title} Module`}
     title={`Scale your pipeline with ${pageData.title}`}
-    description="Experience autonomous sourcing, calibrated fitment scorecards, and tamper-proof verification built for modern recruitment excellence."
+    description={pageData.ctaDescription || "See how G A Hiresync fits your team's recruitment workflow with a guided walkthrough."}
     primaryBtnText="Book Guided Demo"
     primaryBtnLink="/contact-us"
     secondaryBtnText="Start Free Trial"

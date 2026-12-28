@@ -67,14 +67,14 @@ const moduleFaqs = [
 const faqs = [...baseFaqs, ...moduleFaqs];
 const AccordionItem = ({ faq, isOpen, onClick }) => {
   return <div className="border-b border-neutral-200/60 last:border-0"><button
-    className="w-full flex justify-between items-center gap-3 py-4 sm:py-6 text-left group focus:outline-none"
+    className="w-full flex justify-between items-center gap-3 py-4 sm:py-6 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-10/40 rounded-lg"
     onClick={onClick}
     aria-expanded={isOpen}
   ><span className={`text-base sm:text-lg font-medium transition-colors ${isOpen ? "text-accent-10" : "text-neutral-900 group-hover:text-accent-10"}`}>{faq.question}</span><motion.div
     animate={{ rotate: isOpen ? 180 : 0 }}
     transition={{ duration: 0.3, ease: "easeInOut" }}
     className="flex items-center justify-center h-8 w-8 shrink-0 rounded-full bg-neutral-50 text-neutral-400 group-hover:bg-neutral-100 group-hover:text-neutral-600 transition-colors"
-  ><Icon icon="solar:alt-arrow-down-linear" className="text-xl" /></motion.div></button><AnimatePresence initial={false}>{isOpen && <motion.div
+  ><Icon icon="solar:alt-arrow-down-linear" aria-hidden="true" className="text-xl" /></motion.div></button><AnimatePresence initial={false}>{isOpen && <motion.div
     initial={{ height: 0, opacity: 0 }}
     animate={{ height: "auto", opacity: 1 }}
     exit={{ height: 0, opacity: 0 }}

@@ -16,7 +16,7 @@ const capabilityCards = [
     eyebrow: "Sarathi Copilot",
     eyebrowColor: "text-blue-600",
     title: "Complete JDs in 3–5 Minutes",
-    description: "Draft calibrated job descriptions interactively with Sarathi and parse uploaded PDF or Word specs.",
+    description: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, with built-in JD parsing to extract details from your PDF or Word JD document.",
     link: "/features/jobs#feature-0",
     uiMockImage: sarathiJdImg,
     uiAlt: "Sarathi 3-5 Min Generative JD"
@@ -26,7 +26,7 @@ const capabilityCards = [
     eyebrow: "Anvesha Sourcing",
     eyebrowColor: "text-purple-600",
     title: "LinkedIn X-Ray Sourcing",
-    description: "Extract passive LinkedIn profiles with automated X-Ray and Boolean search strings.",
+    description: "Anvesha generates X-Ray and Boolean searches for your role and helps you bring matching profiles into your workspace.",
     link: "/features/sourcing#feature-0",
     uiMockImage: linkedinSourcingImg,
     uiAlt: "Anvesha LinkedIn X-Ray Sourcing"
@@ -36,7 +36,7 @@ const capabilityCards = [
     eyebrow: "Drishti Search",
     eyebrowColor: "text-violet-600",
     title: "Smart Search (Drishti)",
-    description: "Search your private resume bank in plain English with adjustable skill and match thresholds.",
+    description: "Drishti generates suitable skills for your search, lets you add custom skills, and filters profiles from your associated resume bank.",
     link: "/features/sourcing#feature-0",
     uiMockImage: drishtiSearchImg,
     uiAlt: "Drishti Smart Search"
@@ -46,7 +46,7 @@ const capabilityCards = [
     eyebrow: "Samiksha",
     eyebrowColor: "text-emerald-600",
     title: "3-Candidate Side-by-Side Compare",
-    description: "Compare up to 3 shortlisted finalists side-by-side on skills, compensation, and fitment.",
+    description: "Objective side-by-side comparison of 3 shortlisted candidates across skills, experience, compensation, and evaluation scores.",
     link: "/features/screening#feature-1",
     uiMockImage: samikshaCompareImg,
     uiAlt: "Samiksha 3-Candidate Compare"
@@ -56,7 +56,7 @@ const capabilityCards = [
     eyebrow: "Built-In Gatherly",
     eyebrowColor: "text-cyan-600",
     title: "Live Interviews & AI Summaries",
-    description: "Conduct interviews directly inside G A Hiresync with Gatherly transcriptions, AI summaries, and 1–10 Prashna scoring.",
+    description: "Built-in Gatherly video rooms inside G A Hiresync let teams schedule and conduct interviews in-app, delivering full transcriptions and an AI summary.",
     link: "/features/screening#feature-1",
     uiMockImage: gatherlyConductImg,
     uiAlt: "Gatherly Live Interviews and AI Summaries"
@@ -66,7 +66,7 @@ const capabilityCards = [
     eyebrow: "Agency–Client Network",
     eyebrowColor: "text-indigo-600",
     title: "Unique Partner Code Connections",
-    description: "Connect companies and recruitment agencies in seconds using verified unique partner codes.",
+    description: "Companies connect with agencies using unique partner codes, and agencies invite clients to collaborate and proceed to digital terms.",
     link: "/features/network#feature-0",
     uiMockImage: partnerConnectImg,
     uiAlt: "Unique Partner Code Connections"
@@ -76,7 +76,7 @@ const capabilityCards = [
     eyebrow: "Yuktha AI",
     eyebrowColor: "text-sky-600",
     title: "Digital T&C & Fee Negotiation",
-    description: "Negotiate commercial fees, payment terms, and replacement clauses digitally with Yuktha AI.",
+    description: "Yuktha helps agencies and organizations formalize fees, payment terms, and replacement clauses in one place with version tracking.",
     link: "/features/network#feature-0",
     uiMockImage: yukthaTcImg,
     uiAlt: "Yuktha Digital T&C Negotiation"
@@ -86,7 +86,7 @@ const capabilityCards = [
     eyebrow: "Post-Hire Control",
     eyebrowColor: "text-amber-600",
     title: "Strict Replacement SLA Tracking",
-    description: "Monitor candidate replacements strictly under agreed commercial terms and reopen mandates in one click.",
+    description: "Monitor post-hire candidate replacements strictly based on the agreed terms and conditions between agencies and enterprises.",
     link: "/features/billing#feature-1",
     uiMockImage: replacementTrackingImg,
     uiAlt: "Post-Hire Replacement Tracking"
@@ -96,7 +96,7 @@ const capabilityCards = [
     eyebrow: "AI Governance",
     eyebrowColor: "text-rose-600",
     title: "AI Credits Monitoring",
-    description: "Track how many AI credits your team spends and on which workflows with full usage visibility.",
+    description: "Track how many AI credits your team spends, which actions and agents consume them, and manage credit usage clearly.",
     link: "/features/billing#feature-1",
     uiMockImage: aiCreditsImg,
     uiAlt: "AI Credits Monitoring"
@@ -184,9 +184,9 @@ export const CoreFeatureShowcase = () => {
   }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 lg:mb-10 flex flex-col items-start text-left sm:items-center sm:text-center"><span className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3 inline-block">
                     Platform Architecture
                 </span><h2 className="text-[36px] sm:text-[36px] lg:text-[44px] font-semibold text-[#0B1120] tracking-tight leading-[1.14] text-left sm:text-center">
-                    Core Platform Capabilities.
+                    Everything your recruitment team needs
                 </h2><p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-xl sm:mx-auto! text-left sm:text-center">
-                    Six synchronized modules powering modern recruitment operations — from job requisition to verified post-hire settlement.
+                    Every tool your team needs from job creation and sourcing to interviews, onboarding, and post-hire tracking.
                 </p><div className="w-full flex items-center justify-center gap-3 mt-5"><button
     onClick={() => scrollByDirection(-1)}
     disabled={!canScrollLeft}

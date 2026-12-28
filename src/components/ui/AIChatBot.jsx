@@ -114,7 +114,7 @@ export const AIChatBot = () => {
     onClick={() => setIsOpen(!isOpen)}
     whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
-    className="w-14 h-14 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full flex items-center justify-center shadow-2xl relative"
+    className="w-14 h-14 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full flex items-center justify-center shadow-2xl relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
     aria-label="Toggle chat widget"
   ><AnimatePresence initial={false} mode="wait">{isOpen ? <motion.div
     key="close"

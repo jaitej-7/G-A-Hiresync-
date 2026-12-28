@@ -74,14 +74,14 @@ const HomePage = () => {
     /* 4. Core Features / Benefits (Carousel Cards) */
   }<CoreFeatureShowcase />{
     /* 6. Social Proof (Deep-Dive Testimonials & Metrics) */
-  }<Suspense fallback={<div className="h-[360px] bg-[#FAFAF9]" />}><AiAgentsSection /></Suspense><TestimonialsSection />{
+  }<Suspense fallback={<div className="h-[360px] bg-[#FAFAF9]" />}><AiAgentsSection /></Suspense>{
     /* 7. Connected Ecosystem & Integrations */
   }<Integrations />{
     /* 8. Final Call to Action (Closing Hero with Friction Removal) */
   }<PageCTA
     badge="Enterprise Talent Infrastructure"
-    title="Ready to automate your recruitment operations?"
-    description="Join forward-thinking recruitment agencies and enterprise talent leaders accelerating candidate placement velocity with calibrated scoring and zero-leak vaults."
+    title="Ready to hire with less chasing?"
+    description="Set up your workspace and see your pipeline in one place."
     primaryBtnText="Book Guided Demo"
     primaryBtnLink="/contact-us"
     secondaryBtnText="Sign up for free"

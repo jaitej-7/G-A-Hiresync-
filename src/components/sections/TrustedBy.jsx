@@ -85,43 +85,43 @@ export const TrustedBy = () => {
   }<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">{
     /* Left Column: Context & Editorial Copy */
   }<div className="lg:col-span-5 flex flex-col"><span className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 inline-block">
-                            Verified Placement Metrics
+                            Platform Architecture
                         </span><h2 className="text-[32px] font-semibold text-slate-900 tracking-normal leading-[1.2] mb-5 whitespace-nowrap">
                             Real Velocity. Zero Guesswork.</h2><p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
                             Unlike traditional staffing software where resumes disappear into email chains, G A Hiresync delivers complete visibility into vendor submissions, interview panel feedback, and audited placements.
                         </p><div className="space-y-4"><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
                                     Full audit trail from initial screening to offer rollout
                                 </span></div><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
-                                    Automated 90-day retention and replacement tracking
+                                    Replacement tracking governed by agreed terms and conditions
                                 </span></div><div className="flex items-start gap-3"><div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mt-0.5 border border-emerald-200 flex-shrink-0"><Icon icon="solar:check-circle-bold" className="text-sm" /></div><span className="text-xs sm:text-sm font-medium text-slate-700">
-                                    Zero duplicate submissions across recruitment vendors
+                                    Role-based portals keeping agency, client, and panelist data isolated
                                 </span></div></div></div>{
     /* Right Column: Bento Metric Grid on mobile, Floating Metric Grid on sm+ */
   }<div className="lg:col-span-7 bg-slate-50/60 border border-slate-100 rounded-3xl p-3.5 sm:p-8 lg:p-10 shadow-[0_4px_20px_rgba(15,23,42,0.02)]"><div className="grid grid-cols-2 gap-3 sm:gap-x-8 sm:gap-y-8"><CountUpMetric
-    numericTarget={250}
-    suffix="K+"
-    decimals={0}
-    label="Profiles Parsed & Scored"
-    change="+42% month-on-month"
-  /><CountUpMetric
-    numericTarget={99.2}
-    suffix="%"
-    decimals={1}
-    label="Joining Accuracy Rate"
-    change="verified offers"
-    isRightCol
-  /><CountUpMetric
-    numericTarget={4.8}
-    suffix="x"
-    decimals={1}
-    label="Faster Time-to-Placement"
-    change="vs legacy spreadsheets"
-  /><CountUpMetric
-    numericTarget={13}
+    numericTarget={11}
     suffix=""
     decimals={0}
-    label="Autonomous AI Agents"
-    change="synchronized triad"
+    label="Specialized AI Agents"
+    change="working across your workflow"
+  /><CountUpMetric
+    numericTarget={6}
+    suffix=""
+    decimals={0}
+    label="Role-Based Portals"
+    change="agency, client, recruiter & panel"
+    isRightCol
+  /><CountUpMetric
+    numericTarget={3}
+    suffix=""
+    decimals={0}
+    label="Collaborative JD Edits"
+    change="structured alignment per role"
+  /><CountUpMetric
+    numericTarget={100}
+    suffix="%"
+    decimals={0}
+    label="In-App Audit Trail"
+    change="from screening to replacement"
     isRightCol
   /></div></div></div></div></section>;
 };
