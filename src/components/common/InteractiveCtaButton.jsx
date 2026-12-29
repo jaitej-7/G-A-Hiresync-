@@ -51,6 +51,9 @@ export const InteractiveCtaButton = ({
     className="absolute -translate-x-5 transition-transform duration-300 group-hover:translate-x-0"
   /></span></motion.button>;
   if (to) {
+    if (to.startsWith("/app")) {
+      return <a href={to} className={fullWidth ? "block w-full" : "inline-block"} aria-label={ariaLabel}>{buttonElement}</a>;
+    }
     return <Link to={to} className={fullWidth ? "block w-full" : "inline-block"} aria-label={ariaLabel}>{buttonElement}</Link>;
   }
   return buttonElement;

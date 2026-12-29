@@ -1,22 +1,75 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SEOHead } from "../components/common/SEOHead";
 import { PageCTA } from "../components/common/PageCTA";
 const PricingPage = () => {
+  const navigate = useNavigate();
   const [isYearly, setIsYearly] = useState(true);
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const [selectedPlanName, setSelectedPlanName] = useState("Business");
+  const [planAddedToCart, setPlanAddedToCart] = useState(false);
+  const [addonQty, setAddonQty] = useState({});
+  const addonCatalog = [
+    { id: "credits-1k", title: "1,000 AI Credits", unitPrice: 200, unitLabel: "₹200 / pack", desc: "₹2 per 10 credits • Sprint burst top-up" },
+    { id: "recruiter", title: "Extra Recruiter Seat", unitPrice: 50, unitLabel: "₹50 / recruiter", desc: "Add extra recruiter seats on demand" },
+    { id: "job", title: "Active Job Slot", unitPrice: 30, unitLabel: "₹30 / job", desc: "Expand active job slots beyond your base tier limit" },
+    { id: "linkedin", title: "LinkedIn Post", unitPrice: 5, unitLabel: "₹5 / post", desc: "Expand monthly LinkedIn job postings beyond your base tier" },
+    { id: "email", title: "Commercial Mail", unitPrice: 2, unitLabel: "₹2 / email", desc: "High-volume candidate & client email outreach" },
+    { id: "whatsapp", title: "WhatsApp Message", unitPrice: 1.5, unitLabel: "₹1.50 / msg", desc: "Automated WhatsApp candidate messaging & reminders" },
+    { id: "sms", title: "SMS Message", unitPrice: 1.5, unitLabel: "₹1.50 / msg", desc: "Automated SMS candidate alerts & updates" },
+    { id: "storage", title: "Resume Storage (1 GB)", unitPrice: 10, unitLabel: "₹10 / GB", desc: "Expand your private agency resume vault capacity" }
+  ];
+  const updateQty = (id, delta) => {
+    setAddonQty((prev) => ({
+      ...prev,
+      [id]: Math.max(0, (prev[id] || 0) + delta)
+    }));
+  };
+  const selectedAddons = addonCatalog
+    .filter((a) => (addonQty[a.id] || 0) > 0)
+    .map((a) => ({ ...a, qty: addonQty[a.id] }));
+  const addonsTotal = selectedAddons.reduce((sum, a) => sum + a.qty * a.unitPrice, 0);
+  const basePlanPrice = !planAddedToCart
+    ? 0
+    : selectedPlanName === "Standard"
+      ? isYearly ? 34499 : 2999
+      : selectedPlanName === "Business"
+        ? isYearly ? 56999 : 4999
+        : 0;
+  const handleCheckout = () => {
+    const payload = {
+      planName: planAddedToCart ? selectedPlanName : "Add-ons Only",
+      billingCycle: !planAddedToCart ? "One-time add-ons" : isYearly ? "Annual (one-time)" : "Monthly",
+      planPrice: basePlanPrice,
+      addons: selectedAddons
+    };
+    try {
+      sessionStorage.setItem("hiresync_checkout", JSON.stringify(payload));
+    } catch {}
+    const isAuthenticated = Boolean(
+      localStorage.getItem("token") ||
+        localStorage.getItem("access_token") ||
+        sessionStorage.getItem("token")
+    );
+    if (!isAuthenticated) {
+      window.location.href = "/app#login?redirect=/checkout";
+      return;
+    }
+    navigate("/checkout", { state: payload });
+  };
   const plans = [
     {
       name: "Freemium",
       price: "0",
       billingPeriod: "/mo",
-      billingSubtext: "Free forever, 50 AI credits / mo",
+      billingSubtext: "Monthly only • 1,000 AI credits",
       description: "Solo recruiters and early-stage teams testing the platform.",
       features: [
-        "Up to 2 team seats & 2 active jobs",
-        "Basic Candidate Pipeline & Resume Bank (up to 250 resumes)",
+        "Roles: All 6 Role Portals (Agency, Client, Recruiter, Interviewer, Candidate, Accountant)",
+        "Up to 2 active jobs & Resume Bank (up to 250 resumes)",
         "50 AI credits / mo (try Generative JD & Smart Search)",
         "Standard Email notifications",
         "Upgrade or buy Top-Up Packs anytime without losing data"
@@ -26,36 +79,36 @@ const PricingPage = () => {
       highlight: false
     },
     {
-      name: "Starter",
-      price: isYearly ? "3,999" : "4,999",
-      billingPeriod: "/seat/mo",
-      billingSubtext: isYearly ? "billed annually, 500 AI credits / mo" : "billed monthly, 500 AI credits / mo",
+      name: "Standard",
+      price: isYearly ? "2,875" : "2,999",
+      billingPeriod: "/mo",
+      billingSubtext: isYearly ? "billed ₹34,499/yr one-time • 7,500 AI credits" : "billed monthly • 7,500 AI credits",
       description: "Boutique agencies and small hiring teams up to 5 seats.",
       features: [
-        "Up to 5 team seats & 10 active jobs",
-        "Core Pipeline, Centralized Resume Bank & Automatic Deduplication",
-        "Generative JD & PDF/Word JD Parsing",
-        "Plain-English Smart Search",
-        "In-App Support Ticketing & Real-Time Chat"
+        "Roles: All 6 Role Portals (Agency, Client, Recruiter, Interviewer, Candidate, Accountant)",
+        "Up to 10 active jobs, Resume Bank & Automatic Deduplication",
+        "Generative JD (Sarathi) & PDF/Word JD Parsing",
+        "Plain-English Smart Search (Drishti)",
+        "In-App Support Ticketing (G A GRID) & Real-Time Chat"
       ],
       cta: "Start 14-Day Trial",
       ctaLink: "/app#signup",
       highlight: false
     },
     {
-      name: "Professional",
+      name: "Business",
       badge: "Most Popular",
-      price: isYearly ? "9,999" : "12,499",
-      billingPeriod: "/seat/mo",
-      billingSubtext: isYearly ? "billed annually, 2,500 AI credits / mo" : "billed monthly, 2,500 AI credits / mo",
+      price: isYearly ? "4,750" : "4,999",
+      billingPeriod: "/mo",
+      billingSubtext: isYearly ? "billed ₹56,999/yr one-time • 12,500 AI credits" : "billed monthly • 12,500 AI credits",
       description: "Scaling staffing agencies and multi-client recruiting teams.",
       features: [
+        "Roles: All 6 Role Portals (Agency, Client, Recruiter, Interviewer, Candidate, Accountant)",
         "Unlimited active jobs & client organizations",
-        "All 6 Role Portals (Agency, Client, Recruiter, Interviewer, Candidate, Accountant)",
         "Manager & Bulk AI Credit Allotment",
-        "AI Fitment, Joining Probability, Rejection Analysis & LinkedIn Sourcing",
-        "Agency–Client T&C Management, Edit Requests & Multi-Role Invoicing",
-        "Candidate Reconfirmations & Replacement SLA Tracking"
+        "AI Fitment (Pratibha), Prashna Skill Scoring, Samiksha Compare & LinkedIn Sourcing (Anvesha)",
+        "Agency–Client T&C (Yuktha), Edit Requests (up to 3) & Multi-Role Invoicing",
+        "Candidate Reconfirmations, Gatherly & Replacement Tracking"
       ],
       cta: "Start 14-Day Free Trial",
       ctaLink: "/app#signup",
@@ -184,7 +237,7 @@ const PricingPage = () => {
                                     Save 20%
                                 </span></span></motion.div></div>{
     /* Pricing Cards Grid: Exactly aligned heights and button baselines */
-  }<div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-stretch">{plans.map((plan, idx) => <motion.div
+  }<div className={`grid grid-cols-1 ${isYearly ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-8 items-stretch`}>{(isYearly ? plans.filter((p) => p.name !== "Freemium") : plans).map((plan, idx) => <motion.div
     key={plan.name}
     initial={{ opacity: 0, y: 24 }}
     animate={{ opacity: 1, y: 0 }}
@@ -198,7 +251,21 @@ const PricingPage = () => {
     /* Price block */
   }<div className="mb-5 flex flex-col justify-center"><div className="flex items-baseline gap-1.5"><span className="text-[32px] font-semibold tracking-tight text-neutral-900 leading-[1.2]">{plan.price === "Custom" ? plan.price : `₹${plan.price}`}</span>{plan.billingPeriod && <span className="text-sm font-medium text-neutral-500">{plan.billingPeriod}</span>}</div><div className="text-xs text-neutral-400 font-medium mt-1.5">{plan.billingSubtext}</div></div></div>{
     /* Call to action button: aligned along exact horizontal baseline */
-  }<div className="pt-2 mt-auto"><Link to={plan.ctaLink} className="block w-full"><button className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" className="text-base" /></button></Link></div></motion.div>)}</div>{
+  }<div className="pt-2 mt-auto">{(plan.name === "Standard" || plan.name === "Business") ? (
+    <button
+      type="button"
+      onClick={() => {
+        setSelectedPlanName(plan.name);
+        setPlanAddedToCart(true);
+      }}
+      className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}
+    >
+      <span>{planAddedToCart && selectedPlanName === plan.name ? "Added to Cart ✓" : plan.cta}</span>
+      <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="text-base" />
+    </button>
+  ) : (
+    <Link to={plan.ctaLink} className="block w-full"><button className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" aria-hidden="true" className="text-base" /></button></Link>
+  )}</div></motion.div>)}</div>{
     /* ============================================================== */
   }{
   /* 4-TIER FEATURE COMPARISON TABLE (OORWIN-STYLE)                 */
@@ -219,37 +286,66 @@ const PricingPage = () => {
           <tr className="border-b border-neutral-200 bg-neutral-50/80 text-xs font-bold uppercase tracking-wider text-neutral-500">
             <th className="py-4 px-5">Feature</th>
             <th className="py-4 px-4 text-center">Freemium</th>
-            <th className="py-4 px-4 text-center">Starter</th>
-            <th className="py-4 px-4 text-center text-accent-10">Professional</th>
+            <th className="py-4 px-4 text-center">Standard</th>
+            <th className="py-4 px-4 text-center text-accent-10">Business</th>
             <th className="py-4 px-4 text-center">Enterprise</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-neutral-200/70 text-sm text-neutral-700">
           {[
-            ["Team Seats", "Up to 2", "Up to 5", "Unlimited", "Unlimited"],
-            ["Active Jobs", "Up to 2", "Up to 10", "Unlimited", "Unlimited"],
-            ["AI Credits / mo", "50", "500", "2,500", "Custom Pool"],
-            ["Resume Bank & Deduplication", "Up to 250", "✓", "✓", "Isolated Vault"],
-            ["Generative JD & Parsing", "✓", "✓", "✓", "✓"],
-            ["Smart Search (Drishti)", "✓", "✓", "✓", "✓"],
-            ["All 6 Role Portals", "—", "—", "✓", "✓"],
-            ["AI Fitment Score (Pratibha)", "—", "—", "✓", "✓"],
-            ["Agency–Client T&C & Invoicing", "—", "—", "✓", "✓"],
-            ["In-App Support & Chat", "—", "✓", "✓", "✓"],
-            ["SSO / SAML & Custom Webhooks", "—", "—", "Add-On", "✓"]
-          ].map(([label, f, s, p, e], idx) => (
-            <tr key={idx} className="hover:bg-neutral-50/60 transition-colors">
-              <td className="py-4 px-5 font-semibold text-neutral-900">{label}</td>
-              {[f, s, p, e].map((val, cIdx) => (
-                <td
-                  key={cIdx}
-                  className={`py-4 px-4 text-center ${val === "✓" ? "text-emerald-600 font-bold text-base" : val === "—" ? "text-neutral-300" : "text-neutral-700 font-medium"} ${cIdx === 2 ? "bg-blue-50/30" : ""}`}
-                >
-                  {val}
-                </td>
-              ))}
-            </tr>
-          ))}
+            {
+              category: "Workspace & Quotas",
+              rows: [
+                ["Role Access", "All 6 Role Portals", "All 6 Role Portals", "All 6 Role Portals", "All 6 + Custom RBAC"],
+                ["AI Credits", "1,000", "7,500", "12,500", "Custom"],
+                ["Active Jobs", "2", "15", "30", "Custom"],
+                ["Team Recruiters", "2", "5", "10", "Custom"],
+                ["Storage", "512 MB", "10,240 MB (10 GB)", "20,480 MB (20 GB)", "Custom"]
+              ]
+            },
+            {
+              category: "Sourcing & Talent",
+              rows: [
+                ["Job Board Posting Access", "✓", "✓", "✓", "✓"],
+                ["Resume Bank", "✓", "✓", "✓", "✓"],
+                ["LinkedIn Posts", "—", "100", "250", "Custom"]
+              ]
+            },
+            {
+              category: "Collaboration & Interviews",
+              rows: [
+                ["In-App Chat", "✓", "✓", "✓", "✓"],
+                ["Meeting (Gatherly)", "—", "✓", "✓", "✓"]
+              ]
+            },
+            {
+              category: "Outreach & Messaging",
+              rows: [
+                ["Commercial Mails (Notify Candidate)", "—", "1,500", "2,500", "Custom"],
+                ["WhatsApp Messages", "—", "100", "150", "Custom"],
+                ["SMS Messages", "—", "50", "100", "Custom"]
+              ]
+            }
+          ].flatMap((group) => [
+            <tr key={group.category} className="bg-neutral-50/90">
+              <td colSpan={5} className="py-2.5 px-5 text-[11px] font-bold uppercase tracking-wider text-neutral-500">
+                {group.category}
+              </td>
+            </tr>,
+            ...group.rows.map(([label, f, s, p, e], idx) => (
+              <tr key={`${group.category}-${idx}`} className="hover:bg-neutral-50/60 transition-colors">
+                <td className="py-4 px-5 font-semibold text-neutral-900">{label}</td>
+                {[f, s, p, e].map((val, cIdx) => (
+                  <td
+                    key={cIdx}
+                    className={`py-4 px-4 text-center ${val === "✓" ? "text-emerald-600 font-bold text-base" : val === "—" ? "text-neutral-300" : "text-neutral-700 font-medium"} ${cIdx === 2 ? "bg-blue-50/30" : ""}`}
+                  >
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))
+          ])}
         </tbody>
       </table>
     </div>
@@ -264,40 +360,82 @@ const PricingPage = () => {
       <p className="text-neutral-500 text-sm max-w-2xl mx-auto">
         All top-ups are additive. Existing application information, candidate history, and pipeline data are never altered or reset.
       </p>
+      <p className="text-xs font-semibold text-accent-10 mt-2">
+        Note: All add-ons remain active until your active base plan expires.
+      </p>
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {[
-        { title: "1,000 AI Credits", price: "₹1,499", desc: "Sprint burst top-up (Cards, UPI, Netbanking)", cta: "Buy Pack", to: "/app#signup" },
-        { title: "5,000 AI Credits", price: "₹6,499", desc: "Active multi-role hiring pack", cta: "Buy Pack", to: "/app#signup" },
-        { title: "35,000 AI Credits", price: "₹34,999", desc: "High-volume agency & enterprise sourcing", cta: "Buy Pack", to: "/app#signup" },
-        { title: "Team Strength (Seat)", price: isYearly ? "₹3,999 / seat / mo" : "₹4,999 / seat / mo", desc: "Add extra recruiter, interviewer, or accountant seats on demand", cta: "Add Seats", to: "/app#signup" },
-        { title: "Active Jobs", price: "On-demand", desc: "Expand active job slots beyond your base tier limit", cta: "Get Pack", to: "/app#signup" },
-        { title: "Bulk Emails", price: "On-demand", desc: "High-volume candidate & client email outreach packs", cta: "Get Pack", to: "/app#signup" },
-        { title: "WhatsApp & SMS", price: "On-demand", desc: "Automated candidate messaging, reminders & reconfirmations", cta: "Get Pack", to: "/app#signup" },
-        { title: "Resume Storage", price: "On-demand", desc: "Expand your private agency resume vault capacity", cta: "Get Pack", to: "/app#signup" },
-        { title: "Interviewers Storage", price: "On-demand", desc: "Additional storage for interview recordings & transcriptions", cta: "Get Pack", to: "/app#signup" }
-      ].map((addon, idx) => (
-        <div
-          key={idx}
-          className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-2xs hover:border-blue-200 hover:shadow-md transition-all flex flex-col justify-between"
-        >
-          <div>
-            <h3 className="text-base font-bold text-neutral-900 mb-1.5">{addon.title}</h3>
-            <p className="text-xs text-neutral-500 leading-relaxed mb-4">{addon.desc}</p>
+      {addonCatalog.map((addon) => {
+        const qty = addonQty[addon.id] || 0;
+        return (
+          <div
+            key={addon.id}
+            className={`bg-white rounded-2xl border p-5 shadow-2xs transition-all flex flex-col justify-between ${qty > 0 ? "border-accent-10 ring-1 ring-accent-10/20" : "border-neutral-200/80 hover:border-blue-200"}`}
+          >
+            <div>
+              <h3 className="text-base font-bold text-neutral-900 mb-1.5">{addon.title}</h3>
+              <p className="text-xs text-neutral-500 leading-relaxed mb-4">{addon.desc}</p>
+            </div>
+            <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-accent-10">
+                {qty > 0 ? `₹${(qty * addon.unitPrice).toLocaleString("en-IN")}` : addon.unitLabel}
+              </span>
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => updateQty(addon.id, -1)}
+                  disabled={qty === 0}
+                  aria-label={`Decrease ${addon.title}`}
+                  className="w-7 h-7 rounded-lg border border-neutral-200 text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 text-sm font-bold cursor-pointer"
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  min={0}
+                  value={qty}
+                  aria-label={`${addon.title} quantity`}
+                  onChange={(e) => {
+                    const val = Math.max(0, parseInt(e.target.value || "0", 10) || 0);
+                    setAddonQty((prev) => ({ ...prev, [addon.id]: val }));
+                  }}
+                  className="w-12 text-center text-xs font-bold text-neutral-900 border border-neutral-200 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-accent-10/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => updateQty(addon.id, 1)}
+                  aria-label={`Increase ${addon.title}`}
+                  className="w-7 h-7 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-sm font-bold cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-accent-10">{addon.price}</span>
-            <Link
-              to={addon.to}
-              className="px-3 py-1.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-semibold transition-colors"
-            >
-              {addon.cta}
-            </Link>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
+
+    {(planAddedToCart || selectedAddons.length > 0) && createPortal(
+      <div className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[calc(100%-2rem)] bg-white text-neutral-900 rounded-full px-4 py-2 shadow-xl ring-1 ring-black/5 border border-accent-10/30 flex items-center gap-3.5">
+        <Icon icon="solar:bag-4-bold-duotone" aria-hidden="true" className="text-lg text-accent-10 shrink-0" />
+        <div className="flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap">
+          <span className="font-semibold text-neutral-900">{planAddedToCart ? selectedPlanName : "Add-ons Only"}</span>
+          <span className="text-neutral-500">+{selectedAddons.length} add-on{selectedAddons.length > 1 ? "s" : ""}</span>
+          <span className="text-neutral-300">•</span>
+          <span className="font-bold text-neutral-900">₹{(basePlanPrice + addonsTotal).toLocaleString("en-IN")}</span>
+        </div>
+        <button
+          type="button"
+          onClick={handleCheckout}
+          className="px-4 py-1.5 rounded-full bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+        >
+          Checkout →
+        </button>
+      </div>,
+      document.body
+    )}
   </div>{
     /* PRICING FAQ ACCORDION                                          */
   }{

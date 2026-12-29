@@ -37,7 +37,7 @@ export const HeroAiInfrastructure = () => {
     /* 3. Interactive Focal CTA Button */
   }<div
     className="flex flex-row items-center justify-center gap-4 mb-6 sm:mb-8"
-  ><InteractiveCtaButton to="/app#signup" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><Link
+  ><InteractiveCtaButton to="/app#login" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><Link
     to="/contact-us"
     className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium transition-colors whitespace-nowrap"
   >Book Demo</Link></div></div>{
