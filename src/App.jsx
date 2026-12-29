@@ -14,6 +14,7 @@ const ContactUsPage = lazy(() => import("./pages/ContactUsPage"));
 const FAQsPage = lazy(() => import("./pages/FAQsPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
+const StandalonePlansPage = lazy(() => import("./pages/StandalonePlansPage"));
 const ComingSoonPage = lazy(() => import("./pages/ComingSoonPage"));
 const DynamicPage = lazy(() => import("./pages/DynamicPage"));
 const SolutionPage = lazy(() => import("./pages/SolutionPage"));
@@ -38,7 +39,7 @@ const PlatformRedirect = () => {
 };
 const App = () => {
   const location = useLocation();
-  const isComingSoonPage = location.pathname === "/coming-soon";
+  const isComingSoonPage = location.pathname === "/coming-soon" || location.pathname === "/plans";
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
@@ -64,7 +65,7 @@ const App = () => {
   }, []);
   return <SceneLayout
     backgroundLayer={<AnimatedBackground />}
-    uiLayer={<><ScrollToTop />{!isComingSoonPage && <Navbar />}<main className="flex-grow"><Suspense fallback={<LoadingScreen />}><Routes><Route path="/" element={<HomePage />} /><Route path="/careers" element={<JobBoardPage />} /><Route path="/careers/:id" element={<JobDetailPage />} /><Route path="/jobs/:id" element={<Navigate to="/careers" replace />} /><Route path="/jobs" element={<Navigate to="/careers" replace />} /><Route path="/careers/jobs" element={<Navigate to="/careers" replace />} /><Route path="/about" element={<AboutPage />} /><Route path="/ai-agents" element={<DynamicPage forcedSlug="ai-agents" />} /><Route path="/contact-us" element={<ContactUsPage />} /><Route path="/faqs" element={<FAQsPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/blog/:slug" element={<BlogPostPage />} /><Route path="/pricing" element={<PricingPage />} /><Route path="/checkout" element={<CheckoutPage />} /><Route path="/integrations" element={<DynamicPage forcedSlug="integrations" />} /><Route path="/features" element={<Navigate to="/features/jobs" replace />} /><Route path="/coming-soon" element={<ComingSoonPage />} /><Route path="/features/:slug" element={<DynamicPage type="platform" />} /><Route path="/platform/:slug" element={<PlatformRedirect />} /><Route path="/solutions/:slug" element={<SolutionPage />} /><Route path="/industries/:slug" element={<SolutionPage />} /><Route path="/resources/:slug" element={<ResourcePage />} /><Route path="/compare" element={<Navigate to="/features/screening" replace />} /><Route path="/compare/:slug" element={<Navigate to="/features/screening" replace />} /><Route path="/book-demo" element={<Navigate to="/contact-us" replace />} />{
+    uiLayer={<><ScrollToTop />{!isComingSoonPage && <Navbar />}<main className="flex-grow"><Suspense fallback={<LoadingScreen />}><Routes><Route path="/" element={<HomePage />} /><Route path="/careers" element={<JobBoardPage />} /><Route path="/careers/:id" element={<JobDetailPage />} /><Route path="/jobs/:id" element={<Navigate to="/careers" replace />} /><Route path="/jobs" element={<Navigate to="/careers" replace />} /><Route path="/careers/jobs" element={<Navigate to="/careers" replace />} /><Route path="/about" element={<AboutPage />} /><Route path="/ai-agents" element={<DynamicPage forcedSlug="ai-agents" />} /><Route path="/contact-us" element={<ContactUsPage />} /><Route path="/faqs" element={<FAQsPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/blog/:slug" element={<BlogPostPage />} /><Route path="/pricing" element={<PricingPage />} /><Route path="/plans" element={<StandalonePlansPage />} /><Route path="/checkout" element={<CheckoutPage />} /><Route path="/integrations" element={<DynamicPage forcedSlug="integrations" />} /><Route path="/features" element={<Navigate to="/features/jobs" replace />} /><Route path="/coming-soon" element={<ComingSoonPage />} /><Route path="/features/:slug" element={<DynamicPage type="platform" />} /><Route path="/platform/:slug" element={<PlatformRedirect />} /><Route path="/solutions/:slug" element={<SolutionPage />} /><Route path="/industries/:slug" element={<SolutionPage />} /><Route path="/resources/:slug" element={<ResourcePage />} /><Route path="/compare" element={<Navigate to="/features/screening" replace />} /><Route path="/compare/:slug" element={<Navigate to="/features/screening" replace />} /><Route path="/book-demo" element={<Navigate to="/contact-us" replace />} />{
       /* Redirects for auth routes to DashboardApp */
     }<Route path="/login" element={<Navigate to="/app#login" replace />} /><Route path="/signup" element={<Navigate to="/app#signup" replace />} /><Route path="/agency-onboarding" element={<Navigate to="/app#agency-onboarding" replace />} /><Route path="/client-onboarding" element={<Navigate to="/app#client-onboarding" replace />} /><Route path="/showcase" element={<Navigate to="/app#showcase" replace />} />{
       /* Policy pages */
