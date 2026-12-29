@@ -55,7 +55,7 @@ const PricingPage = () => {
         sessionStorage.getItem("token")
     );
     if (!isAuthenticated) {
-      window.location.href = "/app#login?redirect=/checkout";
+      window.location.href = "/app#login?tab=plans?redirect=/checkout";
       return;
     }
     navigate("/checkout", { state: payload });
@@ -251,21 +251,7 @@ const PricingPage = () => {
     /* Price block */
   }<div className="mb-5 flex flex-col justify-center"><div className="flex items-baseline gap-1.5"><span className="text-[32px] font-semibold tracking-tight text-neutral-900 leading-[1.2]">{plan.price === "Custom" ? plan.price : `₹${plan.price}`}</span>{plan.billingPeriod && <span className="text-sm font-medium text-neutral-500">{plan.billingPeriod}</span>}</div><div className="text-xs text-neutral-400 font-medium mt-1.5">{plan.billingSubtext}</div></div></div>{
     /* Call to action button: aligned along exact horizontal baseline */
-  }<div className="pt-2 mt-auto">{(plan.name === "Standard" || plan.name === "Business") ? (
-    <button
-      type="button"
-      onClick={() => {
-        setSelectedPlanName(plan.name);
-        setPlanAddedToCart(true);
-      }}
-      className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}
-    >
-      <span>{planAddedToCart && selectedPlanName === plan.name ? "Added to Cart ✓" : plan.cta}</span>
-      <Icon icon="solar:arrow-right-linear" aria-hidden="true" className="text-base" />
-    </button>
-  ) : (
-    <Link to={plan.ctaLink} className="block w-full"><button className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" aria-hidden="true" className="text-base" /></button></Link>
-  )}</div></motion.div>)}</div>{
+  }<div className="pt-2 mt-auto"><a href={plan.name === "Enterprise" ? "/contact-us" : "/app#login?tab=plans"} className="block w-full"><button className={`w-full h-12 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs ${plan.highlight ? "bg-accent-10 text-white hover:bg-accent-hover-10 shadow-blue-500/25 shadow-md hover:shadow-lg" : "bg-accent-10 text-white hover:bg-accent-hover-10"}`}><span>{plan.cta}</span><Icon icon="solar:arrow-right-linear" aria-hidden="true" className="text-base" /></button></a></div></motion.div>)}</div>{
     /* ============================================================== */
   }{
   /* 4-TIER FEATURE COMPARISON TABLE (OORWIN-STYLE)                 */
@@ -357,7 +343,7 @@ const PricingPage = () => {
       <h2 className="text-[28px] sm:text-[32px] font-bold text-neutral-900 tracking-tight mb-2">
         Add-On Monetization &amp; Top-Up Packs
       </h2>
-      <p className="text-neutral-500 text-sm max-w-2xl mx-auto">
+      <p className="text-neutral-500 text-sm text-center">
         All top-ups are additive. Existing application information, candidate history, and pipeline data are never altered or reset.
       </p>
       <p className="text-xs font-semibold text-accent-10 mt-2">
@@ -366,76 +352,27 @@ const PricingPage = () => {
     </div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      {addonCatalog.map((addon) => {
-        const qty = addonQty[addon.id] || 0;
-        return (
-          <div
-            key={addon.id}
-            className={`bg-white rounded-2xl border p-5 shadow-2xs transition-all flex flex-col justify-between ${qty > 0 ? "border-accent-10 ring-1 ring-accent-10/20" : "border-neutral-200/80 hover:border-blue-200"}`}
-          >
-            <div>
-              <h3 className="text-base font-bold text-neutral-900 mb-1.5">{addon.title}</h3>
-              <p className="text-xs text-neutral-500 leading-relaxed mb-4">{addon.desc}</p>
-            </div>
-            <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-accent-10">
-                {qty > 0 ? `₹${(qty * addon.unitPrice).toLocaleString("en-IN")}` : addon.unitLabel}
-              </span>
-              <div className="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => updateQty(addon.id, -1)}
-                  disabled={qty === 0}
-                  aria-label={`Decrease ${addon.title}`}
-                  className="w-7 h-7 rounded-lg border border-neutral-200 text-neutral-700 hover:bg-neutral-100 disabled:opacity-40 text-sm font-bold cursor-pointer"
-                >
-                  −
-                </button>
-                <input
-                  type="number"
-                  min={0}
-                  value={qty}
-                  aria-label={`${addon.title} quantity`}
-                  onChange={(e) => {
-                    const val = Math.max(0, parseInt(e.target.value || "0", 10) || 0);
-                    setAddonQty((prev) => ({ ...prev, [addon.id]: val }));
-                  }}
-                  className="w-12 text-center text-xs font-bold text-neutral-900 border border-neutral-200 rounded-lg py-1 focus:outline-none focus:ring-2 focus:ring-accent-10/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => updateQty(addon.id, 1)}
-                  aria-label={`Increase ${addon.title}`}
-                  className="w-7 h-7 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-sm font-bold cursor-pointer"
-                >
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-
-    {(planAddedToCart || selectedAddons.length > 0) && createPortal(
-      <div className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[calc(100%-2rem)] bg-white text-neutral-900 rounded-full px-4 py-2 shadow-xl ring-1 ring-black/5 border border-accent-10/30 flex items-center gap-3.5">
-        <Icon icon="solar:bag-4-bold-duotone" aria-hidden="true" className="text-lg text-accent-10 shrink-0" />
-        <div className="flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap">
-          <span className="font-semibold text-neutral-900">{planAddedToCart ? selectedPlanName : "Add-ons Only"}</span>
-          <span className="text-neutral-500">+{selectedAddons.length} add-on{selectedAddons.length > 1 ? "s" : ""}</span>
-          <span className="text-neutral-300">•</span>
-          <span className="font-bold text-neutral-900">₹{(basePlanPrice + addonsTotal).toLocaleString("en-IN")}</span>
-        </div>
-        <button
-          type="button"
-          onClick={handleCheckout}
-          className="px-4 py-1.5 rounded-full bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+      {addonCatalog.map((addon) => (
+        <div
+          key={addon.id}
+          className="bg-white rounded-2xl border border-neutral-200/80 p-5 shadow-2xs hover:border-blue-200 transition-all flex flex-col justify-between"
         >
-          Checkout →
-        </button>
-      </div>,
-      document.body
-    )}
+          <div>
+            <h3 className="text-base font-bold text-neutral-900 mb-1.5">{addon.title}</h3>
+            <p className="text-xs text-neutral-500 leading-relaxed mb-4">{addon.desc}</p>
+          </div>
+          <div className="pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-accent-10">{addon.unitLabel}</span>
+            <a
+              href="/app#login?tab=plans"
+              className="px-3 py-1.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              Get in App
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
   </div>{
     /* PRICING FAQ ACCORDION                                          */
   }{

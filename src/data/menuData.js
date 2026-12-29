@@ -764,9 +764,11 @@ export const menuData = {
       {
         slug: "recruitment-vendors",
         title: "For Recruitment Vendors",
+        seoTitle: "Recruitment Agency Software for Vendors | G A Hiresync",
+        seoDescription: "Manage clients, terms, sourcing, screening and replacements in one recruitment agency software. Book a guided G A Hiresync walkthrough today.",
         badge: "Agency & Headhunters",
-        headline: "Run your agency pipeline in one workspace",
-        subheadline: "Connect with enterprise clients via partner invites, lock digital T&C with Yuktha, allocate jobs with Yogya, and track candidates from sourcing to post-hire replacement.",
+        headline: "Recruitment Agency Software That Runs Your Pipeline in One Workspace",
+        subheadline: "Connect with enterprise clients, agree terms, assign mandates and track every candidate from sourcing to post-hire replacement. Built for recruitment agencies and headhunters.",
         description: "Monetize talent pools, accelerate candidate submissions, and automate placement milestone collections.",
         icon: "solar:buildings-3-bold-duotone",
         stats: [
@@ -827,9 +829,9 @@ export const menuData = {
           }
         ],
         workflowSteps: [
-          { step: "01", title: "Connect & Lock Terms", description: "Onboard enterprise clients, formalize fee structures and replacement clauses with Yuktha, and route mandates via Yogya.", icon: "solar:lock-keyhole-bold" },
-          { step: "02", title: "Source & Calibrate", description: "Discover passive talent with Anvesha, query your private vault with Drishti, and rank finalists using Pratibha and Samiksha.", icon: "solar:magnifer-bold" },
-          { step: "03", title: "Deliver & Govern Post-Hire", description: "Manage interview stages through Joined, re-engage past applicants via email when jobs reopen, centralize document verification, and enforce replacement terms.", icon: "solar:check-circle-bold" }
+          { step: "01", title: "Connect and agree terms", description: "Invite enterprise clients, formalize fees and replacement clauses with Yuktha and assign mandates with Yogya.", icon: "solar:lock-keyhole-bold" },
+          { step: "02", title: "Source and shortlist", description: "Find passive talent with Anvesha, search your private resume bank with Drishti and assess finalists with Pratibha and Samiksha.", icon: "solar:magnifer-bold" },
+          { step: "03", title: "Deliver and manage post-hire", description: "Track interview stages to Joined, re-engage past applicants when jobs reopen, collect documents and manage replacements.", icon: "solar:check-circle-bold" }
         ],
         featureCards: [
           {
@@ -875,9 +877,11 @@ export const menuData = {
       {
         slug: "enterprises",
         title: "For Enterprise Talent Teams",
+        seoTitle: "Vendor Management for Hiring Teams | G A Hiresync",
+        seoDescription: "Manage every recruitment agency in one workspace. Compare candidates, track hiring stages and monitor replacements. Book a G A Hiresync walkthrough.",
         badge: "In-House TA & HR Leaders",
-        headline: "Orchestrate every vendor in one workspace",
-        subheadline: "Eliminate fragmented email submissions, subjective recruiter bias, and delayed interviews. Benchmark multiple agencies side-by-side with calibrated criteria and explainable candidate match scores.",
+        headline: "Manage Every Recruitment Vendor in One Workspace",
+        subheadline: "Replace scattered email submissions and delayed interviews with one view of your agencies, candidates and hiring stages. Built for in-house talent acquisition and HR leaders.",
         description: "Calibrate job requirements, benchmark multiple vendors, and shortlist top talent in record time.",
         icon: "solar:city-bold-duotone",
         stats: [
@@ -908,9 +912,9 @@ export const menuData = {
           }
         ],
         workflowSteps: [
-          { step: "01", title: "Draft & Connect Partners", description: "Build calibrated JDs in minutes with Sarathi and connect with recruitment agencies via unique partner codes.", icon: "solar:plain-bold" },
-          { step: "02", title: "Compare & Interview", description: "Review Pratibha fitment scores, Samiksha 3-candidate comparisons, and Gatherly AI interview summaries.", icon: "solar:magnifer-bold" },
-          { step: "03", title: "Hire, Collect & Monitor", description: "Track every stage through Joined, collect onboarding documents, and monitor replacement terms in one place.", icon: "solar:calendar-date-bold" }
+          { step: "01", title: "Draft and connect", description: "Create job descriptions in minutes with Sarathi and connect with agencies using unique partner codes.", icon: "solar:plain-bold" },
+          { step: "02", title: "Compare and interview", description: "Review Pratibha fitment scores, Samiksha three-candidate comparisons and Gatherly AI interview summaries.", icon: "solar:magnifer-bold" },
+          { step: "03", title: "Hire, collect and monitor", description: "Track every stage to Joined, collect onboarding documents and monitor replacement terms.", icon: "solar:calendar-date-bold" }
         ],
         featureCards: [
           {
@@ -945,16 +949,22 @@ export const menuData = {
           },
           {
             question: "Can our existing ATS (Greenhouse, Lever, Workday) sync with G A Hiresync?",
-            answer: "Yes. G A Hiresync acts as the intelligent multi-vendor management and screening layer, pushing shortlisted finalists and panel scorecards into your core HRIS/ATS via secure enterprise webhooks."
+            answer: "Contact our team about your ATS before you buy. We will confirm what can be connected and how."
+          },
+          {
+            question: "Does AI decide whom to hire?",
+            answer: "No. Match scores and comparisons support your panel, and your team makes the decision."
           }
         ]
       },
       {
         slug: "interviewers",
         title: "For Interviewers & Hiring Panels",
+        seoTitle: "Structured Interview Software for Panels | G A Hiresync",
+        seoDescription: "Give interview panels one workspace for schedules, resumes, live Gatherly interviews, AI summaries and 1–10 scorecards. Book a walkthrough.",
         badge: "Technical & Functional Panels",
-        headline: "Run structured interviews with zero friction",
-        subheadline: "Give panelists a distraction-free workspace with assigned interviews, Gatherly live conduct with transcriptions and AI summaries, and 1–10 competency scoring.",
+        headline: "Structured Interview Software for Hiring Panels",
+        subheadline: "Give panelists one focused workspace with assigned interviews, resumes, live Gatherly interviews, AI summaries and 1–10 skill scoring.",
         description: "Distraction-free interview portal with Gatherly live conduct, AI summaries, and structured 1–10 skill scoring.",
         icon: "solar:users-group-rounded-bold-duotone",
         stats: [
@@ -985,9 +995,9 @@ export const menuData = {
           }
         ],
         workflowSteps: [
-          { step: "01", title: "Review Assigned Candidates", description: "Open the Dedicated Interviewer Portal to see upcoming slots, resumes, and Prashna AI interview questions.", icon: "solar:document-text-bold" },
-          { step: "02", title: "Conduct Live on Gatherly", description: "Run the interview directly inside G A Hiresync with automatic live transcription and AI summary generation.", icon: "solar:videocamera-bold" },
-          { step: "03", title: "Submit 1–10 Scorecards", description: "Submit structured skill ratings immediately so recruiters and clients can move finalists forward without delay.", icon: "solar:check-square-bold" }
+          { step: "01", title: "Prepare", description: "Open the Interviewer Portal to see upcoming slots, resumes and Prashna's AI interview questions.", icon: "solar:document-text-bold" },
+          { step: "02", title: "Conduct", description: "Run the interview in Gatherly inside G A Hiresync, with live transcription and an AI summary.", icon: "solar:videocamera-bold" },
+          { step: "03", title: "Score", description: "Submit 1–10 skill ratings while the conversation is fresh, so recruiters and clients can act.", icon: "solar:check-square-bold" }
         ],
         featureCards: [
           {
@@ -1004,7 +1014,15 @@ export const menuData = {
           },
           {
             question: "How does Prashna help during technical rounds?",
-            answer: "Prashna generates tailored interview questions from the JD and candidate resume and provides structured 1–10 skill scoring rubrics."
+            answer: "It generates interview questions tailored to the role. Panelists choose what to ask, follow up as needed and score each skill themselves."
+          },
+          {
+            question: "Does AI score the candidate?",
+            answer: "Skill scores are entered by the interviewer. AI assists with questions and summaries."
+          },
+          {
+            question: "Are candidates informed about transcription?",
+            answer: "Tell candidates before the interview and obtain consent as required by applicable law."
           }
         ]
       }
@@ -1080,31 +1098,63 @@ import aiAgentsHeroImg from "../assets/hero/ai-agents-hero.webp";
 export const aiAgentsPageData = {
   slug: "ai-agents",
   title: "Specialized AI Agents",
+  seoTitle: "Specialized AI Recruitment Agents | G A Hiresync",
+  seoDescription: "Explore G A Hiresync's specialized AI agents for JD creation, sourcing, fitment scoring, skill evaluation, candidate comparison, and T&C negotiation.",
   heroImage: aiAgentsHeroImg,
   description:
-    "Every workflow in G A Hiresync is powered by a dedicated agent—from drafting JDs and sourcing passive talent to scoring interviews and negotiating terms.",
+    "Every stage of G A Hiresync is supported by a specialized AI agent, from drafting JDs and sourcing talent to evaluating skills and negotiating terms.",
   icon: "solar:cpu-bolt-bold-duotone",
   capabilities: [
     {
       title: "Generative JD (Sarathi)",
-      description: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, with built-in JD parsing to extract details from your JD document.",
+      description: "Sarathi interacts with you to fill the complete JD form in 3–5 minutes, with built-in JD parsing to extract details from your PDF or Word JD document.",
       widgetType: "sarathi-jd",
       badge: "Sarathi Copilot",
-      highlight: "3–5 Min JD"
+      highlight: "3–5 Min JD",
+      howItWorks: [
+        { label: "Share requirements", text: "Answer guided prompts or upload an existing PDF/Word JD." },
+        { label: "Auto-populate", text: "Sarathi extracts skills, experience, and role expectations." },
+        { label: "Publish", text: "Review and launch the structured JD in minutes." }
+      ],
+      whyTeamsUseIt: [
+        "Complete JDs in 3–5 minutes",
+        "Consistent role structure",
+        "No manual copy-pasting from docs"
+      ]
     },
     {
       title: "Recruiter Allocation (Yogya)",
       description: "Matches open requisitions to the best-fit recruiter based on domain track record, active workload, and historical conversion speed.",
       widgetType: "yogya-allocation",
       badge: "Yogya Agent",
-      highlight: "Smart Routing"
+      highlight: "Smart Routing",
+      howItWorks: [
+        { label: "Analyze", text: "Yogya evaluates recruiter domain history and active workload." },
+        { label: "Suggest", text: "Recommends the best-fit recruiter for the open role." },
+        { label: "Assign", text: "Managers confirm allocation in one click." }
+      ],
+      whyTeamsUseIt: [
+        "Balanced team workloads",
+        "Higher domain-fit assignments",
+        "Clearer ownership per role"
+      ]
     },
     {
       title: "Market Analysis (Nipuna)",
       description: "Benchmarks role compensation bands, regional talent availability, and requisition health before you launch sourcing.",
       widgetType: "nipuna-market",
       badge: "Nipuna Agent",
-      highlight: "Live Benchmarks"
+      highlight: "Market Pulse",
+      howItWorks: [
+        { label: "Scan", text: "Nipuna evaluates role requirements against market signals." },
+        { label: "Surface", text: "Highlights job health, acceptance signals, and bottlenecks." },
+        { label: "Act", text: "Helps teams calibrate expectations early." }
+      ],
+      whyTeamsUseIt: [
+        "Instant job health visibility",
+        "Data-backed requisition calibration",
+        "Early bottleneck detection"
+      ]
     },
     {
       title: "Job Summary AI (Vivarna)",

@@ -76,8 +76,8 @@ const SolutionPage = () => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
   };
   return <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-slate-900 selection:text-white"><SEOHead
-    title={`${solutionData.title} | G A Hiresync Solutions`}
-    description={subheadline}
+    title={solutionData.seoTitle || `${solutionData.title} | G A Hiresync Solutions`}
+    description={solutionData.seoDescription || subheadline}
     canonicalPath={`/solutions/${slug || ""}`}
     keywords={`recruitment solution, ${solutionData.title}, staffing workflow, hiring automation`}
   />{

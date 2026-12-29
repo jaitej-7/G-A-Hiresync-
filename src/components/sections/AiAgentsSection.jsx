@@ -146,7 +146,10 @@ export const AiAgentsSection = () => {
         <h2 className="text-[32px] font-semibold text-slate-900 tracking-tight leading-[1.2] mb-3">
           Meet Our Agents
         </h2>
-        <p className="text-base text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed mb-6">
+        <p
+          style={{ marginLeft: "auto", marginRight: "auto" }}
+          className="text-base text-slate-600 max-w-2xl text-center font-normal leading-relaxed mb-6"
+        >
           Eleven specialized copilots working together across every stage of your recruitment pipeline.
         </p>
         <div className="mb-10 flex justify-center">
