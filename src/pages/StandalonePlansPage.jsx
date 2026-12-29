@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 
 const ADDON_CATALOG = [
@@ -77,7 +78,7 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
     const gstAmount = Math.round(grandTotal * 0.18);
     const payableTotal = grandTotal + gstAmount;
     return (
-      <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="w-full min-w-0 p-6 pb-24 max-w-6xl space-y-6">
+      <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="w-full min-w-0 p-6 sm:p-8 pb-24 max-w-6xl space-y-6">
         <button
           type="button"
           onClick={() => setIsCheckout(false)}
@@ -280,19 +281,26 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
   }
 
   return (
-    <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="p-6 pb-24 max-w-7xl space-y-8">
+    <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="w-full min-w-0 p-6 sm:p-8 pb-24 max-w-6xl space-y-8">
       <div className="space-y-4">
-        {onBack && (
-          <div className="text-left">
+        <div className="flex items-center justify-between gap-4">
+          {onBack ? (
             <button
               type="button"
               onClick={onBack}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
             >
-              ← Back
+              <Icon icon="solar:arrow-left-linear" aria-hidden="true" className="text-sm" /> Back
             </button>
-          </div>
-        )}
+          ) : (
+            <Link
+              to="/pricing"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+            >
+              <Icon icon="solar:arrow-left-linear" aria-hidden="true" className="text-sm" /> Back to Pricing
+            </Link>
+          )}
+        </div>
         <div className="text-center">
           <h1 className="text-2xl font-bold text-slate-900">Plans &amp; Add-Ons</h1>
           <p className="text-sm text-slate-500 mt-1">
