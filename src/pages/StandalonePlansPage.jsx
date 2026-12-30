@@ -281,7 +281,7 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
   }
 
   return (
-    <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="w-full min-w-0 p-6 sm:p-8 pb-24 max-w-6xl space-y-8">
+    <div style={{ marginLeft: 'auto', marginRight: 'auto' }} className="w-full min-w-0 p-6 sm:p-8 pb-32 max-w-6xl space-y-8">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           {onBack ? (
@@ -347,8 +347,8 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
         </div>
       )}
 
-      <div className={`grid grid-cols-1 md:grid-cols-2 ${isYearly ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} gap-5`}>
-        {(isYearly ? plans.filter((p) => p.name !== 'Freemium') : plans).map((plan) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {(isYearly ? plans.filter((p) => p.name !== 'Freemium') : plans.filter((p) => p.name !== 'Enterprise')).map((plan) => (
           <div
             key={plan.name}
             className={`bg-white rounded-xl border p-5 flex flex-col justify-between ${plan.popular ? 'border-blue-600 ring-1 ring-blue-600/20' : 'border-slate-200'}`}
@@ -511,7 +511,7 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
                       <>
                         ₹{(qty * addon.unitPrice).toLocaleString('en-IN')}
                         <span className="block text-[10px] font-medium text-slate-500">
-                          {(qty * addon.unitSize).toLocaleString('en-IN')} {addon.unitName}
+                          {(qty * addon.unitSize).toLocaleString('en-IN')} {qty * addon.unitSize === 1 ? addon.unitName.replace(/s$/, '') : addon.unitName}
                         </span>
                       </>
                     ) : (
@@ -523,7 +523,8 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
                       type="button"
                       onClick={() => updateQty(addon.id, -1)}
                       disabled={qty === 0}
-                      className="w-6 h-6 rounded border border-slate-200 text-xs font-bold disabled:opacity-40 cursor-pointer"
+                      aria-label={`Decrease ${addon.title}`}
+                      className="w-7 h-7 rounded border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 text-xs font-bold disabled:text-slate-400 disabled:border-slate-200 disabled:bg-slate-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002266]/40"
                     >
                       −
                     </button>
@@ -537,12 +538,14 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
                           [addon.id]: Math.max(0, parseInt(e.target.value || '0', 10) || 0)
                         }))
                       }
-                      className="w-10 text-center text-xs font-bold border border-slate-200 rounded py-0.5 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      aria-label={`${addon.title} quantity`}
+                      className="w-10 h-7 text-center text-xs font-bold text-slate-900 border border-slate-300 rounded py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002266]/40 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
                       onClick={() => updateQty(addon.id, 1)}
-                      className="w-6 h-6 rounded bg-slate-900 text-white text-xs font-bold cursor-pointer"
+                      aria-label={`Increase ${addon.title}`}
+                      className="w-7 h-7 rounded bg-[#002266] hover:bg-[#001a4d] text-white text-xs font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002266]/40"
                     >
                       +
                     </button>
@@ -554,9 +557,9 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
         </div>
       </div>
 
-      {(planInCart || selectedAddons.length > 0) && createPortal(
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-auto max-w-[calc(100%-2rem)] bg-white rounded-full px-5 py-2.5 border border-blue-200 shadow-xl flex items-center gap-4">
-          <div className="flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap">
+      {(planInCart || selectedAddons.length > 0) && (
+        <div role="region" aria-label="Shopping cart summary" style={{ marginLeft: 'auto', marginRight: 'auto' }} className="sticky bottom-5 z-40 mt-6 w-fit max-w-[calc(100%-2rem)] bg-white rounded-full px-5 py-2.5 border border-slate-300 shadow-xl flex items-center gap-4">
+          <div aria-live="polite" className="flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap">
             <span className="font-semibold text-slate-900">
               {planInCart ? `${selectedPlan} Plan` : 'Add-ons'}
             </span>
@@ -569,13 +572,12 @@ const StandalonePlansPage = ({ onPlanActivated, onBack, activePlanName } = {}) =
           <button
             type="button"
             onClick={() => setIsCheckout(true)}
-            className="px-4 py-1.5 rounded-full bg-[#002266] hover:bg-[#001a4d] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="px-4 py-1.5 rounded-full bg-[#002266] hover:bg-[#001a4d] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#002266]/40 focus-visible:ring-offset-2"
           >
             <Icon icon="solar:cart-large-minimalistic-linear" aria-hidden="true" className="mr-1.5 text-sm inline-block align-middle" />
             Checkout →
           </button>
-        </div>,
-        document.body
+        </div>
       )}
     </div>
   );
