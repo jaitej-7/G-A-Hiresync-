@@ -1,11 +1,15 @@
 import { motion } from "framer-motion";
 import { ParticlesCanvas } from "../components/ui";
 import { Link } from "react-router-dom";
+import { SEOHead } from "../components/common/SEOHead";
 const ComingSoonPage = ({
   title = "Coming Soon.",
   description = "We're building the future of AI-powered recruitment. Our team is working hard to bring you a seamless experience. Stay tuned for something amazing."
 }) => {
-  return <div className="relative min-h-screen w-full flex flex-col items-center justify-between overflow-x-hidden bg-neutral-50 px-6 py-12">{
+  return <div className="relative min-h-screen w-full flex flex-col items-center justify-between overflow-x-hidden bg-neutral-50 px-6 py-12"><SEOHead
+    title={`${title.replace(/\.$/, "")} | G A Hiresync`}
+    description={description}
+  />{
     /* Background Animation & Gradients */
   }<div className="fixed inset-0 z-0 overflow-hidden pointer-events-none"><div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-blue/10 rounded-full blur-[120px] " /><div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-purple/10 rounded-full blur-[120px] " style={{ animationDelay: "1s" }} /><div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-brand-blue/5 rounded-full blur-[100px]" /><ParticlesCanvas className="opacity-60" /></div>{
     /* Spacer for center alignment */

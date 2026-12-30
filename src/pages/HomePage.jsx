@@ -59,10 +59,10 @@ const homeSchemas = [
 const HomePage = () => {
   const containerRef = useRef(null);
   return <main ref={containerRef} className="relative bg-transparent text-slate-900 overflow-x-clip"><SEOHead
-    title="G A Hiresync | Recruitment Operating System for Vendors & Enterprises"
-    description="Unify your entire recruitment lifecycle. G A Hiresync connects recruitment vendors, recruiters, enterprise talent teams, and candidates on one powerful platform."
+    title="AI Recruitment Software for Agencies | GA HireSync"
+    description="Source, screen, interview and track candidates in one AI recruitment platform for agencies and hiring teams. Start your free trial or book a demo."
     canonicalPath="/"
-    keywords="RMS, Recruitment Vendor Software, Enterprise Hiring Platform, Talent Sourcing Automation, Recruiter Workspace, BGV Verification"
+    keywords="AI recruitment software, recruitment agency software, applicant tracking system, AI candidate sourcing, AI resume screening, hiring pipeline software"
     jsonLd={homeSchemas}
   />{
     /* 1. Cinematic Hero Section (Above the Fold) */

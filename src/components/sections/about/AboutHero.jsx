@@ -2,30 +2,22 @@ import { motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 import aboutHeroImage from "../../../assets/hero/about-hero.webp";
-const stats = [
+const principles = [
   {
-    tag: "Velocity",
-    tagColor: "bg-blue-50 text-blue-700 border-blue-200/60",
-    value: "48 Hours",
-    icon: "solar:bolt-bold",
-    iconColor: "text-blue-600 bg-blue-50",
-    description: "Average candidate placement turnaround time, down from 18 days on legacy setups."
+    title: "People decide",
+    description: "AI helps with drafting, screening and summaries. Your team makes the hiring decision."
   },
   {
-    tag: "Productivity",
-    tagColor: "bg-purple-50 text-purple-700 border-purple-200/60",
-    value: "14+ Hrs",
-    icon: "solar:clock-circle-bold",
-    iconColor: "text-purple-600 bg-purple-50",
-    description: "Saved per recruiter every week by eliminating manual resume indexing and email chase-ups."
+    title: "Explainable matching",
+    description: "Recruiters should be able to see why a profile fits a role."
   },
   {
-    tag: "Precision",
-    tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-    value: "94% First-Pass Fit",
-    icon: "solar:shield-check-bold",
-    iconColor: "text-emerald-600 bg-emerald-50",
-    description: "Hiring managers approve 9 out of 10 shortlists on the initial review round."
+    title: "Shared clarity",
+    description: "Agencies, employers and panels work better from shared information."
+  },
+  {
+    title: "Follow-through",
+    description: "Candidates deserve timely updates and clear next steps."
   }
 ];
 const AboutHero = () => {
@@ -47,9 +39,7 @@ const AboutHero = () => {
     transition={{ duration: 0.4, delay: 0.08 }}
     className="text-base md:text-lg text-slate-600 mb-8 font-normal leading-relaxed max-w-2xl mx-auto"
   >
-                    Hiring should be about human connection, not wrestling spreadsheets and manual data entry.
-                    <br />
-                    G A Hiresync replaces fragmented recruiting chaos with intelligent, explainable workflows.
+                    A vague job brief. The same profile from two vendors. Feedback that arrives a week late. Terms nobody can find. A replacement nobody agreed on. GA HireSync, from G.A. Consulting Services, brings every step into one place.
                 </motion.p>{
     /* Single Clean "Get in Touch" Action Button */
   }<motion.div
@@ -74,12 +64,12 @@ const AboutHero = () => {
     loading="eager"
   /></motion.div>{
     /* 3 Metric Points Positioned Directly Below the Hero Image */
-  }<div className="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 text-left">{stats.map((stat, i) => <motion.div
-    key={i}
+  }<div className="w-full max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-left">{principles.map((item, i) => <motion.div
+    key={item.title}
     initial={{ opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.4, delay: 0.24 + i * 0.06 }}
-    className="pt-5 border-t-2 border-slate-200 hover:border-accent-10 transition-colors flex flex-col justify-between"
-  ><div><span className="block text-xs font-semibold uppercase tracking-widest text-secondary-muted-30 mb-2">{`0${i + 1} / ${stat.tag}`}</span><div className="text-3xl font-semibold text-secondary-30 tracking-tight tabular-nums mb-2">{stat.value}</div></div><p className="text-secondary-muted-30 leading-relaxed">{stat.description}</p></motion.div>)}</div></div></section>;
+    className="pt-5 border-t-2 border-slate-200 hover:border-accent-10 transition-colors flex flex-col"
+  ><span className="block text-xs font-semibold uppercase tracking-widest text-secondary-muted-30 mb-2">{`0${i + 1}`}</span><h2 className="text-xl font-semibold text-secondary-30 tracking-tight mb-2">{item.title}</h2><p className="text-sm text-secondary-muted-30 leading-relaxed">{item.description}</p></motion.div>)}</div></div></section>;
 };
 export default AboutHero;

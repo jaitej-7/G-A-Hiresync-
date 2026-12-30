@@ -24,23 +24,23 @@ export const HeroAiInfrastructure = () => {
     /* Top Section: Headline + Subtitle + CTA */
   }<div className="flex flex-col items-center">{
     /* 1. Bold Sans + Italic Serif Editorial Headline (Restricted to exactly 2 lines) */
-  }<div className="w-full flex flex-col items-center mb-4"><h1 className="text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-semibold font-sans max-w-6xl lg:whitespace-nowrap">
-                            One Workspace for Recruitment Agencies
+  }<div className="w-full flex flex-col items-center mb-2"><h1 className="text-[22px] sm:text-[26px] lg:text-[30px] tracking-[-0.015em] text-slate-900 leading-[1.15] text-center font-semibold font-sans max-w-6xl">
+                            AI recruitment software that runs <br /> your agency in one workspace
                             
                         </h1></div>{
     /* 2. Subtitle Paragraph */
   }<p
     className="text-slate-600 text-sm sm:text-base max-w-4xl mx-auto font-normal leading-relaxed mb-4 text-center"
   >
-                        Source, screen, interview, and coordinate client submittals in a single connected platform.
+                        Source, screen, interview and place candidates without chasing email threads and spreadsheets.
                     </p>{
     /* 3. Interactive Focal CTA Button */
   }<div
     className="flex flex-row items-center justify-center gap-4 mb-6 sm:mb-8"
-  ><InteractiveCtaButton to="/app#login" size="lg" ariaLabel="Start free trial">Start Free Trial</InteractiveCtaButton><Link
+  ><InteractiveCtaButton to="/app#signup" size="lg" ariaLabel="Start free trial">Start free trial</InteractiveCtaButton><Link
     to="/contact-us"
     className="inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-medium transition-colors whitespace-nowrap"
-  >Book Demo</Link></div></div>{
+  >Book a demo</Link></div></div>{
     /* Bottom Section: Product Dashboard Preview */
   }<div
     className="relative w-full max-w-5xl mx-auto"

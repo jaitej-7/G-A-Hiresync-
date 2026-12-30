@@ -1,28 +1,40 @@
 import { motion } from "framer-motion";
 const milestones = [
   {
-    year: "2021",
-    title: "The Spreadsheet Breaking Point",
-    tag: "Inception",
-    description: "Operating as GA Consulting, our team was juggling 60+ technical openings across 12 enterprises. Spreadsheets crashed, candidates slipped through the cracks, and recruiters burned out on repetitive manual data entry. We knew there had to be a better way."
-  },
-  {
     year: "2022",
-    title: "Built in the Trenches",
-    tag: "First Prototype",
-    description: "Rather than buying yet another bulky legacy ATS, our senior recruiters sat side-by-side with engineers to build internal automation scripts. Sourcing velocity jumped 3x in 90 days."
+    title: "Recruitment Support Services",
+    tag: "Foundation",
+    description: "Initiated Recruitment Support Services by 'G. A. Consulting Services'."
   },
   {
     year: "2023",
-    title: "Opening the Platform to Agencies",
-    tag: "Scale",
-    description: "Other recruitment agencies and enterprise partners asked to license our internal toolkit. We redesigned the engine with multi-tenant workspace isolation and automated milestone billing."
+    title: "Platform Vision & Micro-Automation",
+    tag: "Idea",
+    description: "Based on operational challenges, visualised the need for a platform where all stakeholders can sync. Initiated selective micro steps automation."
   },
   {
-    year: "Today",
-    title: "The AI-Powered Recruiter Workspace",
-    tag: "Now Live",
-    description: "Powering over 25,000 candidate evaluations every month with explainable fitment scores, automated interview loop orchestration, and zero recruiter burnout."
+    year: "2024",
+    title: "Recruitment Tracking & Management",
+    tag: "Proof of Concept",
+    description: "Built proof of concept for a Recruitment Tracking and Management Platform."
+  },
+  {
+    year: "2025",
+    title: "Stakeholder-Tested Models",
+    tag: "Prototype",
+    description: "With dedicated resources, built wireframes, clickable mockups, and rough models tested with stakeholders and target users."
+  },
+  {
+    year: "2026",
+    title: "Internal Live Release",
+    tag: "MVP",
+    description: "Smallest live release with basic reliability and analytics with our internal team to understand if real users adopt, retain, and pay for the core value."
+  },
+  {
+    year: "2027",
+    title: "Controlled Cohort Rollout",
+    tag: "Pilot",
+    description: "Gearing for controlled rollout to a specific cohort, client, or site in Q1 2027 for going wide in Q2/Q3 2027 incorporating the changes required."
   }
 ];
 const AboutStory = () => {
@@ -31,16 +43,12 @@ const AboutStory = () => {
   }<div className="lg:col-span-5 lg:sticky lg:top-28"><span className="text-xs font-bold uppercase tracking-widest text-brand-purple bg-purple-50 border border-purple-200/60 px-3 py-1 rounded-full mb-4 inline-block">
                             Our Origins
                         </span><h2 className="text-[36px] sm:text-[36px] font-serif font-bold text-neutral-900 tracking-tight leading-tight mb-6">
-                            Born out of real recruitment struggles, not a silicon valley whiteboard.
+                            Born inside a recruitment business
                         </h2><div className="space-y-4 text-neutral-600 text-sm sm:text-base leading-relaxed font-normal"><p>
-                                Most recruitment platforms are designed by software developers who have never sourced a candidate, made an offer negotiation call, or endured a 6:00 PM candidate dropout.
+                                GA HireSync is a product of G.A. Consulting Services. It grew out of everyday recruiting problems: resumes spread across inboxes, spreadsheets that could not keep up, candidates who went quiet and follow-ups that depended on someone remembering.
                             </p><p>
-                                G A Hiresync was born inside an active recruitment firm. Every button, scorecard matrix, and automated follow-up exists because our recruiters needed it yesterday.
-                            </p></div>{
-    /* Impact Quote Box */
-  }<div className="mt-8 p-6 rounded-2xl bg-neutral-50 border border-neutral-200/80"><p className="text-neutral-800 text-sm italic font-serif leading-relaxed">
-                                “We don't measure success by how many hours users spend inside our software. We measure success by how quickly they can close high-quality hires and close their laptops.”
-                            </p><p className="text-xs font-bold text-neutral-900 mt-3">— G A Hiresync Product Philosophy</p></div></div>{
+                                The platform is designed around those moments. A recruiter needs to know whom to call next. A hiring manager needs a shortlist to compare. An agency and its client need agreed terms before a dispute begins.
+                            </p></div></div>{
     /* Right Column: Milestones Timeline */
   }<div className="lg:col-span-7 space-y-8 pl-0 lg:pl-6">{milestones.map((item, idx) => <motion.div
     key={item.year}

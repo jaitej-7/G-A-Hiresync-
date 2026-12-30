@@ -37,7 +37,7 @@ const capabilityCards = [
     eyebrowColor: "text-violet-600",
     title: "Smart Search (Drishti)",
     description: "Drishti generates suitable skills for your search, lets you add custom skills, and filters profiles from your associated resume bank.",
-    link: "/features/sourcing#feature-0",
+    link: "/features/sourcing#feature-1",
     uiMockImage: drishtiSearchImg,
     uiAlt: "Drishti Smart Search"
   },
@@ -47,7 +47,7 @@ const capabilityCards = [
     eyebrowColor: "text-emerald-600",
     title: "3-Candidate Side-by-Side Compare",
     description: "Objective side-by-side comparison of 3 shortlisted candidates across skills, experience, compensation, and evaluation scores.",
-    link: "/features/screening#feature-1",
+    link: "/features/screening#feature-2",
     uiMockImage: samikshaCompareImg,
     uiAlt: "Samiksha 3-Candidate Compare"
   },
@@ -57,7 +57,7 @@ const capabilityCards = [
     eyebrowColor: "text-cyan-600",
     title: "Live Interviews & AI Summaries",
     description: "Built-in Gatherly video rooms inside G A Hiresync let teams schedule and conduct interviews in-app, delivering full transcriptions and an AI summary.",
-    link: "/features/screening#feature-1",
+    link: "/features/screening#feature-4",
     uiMockImage: gatherlyConductImg,
     uiAlt: "Gatherly Live Interviews and AI Summaries"
   },
@@ -77,7 +77,7 @@ const capabilityCards = [
     eyebrowColor: "text-sky-600",
     title: "Digital T&C & Fee Negotiation",
     description: "Yuktha helps agencies and organizations formalize fees, payment terms, and replacement clauses in one place with version tracking.",
-    link: "/features/network#feature-0",
+    link: "/features/network#feature-1",
     uiMockImage: yukthaTcImg,
     uiAlt: "Yuktha Digital T&C Negotiation"
   },
@@ -97,7 +97,7 @@ const capabilityCards = [
     eyebrowColor: "text-rose-600",
     title: "AI Credits Monitoring",
     description: "Track how many AI credits your team spends, which actions and agents consume them, and manage credit usage clearly.",
-    link: "/features/billing#feature-1",
+    link: "/features/billing#feature-2",
     uiMockImage: aiCreditsImg,
     uiAlt: "AI Credits Monitoring"
   }

@@ -171,16 +171,17 @@ export const JobBoardPage = () => {
             className="w-full text-sm text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
           />
         </div>
-        <div className="md:col-span-3 relative flex items-center gap-2 px-3 py-2 md:border-l border-slate-200">
+        <div className="md:col-span-3 relative flex items-center gap-2 px-3 py-2.5 max-md:border-t md:border-l border-slate-200">
           <Icon icon="solar:map-point-linear" className="text-slate-400 text-lg shrink-0" />
           <select
+            aria-label="Filter by location"
             value={selectedLocation}
             onChange={(e) => {
               setSelectedLocation(e.target.value);
               setCurrentPage(1);
             }}
-            style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
-            className="appearance-none w-full pr-6 text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+            style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none", backgroundImage: "none" }}
+            className="appearance-none w-full py-1 pr-6 text-sm font-medium text-slate-700 bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-10 rounded-lg cursor-pointer leading-normal"
           >
             <option value="All Locations">All Locations</option>
             <option value="Bengaluru">Bengaluru</option>
@@ -190,16 +191,17 @@ export const JobBoardPage = () => {
           </select>
           <Icon icon="solar:alt-arrow-down-linear" className="absolute right-3 text-slate-400 pointer-events-none text-xs" />
         </div>
-        <div className="md:col-span-2 relative flex items-center gap-2 px-3 py-2 md:border-l border-slate-200">
+        <div className="md:col-span-2 relative flex items-center gap-2 px-3 py-2.5 max-md:border-t md:border-l border-slate-200">
           <Icon icon="solar:briefcase-linear" className="text-slate-400 text-lg shrink-0" />
           <select
+            aria-label="Filter by experience"
             value={selectedExperience}
             onChange={(e) => {
               setSelectedExperience(e.target.value);
               setCurrentPage(1);
             }}
-            style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
-            className="appearance-none w-full pr-6 text-sm font-medium text-slate-700 bg-transparent focus:outline-none cursor-pointer"
+            style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none", backgroundImage: "none" }}
+            className="appearance-none w-full py-1 pr-6 text-sm font-medium text-slate-700 bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-10 rounded-lg cursor-pointer leading-normal"
           >
             <option value="All">Experience</option>
             <option value="0-2">0 - 2 Yrs</option>
@@ -273,13 +275,14 @@ export const JobBoardPage = () => {
                 </div>{
     /* Sort Dropdown */
   }<div className="flex items-center gap-1.5"><span className="text-xs text-slate-400 hidden sm:inline">Sort:</span><div className="relative inline-flex items-center"><select
+    aria-label="Sort jobs"
     value={selectedSort}
     onChange={(e) => {
       setSelectedSort(e.target.value);
       setCurrentPage(1);
     }}
-    style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
-    className="appearance-none text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer transition-colors [&::-ms-expand]:hidden"
+    style={{ WebkitAppearance: "none", MozAppearance: "none", appearance: "none", backgroundImage: "none" }}
+    className="appearance-none text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer transition-colors [&::-ms-expand]:hidden leading-normal"
   ><option value="recent">Most Recent</option><option value="ctc-desc">Highest CTC</option><option value="popular">Most Applied</option></select><Icon
     icon="solar:alt-arrow-down-linear"
     className="absolute right-2 text-slate-400 pointer-events-none text-xs"

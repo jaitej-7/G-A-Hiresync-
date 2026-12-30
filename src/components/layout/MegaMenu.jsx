@@ -50,7 +50,7 @@ const SUB_FEATURE_COLORS = [
 export const MegaMenu = ({ isOpen, onMouseEnter, onMouseLeave, activeMenu }) => {
   const location = useLocation();
   const data = activeMenu && menuData[activeMenu] ? menuData[activeMenu] : null;
-  const items = data?.items || [];
+  const items = (data?.items || []).filter((item) => item.slug !== "integrations");
   const [selectedPillarIndex, setSelectedPillarIndex] = useState(0);
 
   useEffect(() => {

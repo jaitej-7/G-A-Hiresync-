@@ -12,12 +12,16 @@ export const CookieConsent = () => {
       return () => clearTimeout(timer);
     }
   }, []);
-  const handleAccept = () => {
+  const handleAcceptAll = () => {
     localStorage.setItem(STORAGE_KEY, "accepted");
     setIsVisible(false);
   };
-  const handleDecline = () => {
-    localStorage.setItem(STORAGE_KEY, "declined");
+  const handleRejectAll = () => {
+    localStorage.setItem(STORAGE_KEY, "rejected");
+    setIsVisible(false);
+  };
+  const handleNecessaryOnly = () => {
+    localStorage.setItem(STORAGE_KEY, "necessary");
     setIsVisible(false);
   };
   return <AnimatePresence>{isVisible && <motion.div
@@ -34,16 +38,21 @@ export const CookieConsent = () => {
                                 We use essential cookies to maintain secure sessions and evaluate aggregated platform traffic under GDPR &amp; CCPA guidelines. Learn more in our{" "}<Link to="/privacy-policy" className="text-blue-600 underline font-semibold hover:text-blue-700">
                                     Privacy Policy
                                 </Link>.
-                            </p><div className="flex items-center gap-2"><button
-    onClick={handleAccept}
-    className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
+                            </p><div className="flex flex-wrap items-center gap-2"><button
+    onClick={handleNecessaryOnly}
+    className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shadow-2xs cursor-pointer"
+  >
+                                    Accept Necessary Cookies
+                                </button><button
+    onClick={handleAcceptAll}
+    className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
   >
                                     Accept All
                                 </button><button
-    onClick={handleDecline}
-    className="px-4 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+    onClick={handleRejectAll}
+    className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
   >
-                                    Essential Only
+                                    Reject All
                                 </button></div></div></div></motion.div>}</AnimatePresence>;
 };
 export default CookieConsent;

@@ -19,10 +19,10 @@ const aboutSchema = {
 };
 const AboutPage = () => {
   return <div className="min-h-screen bg-white font-sans text-neutral-900 selection:bg-neutral-900 selection:text-white"><SEOHead
-    title="About Us | G A Hiresync Leadership & Origins"
-    description="G A Hiresync streamlines recruitment by combining intelligent automation with deep industry expertise. Built for recruiters, perfected by engineers."
+    title="About GA HireSync | Built by Recruiters for Recruiters"
+    description="GA HireSync is an AI recruitment platform from GA Consulting Services, built to cut manual hiring work and keep people at the center."
     canonicalPath="/about"
-    keywords="about hiresync, recruitment software leadership, staffing platform team, talent intelligence history"
+    keywords="AI recruitment platform, recruitment software company, built by recruiters, GA Consulting Services, explainable AI hiring"
     jsonLd={aboutSchema}
   />{
     /* 1. HERO SECTION */
@@ -36,12 +36,12 @@ const AboutPage = () => {
     /* Strategic Conversion CTA */
   }<PageCTA
     badge="Meet the Team & Mission"
-    title="Ready to build the future of recruitment with us?"
-    description="Whether you're an enterprise talent acquisition team or a premier recruitment vendor, discover how G A Hiresync can transform your hiring speed."
-    primaryBtnText="Book Guided Demo"
+    title="Where does your hiring slow down?"
+    description="Tell us, and we will show you how the platform handles it."
+    primaryBtnText="Book a guided demo"
     primaryBtnLink="/contact-us"
-    secondaryBtnText="Explore Careers & Team"
-    secondaryBtnLink="/contact-us"
+    secondaryBtnText="Explore careers"
+    secondaryBtnLink="/careers"
   /></div>;
 };
 export default AboutPage;

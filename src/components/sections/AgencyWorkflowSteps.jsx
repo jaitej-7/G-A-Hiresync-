@@ -32,7 +32,7 @@ const stepsData = [
     stepNumber: "02",
     stepBadge: "Calibrated Scoring",
     tabLabel: "Screening",
-    title: "Screen and interview",
+    title: "Human-in-the-loop screening",
     summary: "Pratibha assists with resume screening by checking whether a candidate's profile aligns with the job description, while Prashna helps recruiters evaluate candidate technical skills with structured questions and skill-set ratings.",
     description: "Pratibha assists with resume screening by checking whether a candidate's profile aligns with the job description, while Prashna helps recruiters evaluate candidate technical skills with structured questions and skill-set ratings.",
     metrics: "2-in-1",

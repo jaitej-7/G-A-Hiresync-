@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Routes, Route, useLocation, useParams, Navigate, Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import Lenis from "lenis";
@@ -11,6 +11,7 @@ const JobBoardPage = lazy(() => import("./pages/JobBoardPage"));
 const JobDetailPage = lazy(() => import("./pages/JobDetailPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactUsPage = lazy(() => import("./pages/ContactUsPage"));
+const ThankYouPage = lazy(() => import("./pages/ThankYouPage"));
 const FAQsPage = lazy(() => import("./pages/FAQsPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
@@ -27,6 +28,7 @@ const CancellationPolicyPage = lazy(() => import("./pages/CancellationPolicyPage
 const DisclaimerPage = lazy(() => import("./pages/DisclaimerPage"));
 const ComparePage = lazy(() => import("./pages/ComparePage"));
 const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 import { AIChatBot } from "./components/ui/AIChatBot";
 import AnimatedBackground from "./components/ui/AnimatedBackground";
 import CookieConsent from "./components/common/CookieConsent";
@@ -63,15 +65,26 @@ const App = () => {
       lenis.destroy();
     };
   }, []);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsFooterVisible(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [location.pathname]);
   return <SceneLayout
     backgroundLayer={<AnimatedBackground />}
-    uiLayer={<><ScrollToTop />{!isComingSoonPage && <Navbar />}<main className="flex-grow"><Suspense fallback={<LoadingScreen />}><Routes><Route path="/" element={<HomePage />} /><Route path="/careers" element={<JobBoardPage />} /><Route path="/careers/:id" element={<JobDetailPage />} /><Route path="/jobs/:id" element={<Navigate to="/careers" replace />} /><Route path="/jobs" element={<Navigate to="/careers" replace />} /><Route path="/careers/jobs" element={<Navigate to="/careers" replace />} /><Route path="/about" element={<AboutPage />} /><Route path="/ai-agents" element={<DynamicPage forcedSlug="ai-agents" />} /><Route path="/contact-us" element={<ContactUsPage />} /><Route path="/faqs" element={<FAQsPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/blog/:slug" element={<BlogPostPage />} /><Route path="/pricing" element={<PricingPage />} /><Route path="/plans" element={<StandalonePlansPage />} /><Route path="/checkout" element={<CheckoutPage />} /><Route path="/integrations" element={<DynamicPage forcedSlug="integrations" />} /><Route path="/features" element={<Navigate to="/features/jobs" replace />} /><Route path="/coming-soon" element={<ComingSoonPage />} /><Route path="/features/:slug" element={<DynamicPage type="platform" />} /><Route path="/platform/:slug" element={<PlatformRedirect />} /><Route path="/solutions/:slug" element={<SolutionPage />} /><Route path="/industries/:slug" element={<SolutionPage />} /><Route path="/resources/:slug" element={<ResourcePage />} /><Route path="/compare" element={<Navigate to="/features/screening" replace />} /><Route path="/compare/:slug" element={<Navigate to="/features/screening" replace />} /><Route path="/book-demo" element={<Navigate to="/contact-us" replace />} />{
+    uiLayer={<><ScrollToTop />{!isComingSoonPage && <Navbar />}<main className="flex-grow"><Suspense fallback={<LoadingScreen />}><Routes><Route path="/" element={<HomePage />} /><Route path="/careers" element={<JobBoardPage />} /><Route path="/careers/:id" element={<JobDetailPage />} /><Route path="/jobs/:id" element={<Navigate to="/careers" replace />} /><Route path="/jobs" element={<Navigate to="/careers" replace />} /><Route path="/careers/jobs" element={<Navigate to="/careers" replace />} /><Route path="/about" element={<AboutPage />} /><Route path="/ai-agents" element={<DynamicPage forcedSlug="ai-agents" />} /><Route path="/contact-us" element={<ContactUsPage />} /><Route path="/faqs" element={<FAQsPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/blog/:slug" element={<BlogPostPage />} /><Route path="/pricing" element={<PricingPage />} /><Route path="/plans" element={<StandalonePlansPage />} /><Route path="/checkout" element={<CheckoutPage />} /><Route path="/integrations" element={<ComingSoonPage />} /><Route path="/features" element={<Navigate to="/features/jobs" replace />} /><Route path="/coming-soon" element={<ComingSoonPage />} /><Route path="/features/:slug" element={<DynamicPage type="platform" />} /><Route path="/platform/:slug" element={<PlatformRedirect />} /><Route path="/solutions/:slug" element={<SolutionPage />} /><Route path="/industries/:slug" element={<SolutionPage />} /><Route path="/resources/:slug" element={<ResourcePage />} /><Route path="/compare" element={<Navigate to="/features/screening" replace />} /><Route path="/compare/:slug" element={<Navigate to="/features/screening" replace />} /><Route path="/book-demo" element={<Navigate to="/contact-us" replace />} />{
       /* Redirects for auth routes to DashboardApp */
     }<Route path="/login" element={<Navigate to="/app#login" replace />} /><Route path="/signup" element={<Navigate to="/app#signup" replace />} /><Route path="/agency-onboarding" element={<Navigate to="/app#agency-onboarding" replace />} /><Route path="/client-onboarding" element={<Navigate to="/app#client-onboarding" replace />} /><Route path="/showcase" element={<Navigate to="/app#showcase" replace />} />{
       /* Policy pages */
-    }<Route path="/privacy-policy" element={<PrivacyPolicyPage />} /><Route path="/terms-and-conditions" element={<TermsConditionsPage />} /><Route path="/cancellation-policy" element={<CancellationPolicyPage />} /><Route path="/disclaimer" element={<DisclaimerPage />} />{
+    }<Route path="/privacy-policy" element={<PrivacyPolicyPage />} /><Route path="/thank-you" element={<ThankYouPage />} /><Route path="/terms-and-conditions" element={<TermsConditionsPage />} /><Route path="/cancellation-policy" element={<CancellationPolicyPage />} /><Route path="/disclaimer" element={<DisclaimerPage />} />{
       /* Catch-all fallback */
-    }<Route path="*" element={<Navigate to="/" replace />} /></Routes></Suspense></main>{!isComingSoonPage && <Footer />}{!isComingSoonPage && <Link to="/contact-us" className="fixed left-5 bottom-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-medium shadow-lg transition-colors"><Icon icon="solar:calendar-linear" width={16} height={16} className="text-base shrink-0" /><span>Book Demo</span></Link>}{!isComingSoonPage && <AIChatBot />}{!isComingSoonPage && <CookieConsent />}</>}
+    }<Route path="*" element={<NotFoundPage />} /></Routes></Suspense></main>{!isComingSoonPage && <Footer />}{!isComingSoonPage && !isFooterVisible && <Link to="/contact-us" className="fixed left-5 bottom-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent-10 hover:bg-accent-hover-10 text-white text-xs font-medium shadow-lg transition-colors"><Icon icon="solar:calendar-linear" width={16} height={16} className="text-base shrink-0" /><span>Book Demo</span></Link>}{!isComingSoonPage && <AIChatBot />}{!isComingSoonPage && <CookieConsent />}</>}
   />;
 };
 export default App;

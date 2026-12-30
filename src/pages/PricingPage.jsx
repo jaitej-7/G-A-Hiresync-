@@ -91,7 +91,7 @@ const PricingPage = () => {
         "Plain-English Smart Search (Drishti)",
         "In-App Support Ticketing (G A GRID) & Real-Time Chat"
       ],
-      cta: "Start 14-Day Trial",
+      cta: "Get Started",
       ctaLink: "/app#signup",
       highlight: false
     },
@@ -110,7 +110,7 @@ const PricingPage = () => {
         "Agency–Client T&C (Yuktha), Edit Requests (up to 3) & Multi-Role Invoicing",
         "Candidate Reconfirmations, Gatherly & Replacement Tracking"
       ],
-      cta: "Start 14-Day Free Trial",
+      cta: "Get Started",
       ctaLink: "/app#signup",
       highlight: true
     },
@@ -143,8 +143,8 @@ const PricingPage = () => {
       answer: "G A Hiresync uses transparent, pay-as-you-use AI credits across generative JDs, resume comparison, and predictive agents. Agency managers can allot or bulk-allot AI credits across recruiters while tracking exact token/credit consumption in real time."
     },
     {
-      question: "How does the 14-day free trial work?",
-      answer: "The Professional tier comes with a complete 14-day risk-free trial. You get full access to AI copilot workflows, predictive agents, dedicated Interviewer/Accountant portals, and T&C management with zero upfront commitment."
+      question: "What is included in the Freemium plan?",
+      answer: "The Freemium plan is free for a month and lets you explore G A Hiresync with all 6 role portals, up to 2 active jobs, 2 team recruiters, 1,000 AI credits, and 512 MB storage—with zero upfront commitment."
     },
     {
       question: "What payment methods and currencies do you support?",
@@ -162,20 +162,20 @@ const PricingPage = () => {
     "description": "Transparent SaaS pricing for AI recruitment infrastructure, vendor collaboration vaults, and automated screening.",
     "offers": {
       "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "49",
-      "highPrice": "119",
-      "offerCount": "3",
+      "priceCurrency": "INR",
+      "lowPrice": "0",
+      "highPrice": "4999",
+      "offerCount": "4",
       "priceSpecification": {
         "@type": "UnitPriceSpecification",
-        "priceCurrency": "USD",
+        "priceCurrency": "INR",
         "billingIncrement": "monthly"
       }
     }
   };
   return <div className="min-h-screen bg-neutral-50/70 font-sans text-neutral-900"><SEOHead
     title="Transparent SaaS Pricing | G A Hiresync"
-    description="Predictable subscription plans for boutique staffing agencies and enterprise talent teams. 14-day risk-free trial, zero hidden fees."
+    description="Predictable subscription plans for boutique staffing agencies and enterprise talent teams. Start free and scale with zero hidden fees."
     canonicalPath="/pricing"
     keywords="recruitment software pricing, ATS cost, AI sourcing pricing, recruiter workspace plans"
     jsonLd={pricingSchema}
@@ -237,7 +237,7 @@ const PricingPage = () => {
                                     Save 20%
                                 </span></span></motion.div></div>{
     /* Pricing Cards Grid: Exactly aligned heights and button baselines */
-  }<div className={`grid grid-cols-1 ${isYearly ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-8 items-stretch`}>{(isYearly ? plans.filter((p) => p.name !== "Freemium") : plans).map((plan, idx) => <motion.div
+  }<div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">{(isYearly ? plans.filter((p) => p.name !== "Freemium") : plans.filter((p) => p.name !== "Enterprise")).map((plan, idx) => <motion.div
     key={plan.name}
     initial={{ opacity: 0, y: 24 }}
     animate={{ opacity: 1, y: 0 }}

@@ -79,11 +79,6 @@ const Footer = () => {
   >
                                     Knowledge Base & FAQs
                                 </Link></li><li><Link
-    to="/integrations"
-    className="text-[#8997ac] hover:text-white transition-colors"
-  >
-                                    Integrations Directory
-                                </Link></li><li><Link
     to="/pricing"
     className="text-[#8997ac] hover:text-white transition-colors"
   >
@@ -189,7 +184,7 @@ const Footer = () => {
   ><span>Sitemap</span><span className="text-xs">↗</span></a></div>{
     /* Copyright Row (Figma node 4129:45178) */
   }<div className="text-xs text-[#718096] text-left lg:text-center">
-                            <p className="text-xs text-[#94a3b8] mb-2">No credit card required, encrypted data vaults, 24/7 support.</p>© {(/* @__PURE__ */ new Date()).getFullYear()} G A Hiresync. All rights reserved.
+                            <p className="text-xs text-[#94a3b8] mb-2">No credit card required, encrypted data vaults, 24/7 support.</p>© 2027 G A Hiresync. All rights reserved.
                         </div></div></div></div></footer>;
 };
 export default React.memo(Footer);

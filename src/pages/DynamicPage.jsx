@@ -43,14 +43,6 @@ const DynamicPage = ({ type, forcedSlug }) => {
   const { slug: paramSlug } = useParams();
   const slug = forcedSlug || paramSlug;
   const location = useLocation();
-  useEffect(() => {
-    if (!location.hash) return;
-    const id = location.hash.replace("#", "");
-    const t = setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
-    return () => clearTimeout(t);
-  }, [location.hash, slug]);
   const [activeSection, setActiveSection] = useState(0);
   const sectionRefs = useRef([]);
   const isLegacySlug = Boolean(slug && LEGACY_SLUG_MAP[slug]);
@@ -68,8 +60,10 @@ const DynamicPage = ({ type, forcedSlug }) => {
   const capabilities = pageData?.capabilities || [];
   const featureCards = pageData?.featureCards || [];
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [slug, location.hash]);
   useEffect(() => {
     if (!capabilities.length) return;
     const observer = new IntersectionObserver(
@@ -91,14 +85,20 @@ const DynamicPage = ({ type, forcedSlug }) => {
   useEffect(() => {
     if (!location.hash) return;
     const id = location.hash.replace("#", "");
-    const timer = setTimeout(() => {
+    let attempts = 0;
+    const tryScroll = () => {
       const el = document.getElementById(id);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
         const idx = Number(el.getAttribute("data-index"));
         if (!Number.isNaN(idx)) setActiveSection(idx);
+        return;
       }
-    }, 120);
+      if (++attempts < 8) {
+        timer = setTimeout(tryScroll, 150);
+      }
+    };
+    let timer = setTimeout(tryScroll, 120);
     return () => clearTimeout(timer);
   }, [location.hash, slug]);
   if (isLegacySlug && slug) {

@@ -1,9 +1,10 @@
 import { useState, useRef } from "react";
 import { Icon } from "@iconify/react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SEOHead } from "../components/common/SEOHead";
 import InteractiveCtaButton from "../components/common/InteractiveCtaButton";
 const ContactUsPage = () => {
+  const navigate = useNavigate();
   const [mode, setMode] = useState("message");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -20,7 +21,7 @@ const ContactUsPage = () => {
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
-      setSubmitted(true);
+      navigate("/thank-you", { state: { mode } });
     }, 500);
   };
   const switchToCallback = () => {
