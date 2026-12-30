@@ -135,6 +135,10 @@ select {
   background-image: none !important;
 }
 
+select::-ms-expand {
+  display: none !important;
+}
+
 h3, .h3 {
   font-size: 16px;
   line-height: 24px;
@@ -145,7 +149,6 @@ p, .p {
   line-height: 24px;
 }
 
-html,
 html, body {
   overflow-x: clip;
 }
@@ -157,23 +160,12 @@ html, body {
 body {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  background-color: var(--color-surface-60);
+  color: var(--color-secondary-30);
+  font-family: var(--font-sans);
 }
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
-}
-
-html, body {
-  overflow-x: clip;
-}
-
-#root {
-  overflow-x: clip;
-}
-
-body {
-  background-color: var(--color-surface-60);
-  color: var(--color-secondary-30);
-  font-family: var(--font-sans);
 }

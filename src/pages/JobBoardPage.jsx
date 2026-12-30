@@ -145,7 +145,10 @@ export const JobBoardPage = () => {
       <h1 className="text-[28px] sm:text-[36px] font-semibold text-slate-900 tracking-tight leading-[1.2] mb-3 lg:whitespace-nowrap">
         Find your next career-defining role
       </h1>
-      <p className="text-base text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed mb-8">
+      <p
+        style={{ marginLeft: "auto", marginRight: "auto" }}
+        className="text-base text-slate-600 max-w-2xl font-normal leading-relaxed mb-8 text-center"
+      >
         Explore {filteredJobs.length} verified enterprise mandates with transparent CTC brackets and guaranteed interview cycles.
       </p>
 
@@ -189,10 +192,10 @@ export const JobBoardPage = () => {
             <option value="Hyderabad">Hyderabad</option>
             <option value="Mumbai">Mumbai</option>
           </select>
-          <Icon icon="solar:alt-arrow-down-linear" className="absolute right-3 text-slate-400 pointer-events-none text-xs" />
+          <Icon icon="solar:alt-arrow-down-linear" aria-hidden="true" className="absolute right-3 text-slate-400 pointer-events-none text-xs" />
         </div>
         <div className="md:col-span-2 relative flex items-center gap-2 px-3 py-2.5 max-md:border-t md:border-l border-slate-200">
-          <Icon icon="solar:briefcase-linear" className="text-slate-400 text-lg shrink-0" />
+          <Icon icon="solar:briefcase-linear" aria-hidden="true" className="text-slate-400 text-lg shrink-0" />
           <select
             aria-label="Filter by experience"
             value={selectedExperience}
@@ -209,7 +212,7 @@ export const JobBoardPage = () => {
             <option value="5-8">5 - 8 Yrs</option>
             <option value="8+">8+ Yrs</option>
           </select>
-          <Icon icon="solar:alt-arrow-down-linear" className="absolute right-3 text-slate-400 pointer-events-none text-xs" />
+          <Icon icon="solar:alt-arrow-down-linear" aria-hidden="true" className="absolute right-3 text-slate-400 pointer-events-none text-xs" />
         </div>
         <div className="md:col-span-2">
           <button
@@ -285,6 +288,7 @@ export const JobBoardPage = () => {
     className="appearance-none text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl pl-3 pr-7 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer transition-colors [&::-ms-expand]:hidden leading-normal"
   ><option value="recent">Most Recent</option><option value="ctc-desc">Highest CTC</option><option value="popular">Most Applied</option></select><Icon
     icon="solar:alt-arrow-down-linear"
+    aria-hidden="true"
     className="absolute right-2 text-slate-400 pointer-events-none text-xs"
   /></div></div></div></div>{
     /* Job Cards Stream (Clean Horizontal Cards) */
